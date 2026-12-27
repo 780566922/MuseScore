@@ -20,6 +20,34 @@
 
 muse_create_qml_module(appshell_qml FOR appshell)
 
+set(_appshell_qml_imports)
+foreach(_qml_dep
+    muse_ui_qml
+    muse_uicomponents_qml
+    muse_cloud_qml
+    muse_dockwindow_qml
+    muse_diagnostics_qml
+    muse_extensions_qml
+    muse_learn_qml
+    muse_mpe_qml
+    muse_shortcuts_qml
+    muse_toast_qml
+    muse_tours_qml
+    engraving_qml
+    inspector_qml
+    instrumentsscene_qml
+    musesounds_qml
+    notationscene_qml
+    palette_qml
+    playback_qml
+    preferences_qml
+    project_qml
+)
+    if (TARGET ${_qml_dep})
+        list(APPEND _appshell_qml_imports TARGET ${_qml_dep})
+    endif()
+endforeach()
+
 qt_add_qml_module(appshell_qml
     URI MuseScore.AppShell
     VERSION 1.0
@@ -89,26 +117,7 @@ qt_add_qml_module(appshell_qml
         FirstLaunchSetup/resources/VideoTutorials.png
         resources/mu_logo.svg
     IMPORTS
-        TARGET muse_ui_qml
-        TARGET muse_uicomponents_qml
-        TARGET muse_cloud_qml
-        TARGET muse_dockwindow_qml
-        TARGET muse_diagnostics_qml
-        TARGET muse_extensions_qml
-        TARGET muse_learn_qml
-        TARGET muse_mpe_qml
-        TARGET muse_shortcuts_qml
-        TARGET muse_toast_qml
-        TARGET muse_tours_qml
-        TARGET engraving_qml
-        TARGET inspector_qml
-        TARGET instrumentsscene_qml
-        TARGET musesounds_qml
-        TARGET notationscene_qml
-        TARGET palette_qml
-        TARGET playback_qml
-        TARGET preferences_qml
-        TARGET project_qml
+        ${_appshell_qml_imports}
 )
 
 if (OS_IS_MAC)
@@ -127,6 +136,11 @@ elseif(OS_IS_LIN OR OS_IS_FREEBSD)
     qt_target_qml_sources(appshell_qml 
         QML_FILES
             platform/linux/Main.qml
+    )
+elseif(OS_IS_ANDROID)
+    qt_target_qml_sources(appshell_qml
+        QML_FILES
+            platform/android/Main.qml
     )
 else()
     message(FATAL_ERROR "Unsupported OS")

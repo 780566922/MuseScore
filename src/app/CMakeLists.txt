@@ -77,6 +77,10 @@ elseif(OS_IS_MAC)
 
     message("MACOSX_BUNDLE_VERSION: ${MACOSX_BUNDLE_LONG_VERSION_STRING}.${MACOSX_BUNDLE_BUNDLE_VERSION}")
 
+elseif(OS_IS_ANDROID)
+
+    set(EXECUTABLE_NAME MuseScoreStudio)
+
 elseif(OS_IS_WASM)
 
     set(EXECUTABLE_NAME MuseScoreStudio)
@@ -261,6 +265,15 @@ if (OS_IS_MAC)
     )
 endif (OS_IS_MAC)
 
+if (OS_IS_ANDROID)
+    set_target_properties(MuseScoreStudio PROPERTIES
+        QT_ANDROID_PACKAGE_NAME org.musescore.studio.android
+        QT_ANDROID_APP_NAME "MuseScore Studio"
+        QT_ANDROID_TARGET_SDK_VERSION 35
+        QT_ANDROID_MIN_SDK_VERSION 26
+    )
+endif()
+
 if (CC_IS_MINGW)
     if (CMAKE_BUILD_TYPE MATCHES "DEBUG")
         set_target_properties(MuseScoreStudio PROPERTIES LINK_FLAGS "-mwindows -mconsole")
@@ -314,6 +327,7 @@ endif()
 install(TARGETS MuseScoreStudio
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION bin
+    LIBRARY DESTINATION lib
 )
 
 ###########################################
@@ -422,6 +436,9 @@ elseif(OS_IS_WASM)
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
         COMMENT "Install js api..."
     )
+
+elseif(OS_IS_ANDROID)
+    # APK packaging is handled by Qt's androiddeployqt via qt_add_executable.
 
 else()
     message(FATAL_ERROR "Unsupported Platform: ${CMAKE_HOST_SYSTEM_NAME}")

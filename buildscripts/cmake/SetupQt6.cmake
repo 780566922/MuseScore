@@ -53,7 +53,7 @@ set(QT_LIBRARIES
     Qt::Core5Compat
 )
 
-if(NOT OS_IS_WASM)
+if(NOT OS_IS_WASM AND NOT OS_IS_ANDROID)
 
     list(APPEND qt_components NetworkAuth)
     list(APPEND QT_LIBRARIES Qt::NetworkAuth)

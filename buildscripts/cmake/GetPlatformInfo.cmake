@@ -24,6 +24,8 @@ endif()
 
 if(${CMAKE_CXX_COMPILER} MATCHES "/em\\+\\+(-[a-zA-Z0-9.])?$")
     set(OS_IS_WASM 1)
+elseif(CMAKE_SYSTEM_NAME MATCHES "Android")
+    set(OS_IS_ANDROID 1)
 elseif(${CMAKE_HOST_SYSTEM_NAME} MATCHES "Windows")
     set(OS_IS_WIN 1)
 elseif(${CMAKE_HOST_SYSTEM_NAME} MATCHES "Linux")
@@ -56,6 +58,29 @@ set(archdetect_c_code "
     #endif
     #error cmake_ARCH unknown
     ")
+
+if (OS_IS_ANDROID)
+    # Cross-compiling: cannot run target binaries on the host, derive arch from the Android ABI.
+    set(_android_abi "${CMAKE_ANDROID_ARCH_ABI}")
+    if (NOT _android_abi)
+        set(_android_abi "$ENV{ANDROID_ABI}")
+    endif()
+    if (_android_abi STREQUAL "arm64-v8a")
+        set(ARCH "aarch64")
+        set(ARCH_IS_AARCH64 1)
+    elseif(_android_abi STREQUAL "armeabi-v7a")
+        set(ARCH "armv7l")
+        set(ARCH_IS_ARMV7L 1)
+    elseif(_android_abi STREQUAL "x86_64" OR _android_abi STREQUAL "x86")
+        set(ARCH "x86_64")
+        set(ARCH_IS_X86_64 1)
+    else()
+        message(FATAL_ERROR "Unsupported Android ABI: ${_android_abi}")
+    endif()
+    message(STATUS "Detected CPU Architecture: ${ARCH} (Android ABI: ${_android_abi})")
+    set(PLATFORM_DETECTED 1)
+    return()
+endif()
 
 if(CMAKE_C_COMPILER_LOADED)
     set(TA_EXTENSION "c")

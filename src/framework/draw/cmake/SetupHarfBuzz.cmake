@@ -37,20 +37,26 @@ endif()
 # If not MUE_COMPILE_USE_SYSTEM_HARFBUZZ, or if it was not found,
 # download and build harfbuzz
 
-set(REMOTE_ROOT_URL https://raw.githubusercontent.com/musescore/muse_deps/legacy)
-set(remote_url ${REMOTE_ROOT_URL}/harfbuzz/12.3.0)
 set(local_path ${PROJECT_BINARY_DIR}/_deps/harfbuzz)
-if (NOT EXISTS ${local_path}/harfbuzz.cmake)
+set(hb_archive ${local_path}/harfbuzz_src.7z)
+set(hb_api_url "https://api.github.com/repos/musescore/muse_deps/contents/harfbuzz/12.3.0/harfbuzz_src.7z?ref=legacy")
+
+if (NOT EXISTS ${hb_archive})
     file(MAKE_DIRECTORY ${local_path})
-    file(DOWNLOAD ${remote_url}/harfbuzz.cmake ${local_path}/harfbuzz.cmake
-        HTTPHEADER "Cache-Control: no-cache"
+    message(STATUS "[harfbuzz] Downloading source archive")
+    file(DOWNLOAD ${hb_api_url} ${hb_archive}
+        HTTPHEADER "Accept: application/vnd.github.raw+json"
+        STATUS hb_download_status
     )
+    list(GET hb_download_status 0 hb_download_code)
+    if (NOT hb_download_code EQUAL 0)
+        message(FATAL_ERROR "[harfbuzz] Failed to download source: ${hb_download_status}")
+    endif()
 endif()
 
-include(${local_path}/harfbuzz.cmake)
-
-# func from ${name}.cmake)
-cmake_language(CALL harfbuzz_Populate ${remote_url} ${local_path} "source" "" "")
+if (NOT EXISTS ${local_path}/harfbuzz)
+    file(ARCHIVE_EXTRACT INPUT ${hb_archive} DESTINATION ${local_path})
+endif()
 
 set(HB_HAVE_FREETYPE ON)
 

@@ -42,7 +42,7 @@
 #elif defined(Q_OS_WIN)
 #include "internal/platform/windows/windowsplatformtheme.h"
 #include "internal/platform/windows/winwindowscontroller.h"
-#elif defined(Q_OS_LINUX)
+#elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
 #include "internal/platform/linux/linuxplatformtheme.h"
 #include "internal/windowscontroller.h"
 #else
@@ -83,7 +83,7 @@ void UiModule::registerExports()
     #elif defined(Q_OS_WIN)
     m_platformTheme = std::make_shared<WindowsPlatformTheme>();
     m_windowsController = std::make_shared<WinWindowsController>(iocContext());
-    #elif defined(Q_OS_LINUX)
+    #elif defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
     m_platformTheme = std::make_shared<LinuxPlatformTheme>();
     m_windowsController = std::make_shared<WindowsController>();
     #else

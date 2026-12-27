@@ -83,3 +83,6 @@ __pycache__/
 /mscore/revision.h
 /share/sound/MuseScore_General*
 /VERSION
+
+# Android cross-compilation build directory
+/build.android/
