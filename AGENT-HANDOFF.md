@@ -211,3 +211,9 @@ cd /Users/youwei/WorkBuddy/2026-10-11-09-26-54 && ./.workbuddy-tmp/install_pad.s
 ### 6. 发布状态
 - 目标：提交全部改动，GitHub 仓库 `https://github.com/780566922/MuseScore` 创建 tag `v4.7.8-1` + Release，上传上述 APK（资产名须含 `android`/`arm64`）。走 REST API（github.com 常连不上，api.github.com 可用），token 从 `git credential-osxkeychain get`（host=github.com）取，代理 `http://127.0.0.1:7897`。
 - 注意：Release 的 `tag_name` 决定 updater “最新版本”；`v4.7.8-1` 与当前版本相同 → 真机检查更新显示“当前已是最新版本”，已匹配。
+
+### 7. 发布与更新链路真机验证（2026-12-30 15:28–15:35）
+- 已向 `https://github.com/780566922/MuseScore` 推送分支 `feat/android`（提交 `96af92d54629ef66360d01cf44f7c366ee45c6fa`，树与本地 `392ce69a91` 完全一致），创建 tag `v4.7.8-1` 与 Release（id 503572111），上传 `MuseScore-Studio-Android-arm64-v4.7.8-1.apk`（369,805,102 B，digest `sha256:d47c78e8dccec79bb3ad9a4d74c9efa507fa6740c663690d637a85a69deb0510`，与本地 APK 一致）；`releases/latest` 已返回 `v4.7.8-1`。
+- 真机复测 About 自动检查显示“当前已是最新版本”。
+- 临时发布 `v4.7.8-3` + 8.5KB 测试 APK 做完应用内下载/拉起安装端到端测试：启动 3 秒静默检查自动弹出 About（发现新版本 4.7.8-3 + release notes + 下载并安装/忽略按钮）→ 点击下载，文件完整写入 `files/updates/musescore-update.apk`（8,538 B，SHA-256 校验通过）→ 自动拉起系统安装授权页 `com.oplus.appdetail/.model.grant.InstallGrantActivity`（提示“允许 MuseScore Studio 安装应用吗？”），证明 `FileProvider + ACTION_VIEW` 链路可用。测试后已删除临时 Release/tag、app `files/updates` 与缓存，`releases/latest` 恢复为 `v4.7.8-1`。
+- 注意：镜像（gh-proxy 等）会按 URL 缓存旧资产；同一 tag/资产名重新发布后短时间可能仍下载到旧包，测试时换新 tag/文件名规避。正式升级只需递增 `MUSE_APP_VERSION_LABEL` 并保持资产名含 `.apk` + `arm64`。
