@@ -22,53 +22,103 @@
 
 #pragma once
 
-#include <functional>
-
 #include "iplaybackcommandscontroller.h"
 
 #include "global/types/ret.h"
+#include "global/async/asyncable.h"
 
 #include "global/modularity/ioc.h"
-#include "actions/actionable.h"
-#include "actions/iactionsdispatcher.h"
 #include "rcommand/commandable.h"
-#include "rcommand/commandtypes.h"
 #include "rcommand/icommanddispatcher.h"
 #include "rcommand/icommandsstate.h"
 #include "interactive/iinteractive.h"
+#include "project/iprojectsession.h"
+#include "notation/inotationconfiguration.h"
 #include "../iplaybackcontroller.h"
 #include "../iplaybackconfiguration.h"
+#include "../playbackcommands.h"
 
 namespace mu::playback {
-class PlaybackCommandsController : public IPlaybackCommandsController, public muse::Contextable, public muse::actions::Actionable,
-    public muse::rcommand::Commandable
+class PlaybackCommandsController : public IPlaybackCommandsController, public muse::Contextable, public muse::rcommand::Commandable,
+    public muse::async::Asyncable
 {
     muse::GlobalInject<IPlaybackConfiguration> configuration;
-    muse::ContextInject<muse::actions::IActionsDispatcher> actionsDispatcher = { this };
+    muse::GlobalInject<notation::INotationConfiguration> notationConfiguration;
     muse::ContextInject<muse::rcommand::ICommandDispatcher> dispatcher = { this };
     muse::ContextInject<muse::rcommand::ICommandsState> commandsState = { this };
     muse::ContextInject<IPlaybackController> playbackController = { this };
     muse::ContextInject<muse::IInteractive> interactive = { this };
+    muse::ContextInject<project::IProjectSession> projectSession = { this };
 public:
     PlaybackCommandsController(const muse::modularity::ContextPtr& ctx)
         : muse::Contextable(ctx) {}
 
     void init();
 
+    muse::Ret isPlayAllowed() const override;
+    muse::async::Notification isPlayAllowedChanged() const override;
+
+    muse::Ret isPlaySelectionAllowed() const override;
+    muse::async::Notification isPlaySelectionAllowedChanged() const override;
+
+    bool isPlaying() const override;
+    muse::async::Notification isPlayingChanged() const override;
+
+    bool isLoopEnabled() const override;
+    muse::async::Notification loopEnabledChanged() const override;
+
+    bool isMetronomeEnabled() const override;
+    muse::async::Notification isMetronomeEnabledChanged() const override;
+
+    bool isMidiInputEnabled() const override;
+    muse::async::Notification isMidiInputEnabledChanged() const override;
+
+    bool midiUseWrittenPitch() const override;
+    muse::async::Notification midiUseWrittenPitchChanged() const override;
+
+    bool isPlayRepeatsEnabled() const override;
+    muse::async::Notification isPlayRepeatsChanged() const override;
+
+    bool isPlayChordSymbolsEnabled() const override;
+    muse::async::Notification isPlayChordSymbolsChanged() const override;
+
+    bool playNotesWhenEditing() const override;
+    muse::async::Notification playNotesWhenEditingChanged() const override;
+
+    bool isAutomaticallyPanEnabled() const override;
+    muse::async::Notification isAutomaticallyPanEnabledChanged() const override;
+
+    bool isCountInEnabled() const override;
+    muse::async::Notification isCountInEnabledChanged() const override;
+
+    bool hasOnlineSounds() const override;
+    muse::async::Notification onlineSoundsChanged() const override;
+
 private:
 
-    muse::Ret rewind(const muse::rcommand::Params& params);
+    muse::Ret play(const PlayCommand& command);
+    muse::Ret pause(const PauseCommand& command);
+    muse::Ret rewind(const RewindCommand& command);
+    muse::Ret addLoop(const AddLoopCommand& command);
+    muse::Ret setMidiInputPitch(const SetMidiInputPitchCommand& command);
     muse::Ret showPlaybackSetup();
 
-    muse::Ret toggleMixerSection(const muse::rcommand::Params& params);
-    muse::Ret toggleAuxSend(const muse::rcommand::Params& params);
-    muse::Ret toggleAuxChannel(const muse::rcommand::Params& params);
+    muse::Ret toggleMixerSection(const ToggleMixerSectionCommand& command);
+    muse::Ret toggleAuxSend(const ToggleAuxSendCommand& command);
+    muse::Ret toggleAuxChannel(const ToggleAuxChannelCommand& command);
 
-    void registerCommand(const muse::rcommand::Command&, const std::function<muse::Ret()>&);
-    void registerCommand(const muse::rcommand::Command&, const std::function<muse::Ret(const muse::rcommand::Params&)>&);
+    template<muse::rcommand::TypedCommand C>
+    void registerCommand(muse::Ret (IPlaybackController::*)());
 
-    void registerCommand(const muse::rcommand::Command&, muse::Ret (IPlaybackController::*)());
-    template<typename P1>
-    void registerCommand(const muse::rcommand::Command&, muse::Ret (IPlaybackController::*)(P1), P1);
+    template<muse::rcommand::TypedCommand C>
+    void registerCommand(muse::Ret (PlaybackCommandsController::*)());
+    template<muse::rcommand::TypedCommand C>
+    void registerCommand(muse::Ret (PlaybackCommandsController::*)(const C&));
+
+    muse::async::Notification m_isPlayAllowedChanged;
+    muse::async::Notification m_isPlaySelectionAllowedChanged;
+    muse::async::Notification m_isPlayingChanged;
+    muse::async::Notification m_loopEnabledChanged;
+    muse::async::Notification m_midiUseWrittenPitchChanged;
 };
 }

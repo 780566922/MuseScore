@@ -75,7 +75,6 @@
 
 #include "log.h"
 
-using namespace mu;
 using namespace mu::engraving;
 
 namespace mu::engraving {
@@ -281,7 +280,7 @@ std::vector<int> Chord::noteDistances() const
 //   Chord
 //---------------------------------------------------------
 
-Chord::Chord(DummyParentOr<Segment> parent)
+Chord::Chord(DummyParentOr<Segment, Chord> parent)
     : ChordRest(ElementType::CHORD, parent)
 {
     m_stem             = 0;
@@ -289,7 +288,6 @@ Chord::Chord(DummyParentOr<Segment> parent)
     m_stemDirection    = DirectionV::AUTO;
     m_arpeggio         = 0;
     m_spanArpeggio     = 0;
-    m_endsNoteAnchoredLine    = false;
     m_noteType         = NoteType::NORMAL;
     m_stemSlash        = 0;
     m_noStem           = false;
@@ -328,12 +326,11 @@ Chord::Chord(const Chord& c, bool link)
     }
     m_stem          = 0;
     m_hook          = 0;
-    m_endsNoteAnchoredLine = false;
     m_arpeggio      = 0;
     m_stemSlash     = 0;
 
     m_spanArpeggio   = c.m_spanArpeggio;
-    m_graceIndex     = c.m_graceIndex;
+    m_graceIndex     = c.graceIndex();
     m_noStem         = c.m_noStem;
     m_showStemSlash  = c.m_showStemSlash;
     m_playEventType  = c.m_playEventType;
@@ -671,9 +668,6 @@ void Chord::add(EngravingItem* e)
     case ElementType::TREMOLO_SINGLECHORD:
         setTremoloSingleChord(item_cast<TremoloSingleChord*>(e));
         break;
-    case ElementType::GLISSANDO:
-        m_endsNoteAnchoredLine = true;
-        break;
     case ElementType::STEM:
         assert(!m_stem);
         m_stem = toStem(e);
@@ -692,7 +686,7 @@ void Chord::add(EngravingItem* e)
     {
         Chord* gc = toChord(e);
         assert(gc->noteType() != NoteType::NORMAL);
-        size_t idx = gc->graceIndex();
+        size_t idx = gc->m_graceIndex;
         gc->setFlag(ElementFlag::MOVABLE, true);
         m_graceNotes.insert(m_graceNotes.begin() + idx, gc);
     }
@@ -777,9 +771,6 @@ void Chord::remove(EngravingItem* e)
         break;
     case ElementType::TREMOLO_SINGLECHORD:
         setTremoloSingleChord(nullptr);
-        break;
-    case ElementType::GLISSANDO:
-        m_endsNoteAnchoredLine = false;
         break;
     case ElementType::STEM:
         m_stem = 0;
@@ -1073,7 +1064,8 @@ bool Chord::shouldHaveStem() const
            && !(durationType().type() == DurationType::V_HALF && staffType && staffType->isTabStaff()
                 && staffType->minimStyle() == TablatureMinimStyle::NONE)
            && !(measure() && measure()->stemless(staffIdx()))
-           && !(staffType && staffType->isTabStaff() && staffType->stemless());
+           && !(staffType && staffType->isTabStaff() && staffType->stemless())
+           && !(staff && staff->isJianpuStaff(tick()));
 }
 
 bool Chord::shouldHaveHook() const
@@ -1153,7 +1145,7 @@ void Chord::cmdUpdateNotes(AccidentalState* as, staff_idx_t staffIdx)
     StaffGroup staffGroup = st->staffTypeForElement(this)->group();
     if (staffGroup == StaffGroup::TAB) {
         Fraction tick = this->tick();
-        const StringData* stringData = part()->stringData(tick, st->idx());
+        const StringData* stringData = originPart()->stringData(tick, st->idx());
         for (Chord* ch : graceNotes()) {
             stringData->fretChords(ch);
         }
@@ -1161,7 +1153,7 @@ void Chord::cmdUpdateNotes(AccidentalState* as, staff_idx_t staffIdx)
         return;
     } else {
         // if not tablature, use instrument->useDrumset to set staffGroup (to allow pitched to unpitched in same staff)
-        staffGroup = st->part()->instrument(this->tick())->useDrumset() ? StaffGroup::PERCUSSION : StaffGroup::STANDARD;
+        staffGroup = originPart()->instrument(this->tick())->useDrumset() ? StaffGroup::PERCUSSION : StaffGroup::STANDARD;
     }
 
     // PITCHED_ and PERCUSSION_STAFF can go note by note
@@ -1222,7 +1214,7 @@ void Chord::cmdUpdateNotes(AccidentalState* as, staff_idx_t staffIdx)
             ch->sortNotes();
         }
     } else if (staffGroup == StaffGroup::PERCUSSION) {
-        const Instrument* instrument = part()->instrument(this->tick());
+        const Instrument* instrument = originPart()->instrument(this->tick());
         const Drumset* drumset = instrument->drumset();
         if (!drumset) {
             LOGW("no drumset");
@@ -1928,7 +1920,7 @@ void Chord::setSlash(bool flag, bool stemless)
                 dot->undoChangeProperty(Pid::VISIBLE, true);
             }
             if (staff()->isDrumStaff(tick())) {
-                const Drumset* ds = part()->instrument(tick())->drumset();
+                const Drumset* ds = originPart()->instrument(tick())->drumset();
                 int pitch = n->pitch();
                 if (ds && ds->isValid(pitch)) {
                     undoChangeProperty(Pid::STEM_DIRECTION, ds->stemDirection(pitch));
@@ -1994,24 +1986,16 @@ void Chord::setSlash(bool flag, bool stemless)
     }
 }
 
-//---------------------------------------------------------
-//  updateEndsNoteAnchoredLine
-//    sets/resets the chord m_endsNoteAnchoredLine according any note anchored line
-//    end into this chord or no.
-//---------------------------------------------------------
-
-void Chord::updateEndsNoteAnchoredLine()
+bool Chord::endsNoteAnchoredLine() const
 {
-    m_endsNoteAnchoredLine = false;         // assume no note anchored line ends here
-    // scan all chord notes for note anchored lines ending on this chord
-    for (Note* note : notes()) {
-        for (Spanner* sp : note->spannerBack()) {
-            if (sp->isGlissando() || (sp->isNoteLine() && toNoteLine(sp)->enforceMinLength())) {
-                m_endsNoteAnchoredLine = true;
-                return;
+    for (const Note* note : m_notes) {
+        for (const Spanner* sp : note->spannerBack()) {
+            if (sp->isGlissando() || sp->isGuitarBend() || (sp->isNoteLine() && toNoteLine(sp)->enforceMinLength())) {
+                return true;
             }
         }
     }
+    return false;
 }
 
 //---------------------------------------------------------
@@ -2041,7 +2025,7 @@ void Chord::removeMarkings(bool keepTremolo)
     }
 
     muse::DeleteAll(graceNotes());
-    graceNotes().clear();
+    m_graceNotes.clear();
     muse::DeleteAll(articulations());
     articulations().clear();
     for (Note* n : notes()) {
@@ -2161,6 +2145,18 @@ Chord* Chord::graceNoteAt(size_t idx) const
     }
 
     return m_graceNotes.at(idx);
+}
+
+size_t Chord::graceIndex() const
+{
+    const EngravingObject* mainChord = ownershipParent();
+    if (mainChord && mainChord->isChord()) {
+        const size_t position = muse::indexOf(toChord(mainChord)->graceNotes(), this);
+        if (position != muse::nidx) {
+            return position;
+        }
+    }
+    return m_graceIndex;
 }
 
 //---------------------------------------------------------

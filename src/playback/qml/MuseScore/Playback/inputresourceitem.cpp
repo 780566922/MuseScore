@@ -35,7 +35,6 @@
 
 #include "msbasicpresetscategories.h"
 
-using namespace mu;
 using namespace mu::playback;
 using namespace muse;
 using namespace muse::audio;
@@ -132,9 +131,7 @@ void InputResourceItem::requestAvailableResources()
 void InputResourceItem::handleMenuItem(const QString& menuItemId)
 {
     if (menuItemId == GET_MORE_SOUNDS_ID) {
-        const QString url = QString::fromStdString(globalConfiguration()->museHubWebUrl());
-        const QString urlParams("muse-sounds?utm_source=mss-mixer&utm_medium=mh&utm_campaign=mss-mixer-ms-mainpage");
-        platformInteractive()->openUrl(url + urlParams);
+        museHubLauncher()->open(musesounds::MuseHubPage::MuseSounds, "mixer_sounds");
         return;
     }
 

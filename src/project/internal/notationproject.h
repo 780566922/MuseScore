@@ -40,7 +40,7 @@
 #include "iprojectmigrator.h"
 
 #include "global/iglobalconfiguration.h"
-#include "context/iglobalcontext.h"
+#include "project/iprojectsession.h"
 
 namespace mu::engraving {
 class MscReader;
@@ -61,7 +61,7 @@ class NotationProject : public INotationProject, public muse::Contextable, publi
     muse::GlobalInject<INotationReadersRegister> readers;
     muse::GlobalInject<INotationWritersRegister> writers;
     muse::GlobalInject<engraving::rendering::IScoreRenderer> renderer;
-    muse::ContextInject<context::IGlobalContext> globalContext = { this };
+    muse::ContextInject<project::IProjectSession> projectSession = { this };
     muse::ContextInject<IProjectMigrator> migrator = { this };
 
 public:
@@ -120,7 +120,8 @@ private:
 
     muse::Ret loadTemplate(const ProjectCreateOptions& projectOptions);
 
-    muse::Ret doLoad(const muse::io::path_t& path, const OpenParams& params, const std::string& format);
+    muse::Ret doLoad(const muse::io::path_t& path, const OpenParams& params, const std::string& format,
+                     const ProjectCreateOptions* templateOptions = nullptr);
     muse::Ret doImport(const muse::io::path_t& path, const OpenParams& params);
 
     muse::Ret saveScore(const muse::io::path_t& path, const std::string& fileSuffix, bool generateBackup = true,

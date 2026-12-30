@@ -134,7 +134,7 @@ void ExportMidi::writeHeader(const CompatMidiRendererInternal::Context& context)
     staffIdx = 0;
     for (auto& track1: m_midiFile.tracks()) {
         Staff* staff  = m_score->staff(staffIdx);
-        KeyList* keys = staff->keyList();
+        const KeyList& keys = staff->keyList();
 
         bool initialKeySigFound = false;
         for (const RepeatSegment* rs : m_score->repeatList()) {
@@ -142,8 +142,8 @@ void ExportMidi::writeHeader(const CompatMidiRendererInternal::Context& context)
             int endTick    = startTick + rs->len();
             int tickOffset = rs->utick - rs->tick;
 
-            auto sk = keys->lower_bound(startTick);
-            auto ek = keys->lower_bound(endTick);
+            auto sk = keys.lower_bound(startTick);
+            auto ek = keys.lower_bound(endTick);
 
             for (auto ik = sk; ik != ek; ++ik) {
                 MidiEvent ev;
@@ -301,6 +301,12 @@ bool ExportMidi::write(QIODevice* device, bool midiExpandRepeats, bool exportRPN
                         if (event.isMuted()) {
                             continue;
                         }
+                        char eventPort    = m_score->masterScore()->midiPort(event.channel());
+                        char eventChannel = m_score->masterScore()->midiChannel(event.channel());
+                        if (port != eventPort || channel != eventChannel) {
+                            continue;
+                        }
+
                         if (event.discard() == staffIdx + 1 && event.velo() > 0) {
                             // turn note off so we can restrike it in another track
                             track.insert(CompatMidiRender::tick(context, item.first), MidiEvent(ME_NOTEON, channel,
@@ -325,12 +331,6 @@ bool ExportMidi::write(QIODevice* device, bool midiExpandRepeats, bool exportRPN
 
                         if (!exportRPNs && event.type() == ME_CONTROLLER && event.portamento()) {
                             // ignore portamento control events if exportRPN isn't switched on
-                            continue;
-                        }
-
-                        char eventPort    = m_score->masterScore()->midiPort(event.channel());
-                        char eventChannel = m_score->masterScore()->midiChannel(event.channel());
-                        if (port != eventPort || channel != eventChannel) {
                             continue;
                         }
 

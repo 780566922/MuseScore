@@ -43,7 +43,7 @@ namespace mu::engraving::read460 {
 class MeasureRead;
 }
 
-namespace mu::engraving::read500 {
+namespace mu::engraving::read480 {
 class MeasureRead;
 }
 
@@ -356,6 +356,7 @@ public:
     bool isMeasureRepeatGroup(staff_idx_t staffIdx) const;
     bool isMeasureRepeatGroupWithNextM(staff_idx_t staffIdx) const;
     bool isMeasureRepeatGroupWithPrevM(staff_idx_t staffIdx) const;
+    bool measureRepeatKeepsWithNext() const;
     Measure* firstOfMeasureRepeatGroup(staff_idx_t staffIdx) const;     // used to find beginning of group
     MeasureRepeat* measureRepeatElement(staff_idx_t staffIdx) const;    // get measure repeat element from anywhere within group
     int measureRepeatNumMeasures(staff_idx_t staffIdx) const;
@@ -388,6 +389,8 @@ public:
     const BarLine* startBarLine(staff_idx_t staffIdx, bool first = false) const;
     void triggerLayout() const override;
     void triggerLayout(staff_idx_t staffIdx) const;
+
+    int measureIndex() const; //! NOTE: does not include all MeasureBase types (see MeasureBase::measureBaseIndex)
 
     void checkHeader();
     void checkTrailer();

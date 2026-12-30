@@ -225,8 +225,8 @@ void ScoreHorizontalViewLayout::layoutLinear(LayoutContext& ctx)
                             }
                         }
                         ChordLayout::layoutSpanners(c, ctx);
-                        if (c->tremoloSingleChord()) {
-                            TremoloLayout::layout(c->tremoloSingleChord(), ctx);
+                        if (TremoloSingleChord* tremolo = c->tremoloSingleChord()) {
+                            TremoloLayout::layout(tremolo, tremolo->mutldata(), ctx);
                         } else if (c->tremoloTwoChord()) {
                             TremoloTwoChord* t = c->tremoloTwoChord();
                             Chord* c1 = t->chord1();
@@ -278,7 +278,7 @@ void ScoreHorizontalViewLayout::layoutSystemLockIndicators(System* system)
         SystemLockIndicator* lockIndicator = Factory::createSystemLockIndicator(system, lock);
         lockIndicator->setTrack(0);
         system->addSystemLockIndicator(lockIndicator);
-        TLayout::layoutIndicatorIcon(lockIndicator, lockIndicator->mutldata());
+        TLayout::layoutSystemIndicatorIcon(lockIndicator, lockIndicator->mutldata());
     }
 }
 

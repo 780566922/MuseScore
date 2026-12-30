@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<museScore version="5.00">
+<museScore version="4.80">
   <Score>
     <Division>480</Division>
     <Part>
@@ -76,6 +76,26 @@
           <endTuplet/>
           <Rest><durationType>quarter</durationType></Rest>
           <Rest><durationType>quarter</durationType></Rest>
+          <Rest><durationType>quarter</durationType></Rest>
+          <Rest><durationType>quarter</durationType></Rest>
+          <endTuplet/>
+        </voice>
+      </Measure>
+      <Measure>
+        <voice>
+          <Tuplet><normalNotes>4</normalNotes><actualNotes>5</actualNotes><baseNote>quarter</baseNote><Number><style>tuplet</style><text>5</text></Number></Tuplet>
+          <Tuplet><normalNotes>2</normalNotes><actualNotes>3</actualNotes><baseNote>eighth</baseNote><Number><style>tuplet</style><text>3</text></Number></Tuplet>
+          <Rest><durationType>eighth</durationType></Rest>
+          <Rest><durationType>eighth</durationType></Rest>
+          <Rest><durationType>eighth</durationType></Rest>
+          <endTuplet/>
+          <Rest><durationType>eighth</durationType></Rest>
+          <Rest><durationType>eighth</durationType></Rest>
+          <Tuplet><normalNotes>2</normalNotes><actualNotes>3</actualNotes><baseNote>eighth</baseNote><Number><style>tuplet</style><text>3</text></Number></Tuplet>
+          <Rest><durationType>eighth</durationType></Rest>
+          <Rest><durationType>eighth</durationType></Rest>
+          <Rest><durationType>eighth</durationType></Rest>
+          <endTuplet/>
           <Rest><durationType>quarter</durationType></Rest>
           <Rest><durationType>quarter</durationType></Rest>
           <endTuplet/>

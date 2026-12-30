@@ -98,9 +98,7 @@ void OutputResourceItem::handleMenuItem(const QString& menuItemId)
         updateCurrentFxParams(AudioResourceMeta());
         return;
     } else if (menuItemId == GET_MORE_EFFECTS) {
-        const QString url = QString::fromStdString(globalConfiguration()->museHubWebUrl());
-        const QString urlParams("plugins?utm_source=mss-mixer-fx&utm_medium=mh-fx&utm_campaign=mss-mixer-fx-mainpage");
-        platformInteractive()->openUrl(url + urlParams);
+        museHubLauncher()->open(musesounds::MuseHubPage::Plugins, "mixer_fx");
         return;
     }
 

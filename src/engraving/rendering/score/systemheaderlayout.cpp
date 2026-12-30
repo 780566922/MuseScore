@@ -1133,25 +1133,8 @@ String SystemHeaderLayout::formattedGroupName(System* system, Part* part, const 
     }
 }
 
-Part* SystemHeaderLayout::originPartForStaff(staff_idx_t staffIdx, const SharedTrackMap& trackMap,
-                                             const std::vector<Part*>& originParts)
-{
-    if (originParts.empty()) {
-        return nullptr;
-    }
-
-    Score* score = originParts.front()->score();
-    for (auto [originTrack, sharedTrack] : trackMap) {
-        if (track2staff(sharedTrack) == staffIdx && track2voice(sharedTrack) == 0) {
-            return score->staff(track2staff(originTrack))->part();
-        }
-    }
-
-    return nullptr;
-}
-
 String SystemHeaderLayout::formattedSharedStaffLabel(staff_idx_t staffIdx, const SharedTrackMap& trackMap,
-                                                     const std::vector<Part*>& originParts)
+                                                     const std::vector<Part*>& originParts, const Fraction& tick)
 {
     if (originParts.empty()) {
         return String();
@@ -1169,16 +1152,30 @@ String SystemHeaderLayout::formattedSharedStaffLabel(staff_idx_t staffIdx, const
     std::vector<const Instrument*> instrumentsMappedToFirstVoice;
     std::vector<const Instrument*> instrumentsMappedToSecondVoice;
     for (auto [originTrack, sharedTrack] : trackMap) {
-        if (track2staff(sharedTrack) == staffIdx) {
-            if (track2voice(sharedTrack) == 0) {
-                instrumentsMappedToFirstVoice.push_back(score->staff(track2staff(originTrack))->part()->instrument());
-            } else {
-                instrumentsMappedToSecondVoice.push_back(score->staff(track2staff(originTrack))->part()->instrument());
-            }
+        if (track2voice(originTrack) != 0) {
+            // Other voices of an origin part with multiple voices - the part is labelled for its first voice
+            continue;
+        }
+        if (track2staff(sharedTrack) != staffIdx) {
+            continue;
+        }
+        const Instrument* instr = score->staff(track2staff(originTrack))->part()->instrument(tick);
+        if (instr->number() == 0) {
+            // Unnumbered instruments aren't labelled
+            continue;
+        }
+        if (track2voice(sharedTrack) == 0) {
+            instrumentsMappedToFirstVoice.push_back(instr);
+        } else {
+            instrumentsMappedToSecondVoice.push_back(instr);
         }
     }
 
     size_t totInstrumentCount = instrumentsMappedToFirstVoice.size() + instrumentsMappedToSecondVoice.size();
+
+    if (totInstrumentCount == 0) {
+        return String();
+    }
 
     SharedLabelOrientation actualOrientation;
     switch (orientation) {
@@ -1443,15 +1440,10 @@ void SystemHeaderLayout::setSharedPartNames(SharedPart* sharedPart, staff_idx_t 
         return;
     }
 
-    if (!sharedPart->isSameInstruments()) {
-        // TODO
-        return;
-    }
-
-    const Instrument* instr = sharedPart->instrument();
+    const Instrument* instr = sharedPart->instrument(tick);
     bool useGroup = useGroupNames(instr->group(), ctx) && sharedPart->isSameInstrumentsAtTick(tick);
 
-    const SharedTrackMap& trackMap = sharedPart->trackMapAtTick(tick);
+    const SharedTrackMap& trackMap = sharedPart->staveSharingStateAtTick(tick).sharedTrackMap();
     const std::vector<Part*> originParts = sharedPart->originParts();
 
     // If using group names, assign normal PART name (one name covers all shared staves). Obtains the style
@@ -1468,7 +1460,7 @@ void SystemHeaderLayout::setSharedPartNames(SharedPart* sharedPart, staff_idx_t 
 
     for (size_t relStaffIdx = 0; relStaffIdx < sharedPart->nstaves(); ++relStaffIdx) {
         size_t globalStaffIdx = startStaffIdx + relStaffIdx;
-        Part* originPart = originPartForStaff(globalStaffIdx, trackMap, originParts);
+        Part* originPart = sharedPart->originPartForStaff(globalStaffIdx, tick);
 
         InstrumentLabelVisibility partVisibility
             = resolveInstrumentLabelVisibility(ctx.dom().staff(globalStaffIdx), tick, ctx, ctx.state().firstSystem());
@@ -1496,7 +1488,7 @@ void SystemHeaderLayout::setSharedPartNames(SharedPart* sharedPart, staff_idx_t 
 
         String staffLabel;
         if (!hidePartName) {
-            staffLabel = formattedSharedStaffLabel(globalStaffIdx, trackMap, originParts);
+            staffLabel = formattedSharedStaffLabel(globalStaffIdx, trackMap, originParts, tick);
         }
 
         updateName(system, globalStaffIdx, ctx, staffLabel, partNameType, InstrumentNameRole::STAFF);

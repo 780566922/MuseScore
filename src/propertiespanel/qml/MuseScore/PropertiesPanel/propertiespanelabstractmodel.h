@@ -34,15 +34,14 @@
 
 #include "internal/ielementrepositoryservice.h"
 #include "notation/inotation.h"
-#include "context/iglobalcontext.h"
-#include "actions/iactionsdispatcher.h"
-#include "shortcuts/ishortcutsregister.h"
+#include "project/iprojectsession.h"
 #include "modularity/ioc.h"
 #include "propertyitem.h"
 #include "pointfpropertyitem.h"
 #include "ui/view/iconcodes.h"
-#include "ui/iuiactionsregister.h"
 #include "types/commontypes.h"
+#include "rcommand/icommanddispatcher.h"
+#include "shortcuts/icommandshortcutsregister.h"
 
 namespace mu::propertiespanel {
 using MeasurementUnits = CommonTypes::MeasurementUnits;
@@ -64,19 +63,18 @@ class PropertiesPanelAbstractModel : public QObject, public muse::async::Asyncab
     QML_UNCREATABLE("Not creatable as it is abstract base class")
 
 public:
-    muse::ContextInject<context::IGlobalContext> context = { this };
-    muse::ContextInject<muse::actions::IActionsDispatcher> dispatcher = { this };
-    muse::ContextInject<muse::ui::IUiActionsRegister> uiActionsRegister = { this };
-    muse::ContextInject<muse::shortcuts::IShortcutsRegister> shortcutsRegister = { this };
+    muse::GlobalInject<muse::shortcuts::ICommandShortcutsRegister> commandShortcutsRegister;
+    muse::ContextInject<project::IProjectSession> context = { this };
+    muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher = { this };
 
 public:
     enum class PropertiesPanelSectionType {
         SECTION_UNDEFINED = -1,
         SECTION_GENERAL,
         SECTION_MEASURES,
+        SECTION_NOTATION,
         SECTION_SYSTEM_PAGE_LAYOUT,
         SECTION_EMPTY_STAVES,
-        SECTION_NOTATION,
         SECTION_TEXT,
         SECTION_SCORE_DISPLAY,
         SECTION_SCORE_APPEARANCE,
@@ -114,6 +112,7 @@ public:
         TYPE_OTTAVA,
         TYPE_VOLTA,
         TYPE_VIBRATO,
+        TYPE_BOXLINE,
         TYPE_SLUR,
         TYPE_HAMMER_ON_PULL_OFF,
         TYPE_TIE,
@@ -160,6 +159,14 @@ public:
     };
     Q_ENUM(PropertiesPanelModelType)
 
+    // Combines Pid::PLACEMENT and Pid::CENTER_ON_STAFF into a single choice, for items that support centring on the staff
+    enum class Position {
+        POSITION_ABOVE = int(mu::engraving::PlacementV::ABOVE),
+        POSITION_BELOW = int(mu::engraving::PlacementV::BELOW),
+        POSITION_CENTER
+    };
+    Q_ENUM(Position)
+
     explicit PropertiesPanelAbstractModel(QObject* parent, const muse::modularity::ContextPtr& iocCtx,
                                           IElementRepositoryService* repository = nullptr,
                                           mu::engraving::ElementType elementType = mu::engraving::ElementType::INVALID);
@@ -175,7 +182,7 @@ public:
     static PropertiesPanelModelType modelTypeByElementKey(const ElementKey& elementKey);
     static std::set<PropertiesPanelModelType> modelTypesByElementKeys(const ElementKeySet& elementKeySet);
     static std::set<PropertiesPanelSectionType> sectionTypesByElementKeys(const ElementKeySet& elementKeySet, bool isRange,
-                                                                          const QList<mu::engraving::EngravingItem*>& selectedElementList = {});
+                                                                          const QList<mu::engraving::EngravingItem*>& elementList = {});
     virtual bool isEmpty() const;
 
     virtual void createProperties() = 0;
@@ -236,6 +243,10 @@ protected:
     void loadPropertyItem(PropertyItem* propertyItem, const QList<engraving::EngravingItem*>& elements,
                           ConvertPropertyValueFunc convertElementPropertyValueFunc = nullptr);
 
+    void loadPositionPropertyItem(PropertyItem* propertyItem);
+    void setPosition(PropertyItem* propertyItem, Position position);
+    void resetPosition(PropertyItem* propertyItem);
+
     bool isNotationExisting() const;
 
     engraving::PropertyValue valueToElementUnits(const mu::engraving::Pid& pid, const QVariant& value,
@@ -261,7 +272,7 @@ protected:
 
     QList<mu::engraving::EngravingItem*> m_elementList;
 
-    QString shortcutsForActionCode(std::string code) const;
+    QString shortcutsForCommand(const muse::rcommand::Command& command) const;
 
 protected slots:
     void onPropertyValueChanged(const mu::engraving::Pid pid, const QVariant& newValue);
@@ -273,7 +284,7 @@ protected slots:
     void updatemeasurementUnits();
 
 private:
-    static bool showPartsSection(const QList<mu::engraving::EngravingItem*>& selectedElementList);
+    static bool showPartsSection(const QList<mu::engraving::EngravingItem*>& elementList);
 
     void initPropertyItem(PropertyItem* propertyItem, std::function<void(const mu::engraving::Pid propertyId,
                                                                          const QVariant& newValue)> onPropertyChangedCallBack = nullptr,

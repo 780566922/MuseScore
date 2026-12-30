@@ -22,14 +22,30 @@
 
 #pragma once
 
+#include <QVariantMap>
+
 #include "abstractlayoutpaneltreeitem.h"
 
 #include "notation/inotation.h"
 
 namespace mu::instrumentsscene {
+struct LinkIndicator {
+    bool up = false;
+    bool down = false;
+    bool showsIcon = false;
+    bool dimmed = false;
+
+    bool operator==(const LinkIndicator&) const = default;
+    QVariantMap toMap() const;
+};
+
 class StaffTreeItem : public AbstractLayoutPanelTreeItem
 {
     Q_OBJECT
+
+    Q_PROPERTY(bool isLinked READ isLinked NOTIFY linkedStavesChanged FINAL)
+    Q_PROPERTY(QString linkDescription READ linkDescription NOTIFY linkedStavesChanged FINAL)
+    Q_PROPERTY(QVariantMap linkIndicator READ linkIndicatorMap NOTIFY linkIndicatorChanged FINAL)
 
     QML_ELEMENT;
     QML_UNCREATABLE("Must be created in C++ only")
@@ -39,7 +55,28 @@ public:
 
     void init(const notation::Staff* masterStaff);
 
+    QString staffName() const;
+
+    bool isLinked() const;
+    QString linkDescription() const;
+    void setLinkedStaffTitles(const QStringList& titles);
+
+    const LinkIndicator& linkIndicator() const;
+    QVariantMap linkIndicatorMap() const;
+    void setLinkIndicator(const LinkIndicator& indicator);
+
+    void collectRemoval(notation::INotationParts::ItemsRemoval& removal) const override;
+
+signals:
+    void linkedStavesChanged();
+    void linkIndicatorChanged();
+
 private:
+    void updateAccessibleTitle();
+
     bool m_isInited = false;
+    QString m_staffName;
+    QStringList m_linkedStaffTitles;
+    LinkIndicator m_linkIndicator;
 };
 }

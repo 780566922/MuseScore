@@ -44,7 +44,9 @@ public:
 
     void initStyle();
 
-    virtual EngravingObject* propertyDelegate(Pid) const override;
+    PropertyDelegate resolvePropertyDelegate(Pid) const override;
+
+    bool autoplaceApplies() const override;
 
     TextLine* textLine() const { return toTextLine(spanner()); }
 };
@@ -59,13 +61,14 @@ class TextLine final : public TextLineBase
     DECLARE_CLASSOF(ElementType::TEXTLINE)
 
 public:
-    TextLine(DummyParentOr<EngravingItem> parent, bool system=false);
+    TextLine(DummyParentOr<Note> parent, bool system=false);
     TextLine(const TextLine&);
     ~TextLine() {}
 
     void undoChangeProperty(Pid id, const PropertyValue&, PropertyFlags ps) override;
 
     TextLine* clone() const override { return new TextLine(*this); }
+    void setOwnershipParent(DummyParentOr<Note> parent) { EngravingItem::setOwnershipParent(parent); }
 
     Anchor anchor() const override { return Anchor::SEGMENT; }
 
@@ -79,8 +82,22 @@ public:
     bool setProperty(Pid id, const PropertyValue&) override;
     PropertyValue getProperty(Pid id) const override;
 
+    void reset() override;
+
+    PointF defaultPos() const override;
+
+    bool autoplaceApplies() const override { return TextLineBase::autoplaceApplies() && !m_centerOnStaff; }
+
+    bool centerOnStaff() const { return m_centerOnStaff; }
+    bool setCenterOnStaff(bool v);
+
+    bool canCenterOnStaff() const { return !systemFlag(); }
+
 protected:
     Sid defaultPosSid() const override;
+
+private:
+    bool m_centerOnStaff = false; // When true, every segment is vertically centred on its staff and placement is ignored
 };
 } // namespace mu::engraving
 #endif

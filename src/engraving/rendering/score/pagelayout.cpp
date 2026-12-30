@@ -249,7 +249,7 @@ void PageLayout::collectPage(LayoutContext& ctx)
         }
 
         if (ctx.dom().lastSegment()) {
-            float curPercent = static_cast<float>(ctx.state().measureNumber()) / ctx.dom().lastSegment()->measure()->index();
+            float curPercent = static_cast<float>(ctx.state().measureNumber()) / ctx.dom().lastSegment()->measure()->measureBaseIndex();
             page->score()->layoutProgressChannel().send(curPercent);
         }
 
@@ -401,7 +401,7 @@ void PageLayout::collectPage(LayoutContext& ctx)
         }
 
         if (StaffVisibilityIndicator* visibilityIndicator = s->staffVisibilityIndicator()) {
-            TLayout::layoutIndicatorIcon(visibilityIndicator, visibilityIndicator->mutldata());
+            TLayout::layoutSystemIndicatorIcon(visibilityIndicator, visibilityIndicator->mutldata());
         }
     }
 

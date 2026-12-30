@@ -28,6 +28,7 @@
 #include "global/iglobalconfiguration.h"
 #include "io/ifilesystem.h"
 #include "notation/inotationconfiguration.h"
+#include "notation/view/inotationviewconfiguration.h"
 #include "cloud/icloudconfiguration.h"
 #include "languages/ilanguagesservice.h"
 
@@ -37,7 +38,7 @@ namespace mu::project {
 class ProjectConfiguration : public IProjectConfiguration, public muse::Contextable
 {
     muse::GlobalInject<muse::IGlobalConfiguration> globalConfiguration;
-    muse::GlobalInject<notation::INotationConfiguration> notationConfiguration;
+    muse::GlobalInject<notation::INotationViewConfiguration> notationViewConfiguration;
     muse::GlobalInject<muse::cloud::ICloudConfiguration> cloudConfiguration;
     muse::GlobalInject<muse::io::IFileSystem> fileSystem;
     muse::GlobalInject<muse::languages::ILanguagesService> languagesService;
@@ -135,9 +136,11 @@ public:
 
     QUrl supportForumUrl() const override;
 
+    QUrl dotComUrl(const QString& utmContent) const override;
     QUrl dotComBugReportUrl() const override;
 
     QUrl scoreUploadingGuidelinesUrl() const override;
+    QUrl termsOfUseUrl() const override;
 
     bool openDetailedProjectUploadedDialog() const override;
     void setOpenDetailedProjectUploadedDialog(bool show) override;
@@ -154,6 +157,7 @@ public:
     muse::async::Channel<int> numberOfSavesToGenerateAudioChanged() const override;
 
     muse::io::path_t temporaryMp3FilePathTemplate() const override;
+    muse::io::path_t temporaryDownloadedFilePathTemplate(const std::string& suffix) const override;
 
     muse::io::path_t projectBackupPath(const muse::io::path_t& projectPath) const override;
 

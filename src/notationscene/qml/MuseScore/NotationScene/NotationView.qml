@@ -104,9 +104,13 @@ FocusScope {
                 verticalScrollbarSize: notationView.verticalScrollbarSize
                 startVerticalScrollPosition: notationView.startVerticalScrollPosition
 
-                NotationPaintView {
+                NotationScene {
                     id: notationView
+                    automationLinesLayer: automationLinesLayer
+                    syncMatrixWithViewState: true
                     anchors.fill: parent
+
+                    accessibleParent: fakeNavCtrl.accessible
 
                     property NavigationPanel navigationPanel: NavigationPanel {
                         name: "ScoreView"
@@ -154,8 +158,13 @@ FocusScope {
                         fakeNavCtrl.requestActive()
                     }
 
-                    onShowContextMenuRequested: function (elementType, viewPos) {
-                        contextMenuModel.loadItems(elementType)
+                    onShowElementContextMenuRequested: function (elementType, viewPos) {
+                        contextMenuModel.loadElementItems(elementType)
+                        contextMenuLoader.show(viewPos, contextMenuModel.items)
+                    }
+
+                    onShowAutomationPointContextMenuRequested: function(viewPos) {
+                        contextMenuModel.loadAutomationPointItems()
                         contextMenuLoader.show(viewPos, contextMenuModel.items)
                     }
 
@@ -173,6 +182,17 @@ FocusScope {
 
                     onHideElementPopupRequested: {
                         popUpLoader.updateShow(AbstractElementPopupModel.TYPE_UNDEFINED);
+                    }
+
+                    onShowAutomationTooltipRequested: function(viewPos, val) {
+                        automationTooltipAnchor.x = viewPos.x
+                        automationTooltipAnchor.y = viewPos.y - 8 // 8 for padding between tooltip and point
+                        automationTooltip.value = val
+                        automationTooltip.show(/*noDelay*/ true)
+                    }
+
+                    onHideAutomationTooltipRequested: {
+                        automationTooltip.hide(/*noDelay*/ true)
                     }
 
                     onViewportChanged: {
@@ -226,9 +246,46 @@ FocusScope {
                         }
                     }
 
+                    Item {
+                        id: automationTooltipAnchor
+
+                        width: 0
+                        height: 0
+
+                        ValueTooltip {
+                            id: automationTooltip
+                        }
+                    }
+
                     NotationRegionsBeingProcessedView {
                         notationViewRect: Qt.rect(notationView.x, notationView.y, notationView.width, notationView.height)
                         notationViewMatrix: notationView.matrix
+                    }
+
+                    Item {
+                        id: automationLinesLayer
+                        anchors.fill: parent
+                        clip: true
+                    }
+
+                    Loader {
+                        id: automationWidgetsLoader
+                        anchors.fill: parent
+                        active: notationView.automationMode
+
+                        sourceComponent: Item {
+                            anchors.fill: parent
+                            clip: true
+
+                            Repeater {
+                                model: notationView.automationWidgetAnchorPositions.length
+
+                                AutomationWidget {
+                                    required property int index
+                                    anchorPositionData: notationView.automationWidgetAnchorPositions[index] ?? null
+                                }
+                            }
+                        }
                     }
                 }
 

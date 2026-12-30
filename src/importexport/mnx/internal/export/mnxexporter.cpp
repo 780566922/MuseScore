@@ -101,8 +101,8 @@ mnx::Fermata MnxExporter::mnxFermataFromFermata(const Fermata* fermata)
 {
     mnx::Fermata result;
     result.set_or_clear_duration(toMnxFermataDuration(fermata->fermataType()));
-    result.set_or_clear_symbol(toMnxFermataSymbol(fermata->symId()));
-    result.set_or_clear_orient(toMnxOrientation(fermata->placement()));
+    result.set_or_clear_symbol(toMnxFermataSymbol(Fermata::symIdForFermataType(fermata->fermataType(), fermata->placeAbove())));
+    result.set_or_clear_placement(toMnxPlacement(fermata->placement()));
     return result;
 }
 
@@ -194,8 +194,9 @@ muse::Ret MnxExporter::exportMnx()
         }
     }
 
+    mnx::MnxMetaData::Support support = m_mnxDocument.mnx().ensure_support();
+    support.set_useLyricExtenders(true);
     if (m_exportBeams) {
-        mnx::MnxMetaData::Support support = m_mnxDocument.mnx().ensure_support();
         support.set_useBeams(true);
     }
 
@@ -203,7 +204,7 @@ muse::Ret MnxExporter::exportMnx()
     if (!createParts()) {
         const String msg = muse::TranslatableString(
             "importexport/mnx",
-            "MNX export skipped because the score contains no exportable parts. (Tablature is not supported yet).").str;
+            "MNX export skipped because the score contains no exportable parts. (Tablature is not supported yet).").translated();
         return muse::make_ret(muse::Ret::Code::NotSupported, msg);
     }
     createLayout(m_exportedStaves, "full-score");

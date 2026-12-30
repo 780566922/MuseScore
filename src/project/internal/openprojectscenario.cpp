@@ -33,12 +33,14 @@
 #include "cloud/cloudtypes.h"
 #include "engraving/engravingerrors.h"
 #include "engraving/infrastructure/mscio.h"
+#include "engraving/types/constants.h"
 
 #include "notation/imasternotation.h"
 #include "notation/inotation.h"
 
 #include "inotationproject.h"
 #include "projecterrors.h"
+#include "types/projectmeta.h"
 #include "types/projecturis.h"
 
 #include "log.h"
@@ -47,6 +49,22 @@ using namespace mu::project;
 using namespace mu::notation;
 using namespace muse;
 using muse::async::Promise;
+
+//! NOTE A deep link may carry a token: it must not get into the log
+static QString urlForLog(const QUrl& url)
+{
+    QUrlQuery query(url);
+    if (!query.hasQueryItem(QStringLiteral("token"))) {
+        return url.toString();
+    }
+
+    query.removeAllQueryItems(QStringLiteral("token"));
+    query.addQueryItem(QStringLiteral("token"), QStringLiteral("***"));
+
+    QUrl redacted(url);
+    redacted.setQuery(query);
+    return redacted.toString();
+}
 
 bool OpenProjectScenario::isBusy(BusyStatus status) const
 {
@@ -192,7 +210,7 @@ void OpenProjectScenario::showCloudOpenError(const Ret& ret) const
     case int(cloud::Err::NetworkError):
         message = muse::mtrc("project/cloud", "Could not connect to <a href=\"%1\">MuseScore.com</a>. "
                                               "Please check your internet connection or try again later.")
-                  .arg(u"https://musescore.com").toStdString();
+                  .arg(configuration()->dotComUrl("error_dialog").toString()).toStdString();
         break;
     default:
         message = muse::trc("project/cloud", "Please try again later.");
@@ -209,7 +227,7 @@ bool OpenProjectScenario::isUrlSupported(const QUrl& url) const
     }
 
     if (url.scheme() == MUSESCORE_URL_SCHEME) {
-        if (url.host() == OPEN_SCORE_URL_HOSTNAME) {
+        if (url.host() == OPEN_SCORE_URL_HOSTNAME || url.host() == OPEN_FILE_URL_HOSTNAME) {
             return true;
         }
     }
@@ -248,7 +266,7 @@ Promise<Ret> OpenProjectScenario::openProject(const muse::rcommand::Params& para
 
 Promise<Ret> OpenProjectScenario::openProject(const ProjectFile& file)
 {
-    LOGI() << "Try open project: url = " << file.url.toString() << ", displayNameOverride = " << file.displayNameOverride;
+    LOGI() << "Try open project: url = " << urlForLog(file.url) << ", displayNameOverride = " << file.displayNameOverride;
 
     if (file.isNull()) {
         return selectScoreOpeningFile().then<Ret>(this, [this](const io::path_t& askedPath, auto resolve) {
@@ -300,7 +318,7 @@ Promise<Ret> OpenProjectScenario::openProject(const muse::io::path_t& givenPath,
 
         //! Step 4. Check, if a any project is already open in the current window,
         //! then create a new instance
-        if (globalContext()->currentProject()) {
+        if (projectSession()->project()) {
             QStringList args;
             args << actualPath.toQString();
 
@@ -383,21 +401,77 @@ Promise<Ret> OpenProjectScenario::loadWithFallback(const std::shared_ptr<INotati
                                                    const muse::io::path_t& loadPath,
                                                    const std::string& format)
 {
-    Ret result = project->load(loadPath, OpenParams(), format);
+    return askAboutMigrationIfNeed(loadPath)
+           .then<Ret>(this, [this, project, loadPath, format](const Ret& answered, auto resolve) {
+        if (!answered) {
+            return resolve(answered);
+        }
 
-    if (result || result.code() == static_cast<int>(Ret::Code::Cancel)) {
-        return resolvedPromise(result);
-    }
+        Ret result = project->load(loadPath, OpenParams(), format);
 
-    return shouldRetryLoadAfterError(result, loadPath)
-           .then<Ret>(this, [project, loadPath, format, result](bool forceLoad, auto resolve) {
-        if (!forceLoad) {
+        if (result || result.code() == static_cast<int>(Ret::Code::Cancel)) {
             return resolve(result);
         }
 
-        OpenParams params;
-        params.forceMode = forceLoad;
-        return resolve(project->load(loadPath, params, format));
+        shouldRetryLoadAfterError(result, loadPath)
+        .onResolve(this, [project, loadPath, format, result, resolve](bool forceLoad) {
+            if (!forceLoad) {
+                (void)resolve(result);
+                return;
+            }
+
+            OpenParams params;
+            params.forceMode = forceLoad;
+            (void)resolve(project->load(loadPath, params, format));
+        });
+
+        return Promise<Ret>::dummy_result();
+    });
+}
+
+Promise<Ret> OpenProjectScenario::askAboutMigrationIfNeed(const muse::io::path_t& filePath)
+{
+    //! NOTE The version is read even if the thumbnail is broken; without it, loading tells what is wrong with the file
+    const RetVal<ProjectMeta> meta = mscMetaReader()->readMeta(filePath);
+    if (meta.val.mscVersion == 0) {
+        return resolvedPromise(make_ok());
+    }
+
+    const MigrationType migrationType = migrator()->migrationType(meta.val.mscVersion);
+    if (migrationType == MigrationType::Unknown) {
+        return resolvedPromise(make_ok());
+    }
+
+    const MigrationOptions options = configuration()->migrationOptions(migrationType);
+    if (!options.isAskAgain) {
+        return resolvedPromise(make_ok());
+    }
+
+    UriQuery query(MIGRATION_URI);
+    query.addParam("appVersion", Val(meta.val.musescoreVersion));
+    query.addParam("migrationType", Val(migrationType));
+    query.addParam("isApplyLeland", Val(options.isApplyLeland));
+    query.addParam("isApplyEdwin", Val(options.isApplyEdwin));
+    query.addParam("isRemapPercussion", Val(options.isRemapPercussion));
+
+    return openDialog(query).then<Ret>(this, [this, migrationType](const RetVal<Val>& rv, auto resolve) {
+        if (!rv.ret) {
+            return resolve(rv.ret);
+        }
+
+        const QVariantMap vals = rv.val.toQVariant().toMap();
+
+        MigrationOptions answer;
+        answer.appVersion = mu::engraving::Constants::MSC_VERSION;
+        answer.isApplyMigration = vals.value("isApplyMigration").toBool();
+        answer.isAskAgain = vals.value("isAskAgain").toBool();
+        answer.isApplyLeland = vals.value("isApplyLeland").toBool();
+        answer.isApplyEdwin = vals.value("isApplyEdwin").toBool();
+        answer.isRemapPercussion = vals.value("isRemapPercussion").toBool();
+
+        configuration()->setMigrationOptions(migrationType, answer);
+
+        return resolve(make_ok());
     });
 }
 
@@ -417,7 +491,7 @@ Promise<Ret> OpenProjectScenario::doOpenProject(const muse::io::path_t& filePath
             recentFilesController()->prependRecentFile(makeRecentFile(project));
         }
 
-        globalContext()->setCurrentProject(project);
+        projectSession()->setProject(project);
 
         return resolve(finishOpening());
     });
@@ -445,7 +519,7 @@ Promise<Ret> OpenProjectScenario::doOpenCloudProject(const muse::io::path_t& fil
             recentFilesController()->prependRecentFile(makeRecentFile(project));
         }
 
-        globalContext()->setCurrentProject(project);
+        projectSession()->setProject(project);
 
         return resolve(finishOpening());
     });
@@ -465,7 +539,7 @@ Promise<Ret> OpenProjectScenario::doOpenCloudProjectOffline(const muse::io::path
         project->setCloudInfo(info);
 
         recentFilesController()->prependRecentFile(makeRecentFile(project));
-        globalContext()->setCurrentProject(project);
+        projectSession()->setProject(project);
 
         return resolve(finishOpening());
     });
@@ -477,11 +551,11 @@ Ret OpenProjectScenario::finishOpening()
 
     //! Show MuseSounds / MuseSampler update if need
     auto showUpdateNotification = [this]() {
-        QTimer::singleShot(1000, [this]() {
+        QTimer::singleShot(1000, &m_timersContext, [this]() {
             if (museSoundsCheckUpdateScenario()->hasUpdate()) {
                 museSoundsCheckUpdateScenario()->showUpdate();
-            } else if (!museSamplerCheckUpdateScenario()->alreadyChecked()) {
-                museSamplerCheckUpdateScenario()->checkAndShowUpdateIfNeed();
+            } else if (!museSamplerCheckStatusScenario()->alreadyChecked()) {
+                museSamplerCheckStatusScenario()->checkAndShowStatusIfNeed();
             }
         });
     };
@@ -507,7 +581,7 @@ Ret OpenProjectScenario::finishOpening()
 
 Uri OpenProjectScenario::resolveNotationPageUri() const
 {
-    INotationProjectPtr project = globalContext()->currentProject();
+    INotationProjectPtr project = projectSession()->project();
     if (!project || !project->cloudInfo().isValid()) {
         return NOTATION_PAGE_URI;
     }
@@ -634,6 +708,10 @@ Promise<Ret> OpenProjectScenario::openMuseScoreUrl(const QUrl& url)
         return openScoreFromMuseScoreCom(url);
     }
 
+    if (url.host() == OPEN_FILE_URL_HOSTNAME) {
+        return openFileFromUrl(url);
+    }
+
     return resolvedPromise(make_ret(Err::UnsupportedUrl));
 }
 
@@ -701,7 +779,7 @@ Promise<Ret> OpenProjectScenario::openScoreFromMuseScoreCom(const QUrl& url, int
         }
 
         // Check if this instance already has an open project
-        if (globalContext()->currentProject()) {
+        if (projectSession()->project()) {
             QStringList args;
             args << url.toString();
 
@@ -725,6 +803,132 @@ Promise<Ret> OpenProjectScenario::openScoreFromMuseScoreCom(const QUrl& url, int
     });
 }
 
+Promise<Ret> OpenProjectScenario::openFileFromUrl(const QUrl& url)
+{
+    const QUrlQuery query(url);
+    const QUrl fileUrl(query.queryItemValue(QStringLiteral("url"), QUrl::FullyDecoded), QUrl::StrictMode);
+    const QString token = query.queryItemValue(QStringLiteral("token"), QUrl::FullyDecoded);
+    //! NOTE The user is told where the file comes from by its host, whatever the link says about its source
+    const QString sourceName = fileUrl.host();
+
+    return runIfNotBusy(BusyStatus::Downloading, [this, url, fileUrl, token, sourceName]() {
+        return downloadFileService()->validateUrl(fileUrl)
+               .then<Ret>(this, [this, url, fileUrl, token, sourceName](const Ret& ret, auto resolve) {
+            if (!ret) {
+                showOpenFileError(ret, sourceName);
+                return resolve(ret);
+            }
+
+            //! NOTE If this instance already has an open project, open the file in a new one
+            if (projectSession()->project()) {
+                multiwindowsProvider()->openNewWindow({ url.toString(QUrl::FullyEncoded) });
+                return resolve(make_ok());
+            }
+
+            downloadAndOpenFile(fileUrl, token, sourceName).onResolve(this, [resolve](const Ret& ret) {
+                (void)resolve(ret);
+            });
+
+            return Promise<Ret>::dummy_result();
+        });
+    });
+}
+
+Promise<Ret> OpenProjectScenario::downloadAndOpenFile(const QUrl& fileUrl, const QString& token, const QString& sourceName)
+{
+    return async::make_promise<Ret>([this, fileUrl, token, sourceName](auto resolve) {
+        //! NOTE The dialog shows how much is downloaded and lets the user cancel the download
+        Progress progress = downloadFileService()->downloadFile(fileUrl, token);
+        interactive()->showProgress(muse::qtrc("project", "Downloading from %1…").arg(sourceName).toStdString(), progress);
+
+        progress.finished().onReceive(this, [this, fileUrl, token, sourceName, resolve](const ProgressResult& res) {
+            if (res.ret.code() == int(Ret::Code::Cancel)) {
+                (void)resolve(res.ret);
+                return;
+            }
+
+            if (res.ret) {
+                const io::path_t path = res.val.toPath();
+                doOpenCloudProject(path, CloudProjectInfo(), /*isOwner*/ false)
+                .onResolve(this, [this, path, resolve](const Ret& ret) {
+                    if (Ret removed = fileSystem()->remove(path); !removed) {
+                        LOGW() << "failed to remove the downloaded file " << path << ": " << removed.toString();
+                    }
+                    (void)resolve(ret);
+                });
+                return;
+            }
+
+            showOpenFileError(res.ret, sourceName)
+            .onResolve(this, [this, fileUrl, token, sourceName, resolve, ret = res.ret](bool retry) {
+                if (!retry) {
+                    (void)resolve(ret);
+                    return;
+                }
+
+                downloadAndOpenFile(fileUrl, token, sourceName).onResolve(this, [resolve](const Ret& ret) {
+                    (void)resolve(ret);
+                });
+            });
+        });
+
+        return Promise<Ret>::dummy_result();
+    });
+}
+
+Promise<bool> OpenProjectScenario::showOpenFileError(const Ret& ret, const QString& sourceName)
+{
+    const std::string title = muse::trc("project", "Couldn’t open the file");
+    const QString source = sourceName.isEmpty() ? muse::qtrc("project", "the website") : sourceName;
+
+    std::string message;
+    bool canRetry = false;
+
+    switch (static_cast<Err>(ret.code())) {
+    case Err::MalformedOpenFileUrl:
+        message = muse::trc("project", "The link is invalid.");
+        break;
+    case Err::UntrustedOpenFileUrl:
+        message = muse::qtrc("project", "MuseScore Studio can’t open files from %1.").arg(source).toStdString();
+        break;
+    case Err::OpenFileUnsupportedFormat:
+        message = muse::trc("project", "The format of this file is not supported.");
+        break;
+    case Err::OpenFileTooLarge:
+        message = muse::trc("project", "The file is too large.");
+        break;
+    case Err::OpenFileDownloadFailed: {
+        const int status = ret.data<int>("status", -1);
+        if (status == 403) {
+            message = muse::qtrc("project", "This link is no longer valid, or the file is no longer available. "
+                                            "Go back to %1 and try again.").arg(source).toStdString();
+        } else if (status == 410) {
+            message = muse::qtrc("project", "This link has expired. Go back to %1 and try again.").arg(source).toStdString();
+        } else if (status == 429) {
+            message = muse::trc("project", "Too many requests. Please wait a few minutes and try again.");
+        } else {
+            message = muse::qtrc("project", "Could not download the file from %1. "
+                                            "Please check your internet connection or try again later.").arg(source).toStdString();
+            canRetry = true;
+        }
+    } break;
+    default:
+        message = muse::trc("project", "Please try again later.");
+        break;
+    }
+
+    if (!canRetry) {
+        interactive()->warning(title, message);
+        return resolvedPromise(false);
+    }
+
+    return interactive()->warning(title, message, { IInteractive::Button::Retry, IInteractive::Button::Cancel },
+                                  IInteractive::Button::Retry)
+           .then<bool>(this, [](const IInteractive::Result& res, auto resolve) {
+        return resolve(res.standardButton() == IInteractive::Button::Retry);
+    });
+}
+
 const ProjectBeingDownloaded& OpenProjectScenario::projectBeingDownloaded() const
 {
     return m_projectBeingDownloaded;
@@ -745,7 +949,7 @@ Ret OpenProjectScenario::openPageIfNeed(Uri pageUri)
 
 bool OpenProjectScenario::isProjectOpened(const muse::io::path_t& scorePath) const
 {
-    auto project = globalContext()->currentProject();
+    auto project = projectSession()->project();
     if (!project) {
         return false;
     }
@@ -774,7 +978,7 @@ Promise<Ret> OpenProjectScenario::revertToLastSaved()
 {
     TRACEFUNC;
 
-    auto currentProject = globalContext()->currentProject();
+    auto currentProject = projectSession()->project();
     if (!currentProject) {
         return resolvedPromise(make_ret(Err::NoProjectError));
     }
@@ -879,25 +1083,33 @@ void OpenProjectScenario::warnProjectCriticallyCorrupted(const String& projectNa
 void OpenProjectScenario::warnProjectCannotBeOpened(const Ret& ret, const muse::io::path_t& filepath)
 {
     std::string title = muse::mtrc("project", "Cannot read file %1").arg(io::toNativeSeparators(filepath).toString()).toStdString();
-    std::string body;
+    IInteractive::Text text;
 
     switch (ret.code()) {
     case int(engraving::Err::FileNotFound):
-        body = muse::trc("project", "This file does not exist or cannot be accessed at the moment.");
+        text.text = muse::trc("project", "This file does not exist or cannot be accessed at the moment.");
         break;
     case int(engraving::Err::FileOpenError):
-        body = muse::trc("project",
-                         "This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.");
+        text.text = muse::trc("project",
+                              "This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.");
+        break;
+    case int(engraving::Err::FileBadFormat):
+        text.text = muse::trc("project", "This file is damaged or is not in a supported format.");
+
+        //! NOTE An importer may tell what exactly is wrong with the file
+        if (ret.text() != engraving::make_ret(engraving::Err::FileBadFormat).text()) {
+            text.detailedText = ret.text();
+        }
         break;
     default:
         if (!ret.text().empty()) {
-            body = ret.text();
+            text.text = ret.text();
         } else {
-            body = muse::trc("project", "An error occurred while reading this file.");
+            text.text = muse::trc("project", "An error occurred while reading this file.");
         }
     }
 
-    interactive()->error(title, body);
+    interactive()->error(title, text);
 }
 
 async::Promise<io::path_t> OpenProjectScenario::selectScoreOpeningFile() const

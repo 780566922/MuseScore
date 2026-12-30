@@ -54,6 +54,7 @@ class Segment;
 class SkylineLine;
 class Spanner;
 class StaffText;
+class StaveSharingChange;
 class Sticking;
 class System;
 class SystemText;
@@ -75,7 +76,7 @@ public:
 
     static void layout2(System* system, LayoutContext& ctx);
     static void restoreLayout2(System* system, LayoutContext& ctx);
-    static void setMeasureHeight(System* system, double height, const LayoutContext& ctx);
+    static void setMeasureHeight(System* system, double height, LayoutContext& ctx);
 
     static double minDistance(const System* top, const System* bottom, const LayoutContext& ctx);
 
@@ -101,13 +102,14 @@ private:
         double measurePos = 0.0;
         std::map<EngravingItem*, PointF> elementPositions;
         std::map<EngravingItem*, double> elementWidths;
-        std::map<SharedPart*, SharedTrackMap> sharedTrackMaps;
+        std::map<SharedPart*, std::optional<StaveSharingState> > staveSharingStates;
         bool curHeader = false;
         bool curTrailer = false;
 
         void clear();
 
-        void restoreMeasure(LayoutContext& ctx);
+        void restoreStaveSharing(LayoutContext& ctx, bool triedOnPrevSystem);
+        void restoreMeasure();
     };
 
     struct ElementsToLayout
@@ -133,6 +135,7 @@ private:
         std::vector<HarpPedalDiagram*> harpDiagrams;
         std::vector<FretDiagram*> fretDiagrams;
         std::vector<StaffTextBase*> staffText;
+        std::vector<StaveSharingChange*> staveSharingChanges;
         std::vector<InstrumentChange*> instrChanges;
         std::vector<SystemText*> systemText;
         std::vector<EngravingItem*> playTechCapoStringTunTripletFeel;

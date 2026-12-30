@@ -26,8 +26,6 @@
 #include "text.h"
 #include "../editing/editproperty.h"
 
-using namespace mu;
-
 namespace mu::engraving {
 //---------------------------------------------------------
 //   textLineSegmentStyle
@@ -119,6 +117,7 @@ static const ElementStyle systemTextLineStyle {
     { Sid::dummyMusicalSymbolsScale,           Pid::BEGIN_TEXT_MUSICAL_SYMBOLS_SCALE },
     { Sid::dummyMusicalSymbolsScale,           Pid::CONTINUE_TEXT_MUSICAL_SYMBOLS_SCALE },
     { Sid::dummyMusicalSymbolsScale,           Pid::END_TEXT_MUSICAL_SYMBOLS_SCALE },
+    { Sid::systemTextLineFontSpatiumDependent, Pid::TEXT_SIZE_SPATIUM_DEPENDENT },
 };
 
 //---------------------------------------------------------
@@ -139,19 +138,27 @@ TextLineSegment::TextLineSegment(TextLine* sp, bool system)
 //   propertyDelegate
 //---------------------------------------------------------
 
-EngravingObject* TextLineSegment::propertyDelegate(Pid pid) const
+PropertyDelegate TextLineSegment::resolvePropertyDelegate(Pid pid) const
 {
-    if (pid == Pid::SYSTEM_FLAG) {
-        return static_cast<TextLine*>(spanner());
+    switch (pid) {
+    case Pid::SYSTEM_FLAG:
+    case Pid::CENTER_ON_STAFF:
+        return PropertyDelegate(static_cast<TextLine*>(spanner()));
+    default:
+        return TextLineBaseSegment::resolvePropertyDelegate(pid);
     }
-    return TextLineBaseSegment::propertyDelegate(pid);
+}
+
+bool TextLineSegment::autoplaceApplies() const
+{
+    return textLine()->autoplaceApplies();
 }
 
 //---------------------------------------------------------
 //   TextLine
 //---------------------------------------------------------
 
-TextLine::TextLine(DummyParentOr<EngravingItem> parent, bool system)
+TextLine::TextLine(DummyParentOr<Note> parent, bool system)
     : TextLineBase(ElementType::TEXTLINE, parent)
 {
     setSystemFlag(system);
@@ -190,6 +197,7 @@ TextLine::TextLine(DummyParentOr<EngravingItem> parent, bool system)
 TextLine::TextLine(const TextLine& tl)
     : TextLineBase(tl)
 {
+    m_centerOnStaff = tl.m_centerOnStaff;
 }
 
 //---------------------------------------------------------
@@ -257,6 +265,8 @@ PropertyValue TextLine::propertyDefault(Pid propertyId) const
         return TextPlace::LEFT;
     case Pid::TEXT_STYLE:
         return systemFlag() ? TextStyleType::SYSTEM_TEXTLINE : TextStyleType::TEXTLINE;
+    case Pid::CENTER_ON_STAFF:
+        return false;
     default:
         return TextLineBase::propertyDefault(propertyId);
     }
@@ -282,10 +292,24 @@ bool TextLine::setProperty(Pid id, const engraving::PropertyValue& v)
     case Pid::PLACEMENT:
         setPlacement(v.value<PlacementV>());
         break;
+    case Pid::CENTER_ON_STAFF:
+        if (!setCenterOnStaff(v.toBool())) {
+            return false;
+        }
+        break;
     default:
         return TextLineBase::setProperty(id, v);
     }
     triggerLayout();
+    return true;
+}
+
+bool TextLine::setCenterOnStaff(bool v)
+{
+    if (v && !canCenterOnStaff()) {
+        return false;
+    }
+    m_centerOnStaff = v;
     return true;
 }
 
@@ -298,10 +322,34 @@ PropertyValue TextLine::getProperty(Pid id) const
     switch (id) {
     case Pid::PLAY:
         return PropertyValue();
+    case Pid::CENTER_ON_STAFF:
+        return centerOnStaff();
     default:
         break;
     }
     return TextLineBase::getProperty(id);
+}
+
+//---------------------------------------------------------
+//   reset
+//---------------------------------------------------------
+
+void TextLine::reset()
+{
+    TextLineBase::reset();
+    undoResetProperty(Pid::CENTER_ON_STAFF);
+}
+
+//---------------------------------------------------------
+//   defaultPos
+//---------------------------------------------------------
+
+PointF TextLine::defaultPos() const
+{
+    if (centerOnStaff()) {
+        return PointF();
+    }
+    return TextLineBase::defaultPos();
 }
 
 //---------------------------------------------------------
@@ -311,6 +359,9 @@ PropertyValue TextLine::getProperty(Pid id) const
 void TextLine::undoChangeProperty(Pid id, const engraving::PropertyValue& v, PropertyFlags ps)
 {
     if (id == Pid::SYSTEM_FLAG) {
+        if (v.toBool() && centerOnStaff()) {
+            undoChangeProperty(Pid::CENTER_ON_STAFF, false, PropertyFlags::NOSTYLE);
+        }
         score()->undo(new ChangeTextLineProperty(this, v));
         for (SpannerSegment* s : spannerSegments()) {
             score()->undo(new ChangeTextLineProperty(s, v));

@@ -39,6 +39,7 @@
 #include "engraving/dom/segment.h"
 #include "engraving/dom/spanner.h"
 #include "engraving/dom/system.h"
+#include "engraving/editing/transaction/transaction.h"
 
 #include "engraving/style/style.h"
 
@@ -46,7 +47,7 @@
 
 using namespace mu::engraving;
 
-static const String PARENT_DATA_DIR("all_elements_data/");
+static const muse::io::path_t PARENT_DATA_DIR("all_elements_data/");
 
 //! Tests for the two distinct parent relations an engraving item has:
 //!  - ownership: who the item is attached to (null while it is not attached to anything);
@@ -59,7 +60,7 @@ class Engraving_ParentTests : public ::testing::Test
 public:
     void SetUp() override
     {
-        m_score = ScoreRW::readScore(PARENT_DATA_DIR + u"layout_elements.mscx");
+        m_score = ScoreRW::readScore(PARENT_DATA_DIR + "layout_elements.mscx");
         ASSERT_TRUE(m_score);
     }
 
@@ -189,6 +190,40 @@ TEST_F(Engraving_ParentTests, deletingOwnerParksChildrenOnDummy)
     EXPECT_EQ(note->ownershipParent(), nullptr);
 
     delete note;
+}
+
+//! An item is in the score's tree when its chain of owners reaches the score. Having an
+//! owner is not enough: the owner itself may be unattached
+TEST_F(Engraving_ParentTests, isInScoreTreeFollowsTheWholeOwnershipChain)
+{
+    Segment* segment = someSegment();
+    ASSERT_TRUE(segment);
+
+    // items in the score, reached through segment -> measure -> score
+    ASSERT_TRUE(segment->element(0));
+    EXPECT_TRUE(segment->isInScoreTree());
+    EXPECT_TRUE(segment->measure()->isInScoreTree());
+    EXPECT_TRUE(segment->element(0)->isInScoreTree());
+
+    // attached to an item in the score
+    Chord* chord = Factory::createChord(segment, false /*isAccessibleEnabled*/);
+    Note* note = Factory::createNote(chord, false /*isAccessibleEnabled*/);
+    EXPECT_TRUE(chord->isInScoreTree());
+    EXPECT_TRUE(note->isInScoreTree());
+
+    // the chord is unattached, so the note is out of the tree despite having an owner
+    chord->moveToDummy();
+    ASSERT_EQ(note->ownershipParent(), chord);
+    EXPECT_FALSE(chord->isInScoreTree());
+    EXPECT_FALSE(note->isInScoreTree());
+
+    delete note;
+    delete chord;
+
+    // created on the dummy, i.e. not attached to anything
+    Dynamic* dynamic = Factory::createDynamic(m_score->dummy(), false /*isAccessibleEnabled*/);
+    EXPECT_FALSE(dynamic->isInScoreTree());
+    delete dynamic;
 }
 
 //! Accessibility walks the layout hierarchy, but unattached items are not placed in
@@ -469,14 +504,14 @@ TEST_F(Engraving_ParentTests, ancestorWalksAgreeWithAttachment)
 //! not attached to anything.
 TEST_F(Engraving_ParentTests, aMeasureThatIsPlacedNowhereIsInNeitherTree)
 {
-    m_score->startCmd(TranslatableString::untranslatable("Engraving parent tests"));
-    // enough empty measures at the end for a multi-measure rest to be made of them
-    for (int i = 0; i < 4; ++i) {
-        m_score->insertMeasure();
-    }
-    m_score->undoChangeStyleVal(Sid::createMultiMeasureRests, true);
-    m_score->setLayoutAll();
-    m_score->endCmd();
+    m_score->transactionManager()->transaction(TranslatableString::untranslatable("Engraving parent tests"), [&](Transaction& tx) {
+        // enough empty measures at the end for a multi-measure rest to be made of them
+        for (int i = 0; i < 4; ++i) {
+            m_score->insertMeasure(tx);
+        }
+        m_score->undoChangeStyleVal(Sid::createMultiMeasureRests, true);
+        m_score->setLayoutAll();
+    });
 
     size_t unplacedMeasures = 0;
 

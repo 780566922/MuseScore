@@ -30,7 +30,6 @@
 
 #include "translation.h"
 
-#include "infrastructure/messagebox.h"
 #include "style/style.h"
 
 #include "rw/xmlreader.h"
@@ -296,9 +295,9 @@ void Score::undoRedo(bool undo, EditData* ed)
 ///   and (always) updating the redraw area.
 //---------------------------------------------------------
 
-void Score::endCmd(bool rollback, bool layoutAllParts, bool keepRolledBackElements)
+muse::Ret Score::endCmd(bool rollback, bool layoutAllParts, bool keepRolledBackElements)
 {
-    masterScore()->transactionManager()->endTransaction(rollback, layoutAllParts, keepRolledBackElements);
+    return masterScore()->transactionManager()->endTransaction(rollback, layoutAllParts, keepRolledBackElements);
 }
 
 //---------------------------------------------------------
@@ -421,8 +420,8 @@ void MasterScore::lockUpdates(bool locked)
 
 void Score::expandVoice(Segment* s, track_idx_t track)
 {
-    if (!s) {
-        LOGD("expand voice: no segment");
+    if (!s || track == muse::nidx) {
+        LOGD("expand voice: no segment or invalid track");
         return;
     }
     if (s->element(track)) {
@@ -458,7 +457,13 @@ void Score::expandVoice(Segment* s, track_idx_t track)
     //
     Measure* m = s->measure();
     Fraction stick  = ps ? ps->tick() : m->tick();
-    Fraction stretch = staff(track2staff(track))->timeStretch(stick);
+
+    const Staff* currStaff = staff(track2staff(track));
+    IF_ASSERT_FAILED(currStaff) {
+        return;
+    }
+    const Fraction stretch = currStaff->timeStretch(stick);
+
     Fraction ticks  = s->tick() - stick;
     if (ticks.isNotZero()) {
         setRest(stick, track, ticks * stretch, false, 0);
@@ -1098,8 +1103,12 @@ Fraction Score::makeGap(Segment* segment, track_idx_t track, const Fraction& _sd
 {
     assert(_sd.numerator());
 
-    Measure* measure = segment->measure();
     Staff* stf = staff(track2staff(track));
+    IF_ASSERT_FAILED(stf) {
+        return Fraction();
+    }
+
+    Measure* measure = segment->measure();
     Fraction accumulated;
     Fraction sd = _sd;
 
@@ -1156,7 +1165,7 @@ Fraction Score::makeGap(Segment* segment, track_idx_t track, const Fraction& _sd
             bool tupletEnd = true;
             Tuplet* t = cr->tuplet();
             while (t) {
-                if (cr->tuplet() == tuplet) {
+                if (t == tuplet) {
                     tupletEnd = false;
                     break;
                 }
@@ -1181,8 +1190,8 @@ Fraction Score::makeGap(Segment* segment, track_idx_t track, const Fraction& _sd
             // Current location points to the start of a (nested)tuplet.
             // We have to remove the complete tuplet.
 
-            // get top level tuplet
-            while (ltuplet->tuplet()) {
+            // get the outermost tuplet inside the current one
+            while (ltuplet->tuplet() != tuplet) {
                 ltuplet = ltuplet->tuplet();
             }
 
@@ -1196,7 +1205,6 @@ Fraction Score::makeGap(Segment* segment, track_idx_t track, const Fraction& _sd
             // now delete the full tuplet
             td = ltuplet->ticks();
             cmdDeleteTuplet(ltuplet, false);
-            tuplet = 0;
         } else {
             if (seg != firstSegment || !keepChord) {
                 undoRemoveElement(cr);
@@ -1230,7 +1238,7 @@ Fraction Score::makeGap(Segment* segment, track_idx_t track, const Fraction& _sd
             for (TDuration d : dList) {
                 if (ltuplet) {
                     // take care not to recreate tuplet we just deleted
-                    Rest* r = setRest(tick, track, d.fraction(), false, 0, false);
+                    Rest* r = setRest(tick, track, d.fraction(), false, tuplet, false);
                     tick += r->actualTicks();
                 } else {
                     tick += addClone(cr, tick, d)->actualTicks();
@@ -1362,7 +1370,7 @@ bool Score::makeGapVoice(Segment* seg, track_idx_t track, Fraction len, const Fr
             LOGD("EOS reached");
             InsertMeasureOptions options;
             options.createMeasureRests = false;
-            insertMeasure(ElementType::MEASURE, nullptr, options);
+            insertMeasure(transactionManager()->currentOrDummyTransaction(), ElementType::MEASURE, nullptr, options);
             m = cr->measure()->nextMeasure();
             if (!m) {
                 LOGD("===EOS reached");
@@ -1643,19 +1651,6 @@ void Score::cmdMoveRest(Rest* rest, DirectionV dir)
 }
 
 //---------------------------------------------------------
-//   cmdMoveLyrics
-//---------------------------------------------------------
-
-void Score::cmdMoveLyrics(Lyrics* lyrics, DirectionV dir)
-{
-    int verse = lyrics->verse() + (dir == DirectionV::UP ? -1 : 1);
-    if (verse < 0) {
-        return;
-    }
-    lyrics->undoChangeProperty(Pid::VERSE, verse);
-}
-
-//---------------------------------------------------------
 //   cmdAddGrace
 ///   adds grace note of specified type to selected notes
 //---------------------------------------------------------
@@ -1775,6 +1770,9 @@ void Score::cmdToggleLayoutBreak(LayoutBreakType type)
         bool val = false;
         switch (type) {
         case LayoutBreakType::LINE:
+            if (mb->isVBoxBase()) {
+                break;
+            }
             val = !mb->lineBreak();
             if (val) {
                 EditSystemLocks::removeSystemLocksOnAddLayoutBreak(tx, this, type, mb);

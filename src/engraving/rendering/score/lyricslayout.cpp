@@ -37,7 +37,6 @@
 #include "tlayout.h"
 #include "textlayout.h"
 
-using namespace mu;
 using namespace mu::engraving;
 using namespace mu::engraving::rendering::score;
 
@@ -46,6 +45,7 @@ void LyricsLayout::layout(Lyrics* item, LayoutContext& ctx)
     if (!item->ownershipParent()) {   // palette & clone trick
         item->setPos(PointF());
         TextLayout::layoutBaseTextBase1(item, ctx);
+        item->mutldata()->move(item->defaultPos());
         return;
     }
 
@@ -120,14 +120,8 @@ void LyricsLayout::layout(Lyrics* item, LayoutContext& ctx)
     ChordRest* cr = item->chordRest();
     double x = -cr->x();
 
-    /* Preserve the vertical position: a lyric's Y is set in computeVerticalPositions(). Necessary
-     * because layoutBaseTextBase1() ends with ldata->move(defaultPos), which accumulates a downward
-     * shift of the lyric if the current function is called in a partially-relaid system without a
-     * following computeVerticalPositions() call. */
-    const double posY = ldata->pos().y();
     TextLayout::layoutBaseTextBase1(item, ctx);
     TextLayout::computeTextHighResShape(item, ldata);
-    ldata->setPosY(posY);
 
     double centerAdjust = 0.0;
     double leftAdjust   = 0.0;
@@ -214,6 +208,7 @@ void LyricsLayout::layout(LyricsLineSegment* item, LayoutContext& ctx)
 
     LyricsLineSegment::LayoutData* ldata = item->mutldata();
     ldata->clearDashes();
+    ldata->clearReferenceLyrics();
 
     if (item->lyricsLine()->isEndMelisma()) {
         layoutMelismaLine(item);
@@ -635,6 +630,12 @@ void LyricsLayout::checkCollisionsWithStaffElements(System* system, staff_idx_t 
     int maxVerseAbove = !lyricsVersesAbove.empty() ? lyricsVersesAbove.crbegin()->first : 0;
     int maxVerseBelow = !lyricsVersesBelow.empty() ? lyricsVersesBelow.crbegin()->first : 0;
 
+    /* Verses are checked from the innermost outwards, each from where the previous moves left it.
+     * If a verse collides with something, it moves the outer verses with it. If lyricsMoveVersesTogether
+     * is enabled, it also moves the inner ones, so that the block ends up moved by the largest distance
+     * any verse needs, and the spacing between verses stays constant. */
+    const bool moveVersesTogether = ctx.conf().styleB(Sid::lyricsMoveVersesTogether);
+
     for (int verse = maxVerseAbove; verse >= 0; --verse) {
         if (lyricsVersesAbove.count(verse) == 0) {
             continue;
@@ -643,7 +644,7 @@ void LyricsLayout::checkCollisionsWithStaffElements(System* system, staff_idx_t 
         double minDistance = -verseSkyline.minDistance(staffSkylineNorth);
         if (minDistance < lyricsMinDist) {
             double diff = lyricsMinDist - minDistance;
-            moveThisVerseAndOuterOnes(verse, 0, true, -diff, lyricsVersesAbove);
+            moveVerses(moveVersesTogether ? maxVerseAbove : verse, 0, -diff, lyricsVersesAbove);
         }
     }
 
@@ -655,7 +656,7 @@ void LyricsLayout::checkCollisionsWithStaffElements(System* system, staff_idx_t 
         double minDistance = -staffSkylineSouth.minDistance(verseSkyline);
         if (minDistance < lyricsMinDist) {
             double diff = lyricsMinDist - minDistance;
-            moveThisVerseAndOuterOnes(verse, maxVerseBelow, false, diff, lyricsVersesBelow);
+            moveVerses(moveVersesTogether ? 0 : verse, maxVerseBelow, diff, lyricsVersesBelow);
         }
     }
 }
@@ -684,27 +685,17 @@ SkylineLine LyricsLayout::createSkylineForVerse(int verse, bool north, const Lyr
     return lyricsSkyline;
 }
 
-void LyricsLayout::moveThisVerseAndOuterOnes(int verse, int lastVerse, bool above, double diff, const LyricsVersesMap& lyricsVerses)
+void LyricsLayout::moveVerses(int fromVerse, int toVerse, double diff, const LyricsVersesMap& lyricsVerses)
 {
-    auto moveVerse = [&](int verse) {
-        if (lyricsVerses.count(verse) > 0) {
-            const LyricsVerse& lyricsVerse = lyricsVerses.at(verse);
-            for (Lyrics* lyrics : lyricsVerse.lyrics()) {
-                lyrics->move(PointF(0.0, diff));
-            }
-            for (LyricsLineSegment* lyricsLineSeg : lyricsVerse.lines()) {
-                lyricsLineSeg->move(PointF(0.0, diff));
-            }
+    auto begin = lyricsVerses.lower_bound(std::min(fromVerse, toVerse));
+    auto end = lyricsVerses.upper_bound(std::max(fromVerse, toVerse));
+    for (auto it = begin; it != end; ++it) {
+        const LyricsVerse& lyricsVerse = it->second;
+        for (Lyrics* lyrics : lyricsVerse.lyrics()) {
+            lyrics->move(PointF(0.0, diff));
         }
-    };
-
-    if (above) {
-        for (int otherVerse = verse; otherVerse >= lastVerse; --otherVerse) {
-            moveVerse(otherVerse);
-        }
-    } else {
-        for (int otherVerse = verse; otherVerse <= lastVerse; ++otherVerse) {
-            moveVerse(otherVerse);
+        for (LyricsLineSegment* lyricsLineSeg : lyricsVerse.lines()) {
+            lyricsLineSeg->move(PointF(0.0, diff));
         }
     }
 }
@@ -751,7 +742,7 @@ void LyricsLayout::addToSkyline(System* system, staff_idx_t staffIdx, LayoutCont
     }
 }
 
-double LyricsLayout::lyricsLineStartX(const LyricsLineSegment* item)
+double LyricsLayout::lyricsLineStartX(LyricsLineSegment* item)
 {
     const System* system = item->system();
     const LyricsLine* lyricsLine = item->lyricsLine();
@@ -776,10 +767,11 @@ double LyricsLayout::lyricsLineStartX(const LyricsLineSegment* item)
     // Full melisma or dashes in middle of system
     const double pad = melisma ? style.styleAbsolute(Sid::lyricsMelismaPad) : style.styleAbsolute(Sid::lyricsDashPad);
     const double lyricsRightEdge = startLyrics->pageX() - system->pageX() + startLyrics->shape().right();
+    item->mutldata()->startXLyrics = startLyrics;
     return lyricsRightEdge + pad;
 }
 
-double LyricsLayout::lyricsLineEndX(const LyricsLineSegment* item, const Lyrics* endLyrics)
+double LyricsLayout::lyricsLineEndX(LyricsLineSegment* item, const Lyrics* endLyrics)
 {
     const System* system = item->system();
     const LyricsLine* lyricsLine = item->lyricsLine();
@@ -808,6 +800,7 @@ double LyricsLayout::lyricsLineEndX(const LyricsLineSegment* item, const Lyrics*
     if (!melisma && hasPrecedingJump && item->isPartialLyricsLineSegment()) {
         if (endLyrics) {
             const double lyricsLeftEdge = endLyrics->pageX() - systemPageX + endLyrics->ldata()->bbox().left();
+            item->mutldata()->endXLyrics = endLyrics;
             return lyricsLeftEdge - style.styleAbsolute(Sid::lyricsDashPad);
         } else if (endChordRest->isChord()) {
             const Chord* endChord = toChord(endChordRest);
@@ -828,6 +821,7 @@ double LyricsLayout::lyricsLineEndX(const LyricsLineSegment* item, const Lyrics*
     // Full or partial dashes in middle of system
     if (!melisma && endLyrics) {
         const double lyricsLeftEdge = endLyrics->pageX() - systemPageX + endLyrics->ldata()->bbox().left();
+        item->mutldata()->endXLyrics = endLyrics;
         return lyricsLeftEdge - style.styleAbsolute(Sid::lyricsDashPad);
     }
 
@@ -859,6 +853,7 @@ void LyricsLayout::adjustLyricsLineYOffset(LyricsLineSegment* item, const Lyrics
         if (nextLyrics) {
             PointF nextLyricsDefaultPos = nextLyrics->defaultPos();
             ldata->setPosY(nextLyrics->offset().y() + nextLyricsDefaultPos.y());
+            ldata->yLyrics = nextLyrics;
         } else {
             PointF lyricsOffset = item->styleValue(Pid::OFFSET,
                                                    item->placeBelow() ? Sid::lyricsPosBelow : Sid::lyricsPosAbove).value<PointF>();
@@ -870,6 +865,7 @@ void LyricsLayout::adjustLyricsLineYOffset(LyricsLineSegment* item, const Lyrics
     if (item->isSingleBeginType()) {
         PointF startLyricsDefaultPos = startLyrics->defaultPos();
         ldata->setPosY(startLyrics->offset().y() + startLyricsDefaultPos.y());
+        ldata->yLyrics = startLyrics;
         return;
     }
 
@@ -880,10 +876,12 @@ void LyricsLayout::adjustLyricsLineYOffset(LyricsLineSegment* item, const Lyrics
         PointF refLyricsDefaultPos = refLyrics->defaultPos();
 
         ldata->setPosY(refLyrics->offset().y() + refLyricsDefaultPos.y());
+        ldata->yLyrics = refLyrics;
         return;
     }
 
     PointF endLyricsDefaultPos = endLyrics->defaultPos();
 
     ldata->setPosY(endLyrics->offset().y() + endLyricsDefaultPos.y());
+    ldata->yLyrics = endLyrics;
 }

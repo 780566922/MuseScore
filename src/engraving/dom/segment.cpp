@@ -64,7 +64,6 @@
 
 #include "log.h"
 
-using namespace mu;
 using namespace mu::engraving;
 
 namespace mu::engraving {
@@ -688,6 +687,11 @@ void Segment::add(EngravingItem* el)
         el->setOwnershipParent(this);
     }
 
+    if (generated() && !el->generated()) {
+        // Layout created this segment for generated items, but it now holds a user item, so its removal must be undoable
+        setGenerated(false);
+    }
+
     track_idx_t track = el->track();
     assert(track != muse::nidx);
     assert(track < score()->ntracks());
@@ -708,6 +712,7 @@ void Segment::add(EngravingItem* el)
     case ElementType::EXPRESSION:
     case ElementType::SYMBOL:
     case ElementType::STAFF_TEXT:
+    case ElementType::STAVE_SHARING_CHANGE:
     case ElementType::STAVE_SHARING_LABEL:
     case ElementType::SYSTEM_TEXT:
     case ElementType::TRIPLET_FEEL:
@@ -727,7 +732,10 @@ void Segment::add(EngravingItem* el)
 
     case ElementType::STRING_TUNINGS: {
         m_annotations.push_back(el);
-        el->part()->addStringTunings(toStringTunings(el));
+        // Shared parts display copies of their origin parts' string tunings. Tunings should not be registered in them
+        if (!el->part()->isSharedPart()) {
+            el->part()->addStringTunings(toStringTunings(el));
+        }
         break;
     }
 
@@ -756,8 +764,13 @@ void Segment::add(EngravingItem* el)
     }
 
     case ElementType::HARP_DIAGRAM:
+        // Shared parts display copies of their origin parts' diagrams; the origin parts own them
+        if (el->part()->isSharedPart()) {
+            m_annotations.push_back(el);
+            break;
+        }
         // already a diagram in this segment
-        if (el->part()->harpDiagrams.count(toHarpPedalDiagram(el)->segment()->tick().ticks()) > 0) {
+        if (el->part()->harpDiagrams().count(toHarpPedalDiagram(el)->segment()->tick().ticks()) > 0) {
             break;
         }
         el->part()->addHarpDiagram(toHarpPedalDiagram(el));
@@ -910,6 +923,7 @@ void Segment::remove(EngravingItem* el)
     case ElementType::MARKER:
     case ElementType::REHEARSAL_MARK:
     case ElementType::STAFF_TEXT:
+    case ElementType::STAVE_SHARING_CHANGE:
     case ElementType::STAVE_SHARING_LABEL:
     case ElementType::SYSTEM_TEXT:
     case ElementType::TRIPLET_FEEL:
@@ -932,7 +946,9 @@ void Segment::remove(EngravingItem* el)
         break;
 
     case ElementType::STRING_TUNINGS:
-        el->part()->removeStringTunings(toStringTunings(el));
+        if (!el->part()->isSharedPart()) {
+            el->part()->removeStringTunings(toStringTunings(el));
+        }
         removeAnnotation(el);
         break;
 
@@ -950,7 +966,9 @@ void Segment::remove(EngravingItem* el)
         break;
 
     case ElementType::HARP_DIAGRAM:
-        el->part()->removeHarpDiagram(toHarpPedalDiagram(el));
+        if (!el->part()->isSharedPart()) {
+            el->part()->removeHarpDiagram(toHarpPedalDiagram(el));
+        }
         removeAnnotation(el);
         break;
 
@@ -1252,13 +1270,12 @@ bool Segment::splitsTuplet() const
         if (!(e && e->isChordRest())) {
             continue;
         }
-        ChordRest* cr = toChordRest(e);
-        Tuplet* t = cr->tuplet();
-        while (t) {
-            if (cr != t->elements().front()) {
+        // an outer tuplet's first element is the inner tuplet, not the chord or rest
+        const DurationElement* el = toChordRest(e);
+        for (const Tuplet* t = el->tuplet(); t; el = t, t = t->tuplet()) {
+            if (el != t->elements().front()) {
                 return true;
             }
-            t = t->tuplet();
         }
     }
     return false;
@@ -1393,6 +1410,16 @@ bool Segment::hasAnnotationOrElement(ElementType type, track_idx_t minTrack, tra
         }
     }
     return hasElements(minTrack, maxTrack);
+}
+
+bool Segment::hasAnnotationOrElement(staff_idx_t staffIdx) const
+{
+    for (const EngravingItem* e : m_annotations) {
+        if (e->staffIdx() == staffIdx) {
+            return true;
+        }
+    }
+    return hasElements(staffIdx);
 }
 
 //---------------------------------------------------------
@@ -1899,12 +1926,9 @@ Spanner* Segment::firstSpanner(staff_idx_t activeStaff) const
                 continue;
             }
 
-            EngravingItem* e = s->startElement();
-            if (!e) {
-                continue;
-            }
             if (s->startSegment() == this) {
-                if (e->staffIdx() == activeStaff || (e->isMeasure() && activeStaff == 0)) {
+                EngravingItem* e = s->startElement();
+                if (s->staffIdx() == activeStaff || (e && e->isMeasure() && activeStaff == 0)) {
                     return s;
                 }
             }
@@ -1928,12 +1952,9 @@ Spanner* Segment::lastSpanner(staff_idx_t activeStaff) const
                 continue;
             }
 
-            EngravingItem* e = s->startElement();
-            if (!e) {
-                continue;
-            }
             if (s->startSegment() == this) {
-                if (e->staffIdx() == activeStaff || (e->isMeasure() && activeStaff == 0)) {
+                EngravingItem* e = s->startElement();
+                if (s->staffIdx() == activeStaff || (e && e->isMeasure() && activeStaff == 0)) {
                     return s;
                 }
             }

@@ -21,6 +21,9 @@
  */
 
 #include "alignmentlayout.h"
+
+#include <set>
+
 #include "systemlayout.h"
 
 #include "dom/dynamic.h"
@@ -117,8 +120,8 @@ void AlignmentLayout::alignItemsWithTheirSnappingChain(const std::vector<Engravi
             continue;
         }
         firstItem = true;
-        scanConnectedItems(item, system, computeOutermostY);
-        scanConnectedItems(item, system, moveElementsToOutermostY);
+        item->ldata()->scanConnectedItemsInSnappingChain(system, computeOutermostY);
+        item->ldata()->scanConnectedItemsInSnappingChain(system, moveElementsToOutermostY);
     }
 }
 
@@ -174,7 +177,7 @@ double AlignmentLayout::yOpticalCenter(const EngravingItem* item)
             break;
         case AlignV::BASELINE:
             if (item->isDynamic()) {
-                curY -= 0.46 * item->spatium() * toDynamic(item)->symbolScale(); // approximated half x-height of dynamic
+                curY -= toDynamic(item)->halfXHeight();
             } else {
                 curY -= 0.5 * toExpression(item)->fontMetrics().xHeight();
             }
@@ -183,21 +186,8 @@ double AlignmentLayout::yOpticalCenter(const EngravingItem* item)
         break;
     }
     case ElementType::HAIRPIN_SEGMENT:
-    {
-        const HairpinSegment* hairpinSeg = toHairpinSegment(item);
-        if (hairpinSeg->hairpin()->isLineType()) {
-            Text* text = hairpinSeg->text();
-            if (!text) {
-                text = hairpinSeg->endText();
-            }
-            if (text) {
-                curY -= 0.5 * text->fontMetrics().xHeight();
-            } else {
-                curY -= 0.5 * item->spatium();
-            }
-        }
+        curY -= toHairpinSegment(item)->textHalfXHeight();
         break;
-    }
     case ElementType::FRET_DIAGRAM:
         curY += toFretDiagram(item)->ldata()->gridHeight;
         break;
@@ -212,23 +202,6 @@ double AlignmentLayout::yOpticalCenter(const EngravingItem* item)
         break;
     }
     return curY;
-}
-
-void AlignmentLayout::scanConnectedItems(EngravingItem* item, const System* system, std::function<void(EngravingItem*)> func)
-{
-    func(item);
-
-    EngravingItem* snappedBefore = item->ldata()->itemSnappedBefore();
-    while (snappedBefore && snappedBefore->findAncestor(ElementType::SYSTEM) == system) {
-        func(snappedBefore);
-        snappedBefore = snappedBefore->ldata()->itemSnappedBefore();
-    }
-
-    EngravingItem* snappedAfter = item->ldata()->itemSnappedAfter();
-    while (snappedAfter && snappedAfter->findAncestor(ElementType::SYSTEM) == system) {
-        func(snappedAfter);
-        snappedAfter = snappedAfter->ldata()->itemSnappedAfter();
-    }
 }
 
 bool AlignmentLayout::isAbove(const EngravingItem* item)

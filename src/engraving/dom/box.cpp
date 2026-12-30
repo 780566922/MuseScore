@@ -26,6 +26,7 @@
 
 #include "../editing/elementeditdata.h"
 #include "../editing/editfretboarddiagram.h"
+#include "../editing/transaction/transaction.h"
 
 #include "actionicon.h"
 #include "factory.h"
@@ -42,7 +43,6 @@
 
 #include "log.h"
 
-using namespace mu;
 using namespace mu::engraving;
 using namespace muse::draw;
 
@@ -372,19 +372,19 @@ EngravingItem* Box::drop(Transaction& tx, EditData& data)
     case ElementType::ACTION_ICON:
         switch (toActionIcon(e)->actionType()) {
         case ActionIconType::VFRAME:
-            score()->insertBox(ElementType::VBOX, this);
+            score()->insertBox(tx, ElementType::VBOX, this);
             break;
         case ActionIconType::TFRAME:
-            score()->insertBox(ElementType::TBOX, this);
+            score()->insertBox(tx, ElementType::TBOX, this);
             break;
         case ActionIconType::FFRAME:
-            score()->insertBox(ElementType::FBOX, this);
+            score()->insertBox(tx, ElementType::FBOX, this);
             break;
         case ActionIconType::HFRAME:
-            score()->insertBox(ElementType::HBOX, this);
+            score()->insertBox(tx, ElementType::HBOX, this);
             break;
         case ActionIconType::MEASURE:
-            score()->insertMeasure(ElementType::MEASURE, this);
+            score()->insertMeasure(tx, ElementType::MEASURE, this);
             break;
         default:
             break;
@@ -453,7 +453,10 @@ void Box::manageExclusionFromParts(bool exclude)
             MeasureBase* newMB = next() ? next()->getInScore(score, true) : nullptr;
             Score::InsertMeasureOptions options;
             options.cloneBoxToAllParts = false;
-            MeasureBase* newFrame = score->insertBox(type(), newMB, options);
+            MeasureBase* newFrame = score->insertBox(score->transactionManager()->currentOrDummyTransaction(), type(), newMB, options);
+            IF_ASSERT_FAILED(newFrame) {
+                return;
+            }
             newFrame->setExcludeFromOtherParts(false);
             // newFrame->setSizeIsSpatiumDependent(!titleFrame);
 
@@ -592,6 +595,28 @@ VBox::VBox(Score* parent)
 {
 }
 
+void VBox::add(EngravingItem* e)
+{
+    IF_ASSERT_FAILED(e) {
+        return;
+    }
+    if (e->isLayoutBreak()) {
+        const LayoutBreakType type = toLayoutBreak(e)->layoutBreakType();
+        if (type == LayoutBreakType::LINE) {
+            LOGW("Cannot add %s", e->typeName());
+            return;
+        }
+    }
+    if (e->isActionIcon()) {
+        const ActionIconType type = toActionIcon(e)->actionType();
+        if (type == ActionIconType::SYSTEM_LOCK) {
+            LOGW("Cannot add %s", e->typeName());
+            return;
+        }
+    }
+    Box::add(e);
+}
+
 double VBox::minHeight() const
 {
     return absoluteFromSpatium(10_sp);
@@ -659,6 +684,27 @@ void VBox::startDragGrip(EditData& ed)
         setBoxHeight(Spatium(height() / sp));
     }
     Box::startDragGrip(ed);
+}
+
+bool VBox::acceptDrop(EditData& data) const
+{
+    const EngravingItem* e = data.dropElement;
+    IF_ASSERT_FAILED(e) {
+        return false;
+    }
+    if (e->isLayoutBreak()) {
+        const LayoutBreakType type = toLayoutBreak(e)->layoutBreakType();
+        if (type == LayoutBreakType::LINE) {
+            return false;
+        }
+    }
+    if (e->isActionIcon()) {
+        const ActionIconType type = toActionIcon(e)->actionType();
+        if (type == ActionIconType::SYSTEM_LOCK) {
+            return false;
+        }
+    }
+    return Box::acceptDrop(data);
 }
 
 //---------------------------------------------------------

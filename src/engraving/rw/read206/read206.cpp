@@ -113,7 +113,6 @@
 
 #include "log.h"
 
-using namespace mu;
 using namespace muse;
 using namespace mu::engraving;
 using namespace mu::engraving::rw;
@@ -837,7 +836,7 @@ static void readStaff(Staff* staff, XmlReader& e, ReadContext& ctx)
         } else if (tag == "hideSystemBarLine") {
             staff->setHideSystemBarLine(e.readInt());
         } else if (tag == "keylist") {
-            read400::TRead::read(staff->keyList(), e, ctx);
+            read400::TRead::read(&staff->keyList(), e, ctx);
         } else if (tag == "bracket") {
             int col = e.intAttribute("col", -1);
             if (col == -1) {
@@ -905,7 +904,7 @@ void Read206::readPart206(Part* part, XmlReader& e, ReadContext& ctx)
     while (e.readNextStartElement()) {
         const AsciiStringView tag(e.name());
         if (tag == "Instrument") {
-            Instrument* i = part->m_instruments.instrument(/* tick */ -1);
+            Instrument* i = part->instrument();
             readInstrument206(i, part, e, ctx);
             Drumset* ds = i->drumset();
             Staff* s = part->staff(0);
@@ -923,6 +922,8 @@ void Read206::readPart206(Part* part, XmlReader& e, ReadContext& ctx)
             part->instrument()->setLongName(e.readText());
         } else if (tag == "shortName") {
             part->instrument()->setShortName(e.readText());
+        } else if (tag == "trackName") {
+            e.skipCurrentElement(); // obsolete: part name is derived from the instrument
         } else if (tag == "show") {
             part->setShow(e.readInt());
         } else {
@@ -1226,10 +1227,6 @@ bool Read206::readNoteProperties206(Note* note, XmlReader& e, ReadContext& ctx)
             if (sp->isTie()) {
                 note->setTieBack(toTie(sp));
             } else {
-                bool isNoteAnchoredTextLine = sp->isNoteLine() && toNoteLine(sp)->enforceMinLength();
-                if ((sp->isGlissando() || isNoteAnchoredTextLine) && note->ownershipParent() && note->ownershipParent()->isChord()) {
-                    toChord(note->ownershipParent())->setEndsNoteAnchoredLine(true);
-                }
                 note->addSpannerBack(sp);
             }
             ctx.removeSpanner(sp);
@@ -1414,6 +1411,8 @@ static bool readTextProperties206(XmlReader& e, ReadContext& ctx, TextBase* t)
             t->ryoffset() += .5 * ctx.spatium();           // HACK: bbox is different in 2.x
         }
         adjustPlacement(t);
+    } else if (tag == "subtype") {
+        e.skipCurrentElement();     // unused
     } else if (!read400::TRead::readTextProperties(t, e, ctx)) {
         return false;
     }
@@ -1494,6 +1493,19 @@ void TextReaderContext206::copyProperties(XmlReader& original, XmlReader& derive
 }
 
 //---------------------------------------------------------
+//   convertMScoreFontMarkerSymbols206
+//---------------------------------------------------------
+
+static String convertMScoreFontMarkerSymbols206(const String& xmlText)
+{
+    String s = xmlText;
+    s.replace(u"\ue177", u"<sym>segno</sym>");
+    s.replace(u"\ue178", u"<sym>coda</sym>");
+    s.replace(u"\ue179", u"<sym>codaSquare</sym>");
+    return s;
+}
+
+//---------------------------------------------------------
 //   readText206
 //---------------------------------------------------------
 
@@ -1560,6 +1572,7 @@ static void readMarker(Marker* m, XmlReader& e, ReadContext& ctx)
             tctx.reader().unknown();
         }
     }
+    m->setXmlText(convertMScoreFontMarkerSymbols206(m->xmlText()));
     m->setMarkerType(mt);
 
     CompatUtils::migrateOffsetPre302(m, ctx.mscVersion());
@@ -2505,7 +2518,7 @@ EngravingItem* Read206::readArticulation(EngravingItem* parent, XmlReader& e, Re
             case SymId::fermataVeryLongAbove:
             case SymId::fermataVeryLongBelow: {
                 Fermata* fe = Factory::createFermata(ctx.dummy());
-                fe->setSymIdAndTimeStretch(sym);
+                fe->setFermataTypeAndTimeStretch(Fermata::fermataTypeFromSymId(sym));
                 el = fe;
             } break;
             default:
@@ -2543,7 +2556,7 @@ EngravingItem* Read206::readArticulation(EngravingItem* parent, XmlReader& e, Re
     // Special case for "no type" = ufermata, with missing subtype tag
     if (!el) {
         Fermata* f = Factory::createFermata(ctx.dummy());
-        f->setSymIdAndTimeStretch(sym);
+        f->setFermataTypeAndTimeStretch(Fermata::fermataTypeFromSymId(sym));
         el = f;
     }
     if (el->isFermata()) {
@@ -3700,10 +3713,9 @@ Ret Read206::readScoreFile(Score* score, XmlReader& e, ReadInOutData* out)
     return make_ok();
 }
 
-bool Read206::pasteStaff(XmlReader&, Segment*, staff_idx_t, Fraction)
+void Read206::pasteStaff(Transaction&, XmlReader&, Segment*, staff_idx_t, Fraction)
 {
     UNREACHABLE;
-    return false;
 }
 
 void Read206::pasteSymbols(XmlReader&, ChordRest*)

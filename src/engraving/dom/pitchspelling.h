@@ -22,8 +22,11 @@
 
 #pragma once
 
+#include <bitset>
+
 #include "types/string.h"
 #include "../types/types.h"
+#include "key.h"
 
 namespace mu::engraving {
 class MidiNote;
@@ -33,6 +36,8 @@ enum class Key : signed char;
 static constexpr int INVALID_PITCH = -1;
 static constexpr int MIN_PITCH     = 0;
 static constexpr int MAX_PITCH     = 127;
+
+using PitchSet = std::bitset<MAX_PITCH + 1>;
 
 // a list of tpc's, with legal ranges, not really an enum, so no way to convert into a class
 enum Tpc : signed char {
@@ -90,8 +95,15 @@ extern int tpc2step(int tpc);
 extern int tpc2stepByKey(int tpc, Key, int& alter);
 extern int tpc2alterByKey(int tpc, Key);
 extern int pitch2absStepByKey(int pitch, int tpc, Key, int& alter);
+extern int pitch2JianpuOctave(int pitch, int tpc, Key key, KeyMode mode, int referenceOctaveOffset = 0);
+extern int pitch2JianpuOctave(int pitch, int tpc, int tonicTpc, KeyMode mode, int referenceOctaveOffset = 0);
 extern int absStep2pitchByKey(int step, Key);
 extern int tpc2degree(int tpc, Key key);
+extern int jianpuTonicTpc(Key relativeMajorKey, KeyMode mode);
+extern void tpc2Jianpu(int tpc, int tonicTpc, KeyMode mode, String& accName, String& stepName);
+extern void jianpuKeyMapping(const KeySigEvent& ks, KeyMode& mode, int& tonicTpc);
+extern String jianpuKeyLabel(const KeySigEvent& ks);
+extern String jianpuAccidentalMark(const String& accName);
 extern int tpcInterval(int startTpc, int interval, int alter);
 extern int step2pitchInterval(int step, int alter);
 extern String tpc2Function(int tpc, Key key);

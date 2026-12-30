@@ -1197,7 +1197,6 @@ GuitarPro::ReadNoteResult GuitarPro5::readNoteEffects(Note* note)
             Slur* slur1 = Factory::createSlur(score->dummy());
             slur1->setStartElement(gnote->chord());
             slur1->setEndElement(note->chord());
-            slur1->setOwnershipParent(0);
             slur1->setTrack(note->staffIdx());
             slur1->setTrack2(note->staffIdx());
             slur1->setTick(gnote->chord()->tick());
@@ -1294,12 +1293,15 @@ GuitarPro::ReadNoteResult GuitarPro5::readNoteEffects(Note* note)
             int fret = note->fret();
 
             note->setHarmonic(true);
+            if (!note->deadNote()) {
+                note->setHeadGroup(NoteHeadGroup::HEAD_DIAMOND);
+            }
             float harmonicFret = naturalHarmonicFromFret(fret);
             int harmonicOvertone = utils::harmonicOvertone(note, harmonicFret, type);
             note->setDisplayFret(Note::DisplayFretOption::NaturalHarmonic);
             note->setHarmonicFret(harmonicFret);
             auto staff = note->staff();
-            int pitch = staff->part()->instrument()->stringData()->getPitch(note->string(), harmonicOvertone, staff);
+            int pitch = staff->part()->instrument()->stringData()->getPitch(note->string(), harmonicOvertone, staff, note->tick());
 
             note->setPitch(clampPitch(pitch));
             note->setTpcFromPitch(Prefer::SHARPS);
@@ -1317,6 +1319,7 @@ GuitarPro::ReadNoteResult GuitarPro5::readNoteEffects(Note* note)
             Note* harmonicNote = Factory::createNote(note->chord());
 
             harmonicNote->setHarmonic(true);
+            harmonicNote->setHeadGroup(NoteHeadGroup::HEAD_DIAMOND);
             harmonicNote->setPlay(false);
             note->setPlay(true);
             /// @note option to show or not additional harmonic fret in "<>" to be implemented
@@ -1359,7 +1362,7 @@ GuitarPro::ReadNoteResult GuitarPro5::readNoteEffects(Note* note)
             harmonicNote->setFret(note->fret());
             harmonicNote->setHarmonicFret(harmonicFret + fret);
 
-            int pitch = staff->part()->instrument()->stringData()->getPitch(note->string(), overtoneFret + note->part()->capoFret(), staff);
+            int pitch = staff->part()->instrument()->stringData()->getPitch(note->string(), overtoneFret, staff, note->tick());
 
             harmonicNote->setPitch(clampPitch(pitch));
             harmonicNote->setTpcFromPitch(Prefer::SHARPS);
@@ -1657,12 +1660,18 @@ GuitarPro::ReadNoteResult GuitarPro5::readNote(int string, Note* note)
                 Tie* tie = Factory::createTie(note2);
                 tie->setEndNote(end_note);
                 end_note->setHarmonic(true_note->harmonic());
+                if (true_note->harmonic() && !end_note->deadNote()) {
+                    end_note->setHeadGroup(NoteHeadGroup::HEAD_DIAMOND);
+                }
                 end_note = note2;
                 note2->add(tie);
             }
             Tie* tie = Factory::createTie(true_note);
             tie->setEndNote(end_note);
             end_note->setHarmonic(true_note->harmonic());
+            if (true_note->harmonic() && !end_note->deadNote()) {
+                end_note->setHeadGroup(NoteHeadGroup::HEAD_DIAMOND);
+            }
             true_note->add(tie);
         }
         if (!found) {

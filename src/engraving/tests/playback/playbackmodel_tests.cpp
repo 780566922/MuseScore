@@ -34,6 +34,8 @@
 #include "engraving/dom/measure.h"
 #include "engraving/dom/chord.h"
 
+#include "engraving/editing/transaction/undoablecommand.h"
+
 #include "engraving/playback/playbackmodel.h"
 
 #include "utils/scorerw.h"
@@ -46,10 +48,20 @@ using namespace mu::engraving;
 using namespace muse::mpe;
 using namespace muse;
 
-static const String PLAYBACK_MODEL_TEST_FILES_DIR("playback/playbackmodel_data/");
+static const muse::io::path_t PLAYBACK_MODEL_TEST_FILES_DIR("playback/playbackmodel_data/");
 static constexpr duration_t QUARTER_NOTE_DURATION = 500000; // duration in microseconds for 4/4 120BPM
 static constexpr duration_t HALF_NOTE_DURATION = QUARTER_NOTE_DURATION * 2; // duration in microseconds for 1/2 120BPM
 static constexpr duration_t WHOLE_NOTE_DURATION = QUARTER_NOTE_DURATION * 4; // duration in microseconds for 4/4 120BPM
+
+static PitchSet pitchSet(std::initializer_list<int> pitches)
+{
+    PitchSet result;
+    for (int pitch : pitches) {
+        result.set(pitch);
+    }
+
+    return result;
+}
 
 class Engraving_PlaybackModelTests : public ::testing::Test, public muse::async::Asyncable
 {
@@ -86,6 +98,66 @@ protected:
 
     std::shared_ptr<NiceMock<ArticulationProfilesRepositoryMock> > m_repositoryMock = nullptr;
 };
+
+TEST_F(Engraving_PlaybackModelTests, SoundingPitches_TrackFilterAndReload)
+{
+    Score* score = ScoreRW::readScore(PLAYBACK_MODEL_TEST_FILES_DIR + "repeat_range/repeat_range.mscx");
+
+    ASSERT_TRUE(score);
+    ASSERT_EQ(score->parts().size(), 1);
+
+    const Part* part = score->parts().front();
+    ASSERT_TRUE(part);
+
+    m_defaultProfile->setPattern(ArticulationType::Standard, buildTestArticulationPattern());
+    EXPECT_CALL(*m_repositoryMock, defaultProfile(_)).WillRepeatedly(Return(m_defaultProfile));
+
+    PlaybackModel model(modularity::globalCtx());
+    model.profilesRepository.set(m_repositoryMock);
+    model.load(score);
+
+    const InstrumentTrackIdSet tracks = part->instrumentTrackIdSet();
+    EXPECT_EQ(model.soundingPitches(0, tracks), pitchSet({ 65 }));
+    EXPECT_TRUE(model.soundingPitches(0, {}).none());
+    EXPECT_EQ(model.soundingPitches(0, tracks), pitchSet({ 65 }));
+
+    model.reload();
+
+    EXPECT_EQ(model.soundingPitches(0, tracks), pitchSet({ 65 }));
+}
+
+TEST_F(Engraving_PlaybackModelTests, SoundingPitches_ScoreChange_Invalidated)
+{
+    Score* score = ScoreRW::readScore(PLAYBACK_MODEL_TEST_FILES_DIR + "repeat_range/repeat_range.mscx");
+
+    ASSERT_TRUE(score);
+    m_defaultProfile->setPattern(ArticulationType::Standard, buildTestArticulationPattern());
+    EXPECT_CALL(*m_repositoryMock, defaultProfile(_)).WillRepeatedly(Return(m_defaultProfile));
+
+    PlaybackModel model(modularity::globalCtx());
+    model.profilesRepository.set(m_repositoryMock);
+    model.load(score);
+
+    const InstrumentTrackIdSet tracks = score->parts().front()->instrumentTrackIdSet();
+    EXPECT_EQ(model.soundingPitches(0, tracks), pitchSet({ 65 }));
+
+    Segment* firstSegment = score->firstMeasure()->first(SegmentType::ChordRest);
+    ASSERT_TRUE(firstSegment);
+
+    Chord* firstChord = toChord(firstSegment->element(0));
+    ASSERT_TRUE(firstChord);
+    score->deleteItem(firstChord);
+
+    ScoreChanges changes;
+    changes.tickFrom = 0;
+    changes.tickTo = 480;
+    changes.staffIdxFrom = 0;
+    changes.staffIdxTo = 0;
+    changes.changedTypes = { ElementType::NOTE };
+    score->changesChannel().send(changes);
+
+    EXPECT_TRUE(model.soundingPitches(0, tracks).none());
+}
 
 /**
  * @brief PlaybackModelTests_SimpleRepeat
@@ -239,6 +311,14 @@ TEST_F(Engraving_PlaybackModelTests, Repeat_And_Tremolo)
     }
 
     EXPECT_EQ(timestampCount, expectedSizePerTimestamp.size());
+
+    const InstrumentTrackIdSet tracks = part->instrumentTrackIdSet();
+    const timestamp_t postRepeatTremoloStart = 8 * 2 * QUARTER_NOTE_DURATION;
+    EXPECT_EQ(model.soundingPitches(postRepeatTremoloStart, tracks),
+              pitchSet({ 72 }));
+    EXPECT_EQ(model.soundingPitches(postRepeatTremoloStart + QUARTER_NOTE_DURATION / 32, tracks),
+              pitchSet({ 72 }));
+    EXPECT_TRUE(model.soundingPitches(postRepeatTremoloStart + 2 * QUARTER_NOTE_DURATION, tracks).none());
 }
 
 /**
@@ -271,11 +351,13 @@ TEST_F(Engraving_PlaybackModelTests, Repeat_Tempo_Changes_And_Tie)
 
     // [THEN] The duration of the tied note matches expectations
     size_t noteEventCount = 0;
+    const mpe::NoteEvent* tiedNoteEvent = nullptr;
     for (const auto& pair : result) {
         for (const PlaybackEvent& event : pair.second) {
             if (std::holds_alternative<mpe::NoteEvent>(event)) {
                 const mpe::NoteEvent& noteEvent = std::get<mpe::NoteEvent>(event);
                 EXPECT_EQ(noteEvent.arrangementCtx().nominalDuration, 8 * QUARTER_NOTE_DURATION);
+                tiedNoteEvent = &noteEvent;
 
                 ++noteEventCount;
             }
@@ -284,6 +366,18 @@ TEST_F(Engraving_PlaybackModelTests, Repeat_Tempo_Changes_And_Tie)
 
     // [THEN] The amount of note events matches expectations
     EXPECT_EQ(noteEventCount, 1);
+    ASSERT_TRUE(tiedNoteEvent);
+
+    const ArrangementContext& arrangement = tiedNoteEvent->arrangementCtx();
+    const InstrumentTrackIdSet tracks = part->instrumentTrackIdSet();
+    EXPECT_TRUE(model.soundingPitches(arrangement.actualTimestamp - 1, tracks).none());
+    EXPECT_EQ(model.soundingPitches(arrangement.actualTimestamp, tracks),
+              pitchSet({ 67 }));
+    EXPECT_EQ(model.soundingPitches(arrangement.actualTimestamp + arrangement.actualDuration / 2, tracks),
+              pitchSet({ 67 }));
+    EXPECT_EQ(model.soundingPitches(arrangement.actualTimestamp + arrangement.actualDuration - 1, tracks),
+              pitchSet({ 67 }));
+    EXPECT_TRUE(model.soundingPitches(arrangement.actualTimestamp + arrangement.actualDuration, tracks).none());
 }
 
 /**
@@ -1394,4 +1488,76 @@ TEST_F(Engraving_PlaybackModelTests, Playback_Setup_Data_MultiInstrument)
             EXPECT_EQ(result.setupData, expectedSetupData.at(instrumentId));
         }
     }
+}
+
+/**
+ * @brief PlaybackModelTests_Score_Changes_Track_Range
+ * @details A score-level change with a narrow range (e.g. inserting measures) must re-render all tracks,
+ *          while an automation edit on one staff must only re-render the tracks of that staff
+ *          See: https://github.com/musescore/MuseScore/issues/35246
+ */
+TEST_F(Engraving_PlaybackModelTests, Score_Changes_Track_Range)
+{
+    // [GIVEN] Score with multiple instruments
+    Score* score = ScoreRW::readScore(
+        PLAYBACK_MODEL_TEST_FILES_DIR + "playback_setup_instruments/playback_setup_instruments.mscx");
+
+    ASSERT_TRUE(score);
+    ASSERT_GT(score->parts().size(), 1);
+
+    const Part* firstPart = score->parts().front();
+    const Part* lastPart = score->parts().back();
+    const InstrumentTrackId firstTrackId { firstPart->id(), firstPart->instrumentId() };
+    const InstrumentTrackId lastTrackId { lastPart->id(), lastPart->instrumentId() };
+
+    // [GIVEN] The articulation profiles repository will be returning profiles for StringsArticulation family
+    ON_CALL(*m_repositoryMock, defaultProfile(_)).WillByDefault(Return(m_defaultProfile));
+
+    // [GIVEN] The playback model is loaded
+    PlaybackModel model(modularity::globalCtx());
+    model.profilesRepository.set(m_repositoryMock);
+    model.load(score);
+
+    InstrumentTrackIdSet changedTracks;
+    model.tracksDataChanged().onReceive(this, [&changedTracks](const InstrumentTrackIdSet& tracks) {
+        changedTracks = tracks;
+    });
+
+    // [WHEN] A score-level change (e.g. inserting a measure) with a narrow range on the 1st staff
+    ScoreChanges changes;
+    changes.tickFrom = 0;
+    changes.tickTo = 1920;
+    changes.staffIdxFrom = 0;
+    changes.staffIdxTo = 0;
+    changes.changedTypes = { ElementType::SCORE, ElementType::MEASURE };
+    changes.changedObjects = { { score, { CommandType::InsertTime } } };
+
+    score->changesChannel().send(changes);
+
+    // [THEN] All tracks are re-rendered
+    EXPECT_TRUE(muse::contains(changedTracks, firstTrackId));
+    EXPECT_TRUE(muse::contains(changedTracks, lastTrackId));
+
+    // [WHEN] An automation edit on the 1st staff
+    changedTracks.clear();
+    changes.changedTypes = { ElementType::SCORE };
+    changes.changedObjects = { { score, { CommandType::EditAutomationPoints } } };
+
+    score->changesChannel().send(changes);
+
+    // [THEN] Only the tracks of the 1st staff are re-rendered
+    EXPECT_TRUE(muse::contains(changedTracks, firstTrackId));
+    EXPECT_FALSE(muse::contains(changedTracks, lastTrackId));
+
+    // [WHEN] An automation edit together with another score-level change on the 1st staff
+    changedTracks.clear();
+    changes.changedObjects = { { score, { CommandType::EditAutomationPoints, CommandType::InsertTime } } };
+
+    score->changesChannel().send(changes);
+
+    // [THEN] All tracks are re-rendered
+    EXPECT_TRUE(muse::contains(changedTracks, firstTrackId));
+    EXPECT_TRUE(muse::contains(changedTracks, lastTrackId));
+
+    delete score;
 }

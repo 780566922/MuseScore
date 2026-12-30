@@ -34,7 +34,6 @@
 
 #include "log.h"
 
-using namespace mu;
 using namespace mu::engraving;
 using namespace muse::draw;
 
@@ -42,7 +41,7 @@ using namespace muse::draw;
 //   Bracket
 //---------------------------------------------------------
 
-Bracket::Bracket(DummyParentOr<EngravingItem> parent)
+Bracket::Bracket(DummyParentOr<System> parent)
     : EngravingItem(ElementType::BRACKET, parent)
 {
     m_ay1          = 0;

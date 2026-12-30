@@ -23,6 +23,7 @@
 #include "editduration.h"
 
 #include <algorithm>
+#include <unordered_set>
 
 #include "rw/xmlreader.h"
 
@@ -40,6 +41,7 @@
 #include "../dom/tie.h"
 #include "../dom/utils.h"
 
+#include "editerror.h"
 #include "navigation.h"
 #include "noteinput.h"
 #include "paste.h"
@@ -81,7 +83,10 @@ void EditDuration::incDecDuration(Transaction& tx, Score* score, int nSteps, boo
     InputState& is = score->inputState();
 
     if (selection.isRange()) {
-        if (!selection.canCopy()) {
+        if (const muse::Ret ret = selection.canCopy(); !ret) {
+            if (const std::optional<EditError> error = editErrorFromRet(ret)) {
+                tx.fail(*error);
+            }
             return;
         }
         ChordRest* firstCR = selection.firstChordRest();
@@ -113,7 +118,14 @@ void EditDuration::incDecDuration(Transaction& tx, Score* score, int nSteps, boo
         std::vector<ChordRest*> crs(crsSet.begin(), crsSet.end());
         std::sort(crs.begin(), crs.end(), [](const ChordRest* a, const ChordRest* b) { return a->tick() > b->tick(); });
 
+        // Make sure each linked group is handled only once
+        std::unordered_set<const LinkedObjects*> handledLinks;
+
         for (ChordRest* cr : crs) {
+            if (cr->links() && !handledLinks.insert(cr->links()).second) {
+                continue;
+            }
+
             // if measure rest is selected as input, then the correct initialDuration will be the
             // duration of the measure's time signature, else is just the ChordRest's duration
             TDuration initialDuration = cr->durationType();

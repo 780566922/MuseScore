@@ -23,12 +23,12 @@
 
 using namespace mu::playback;
 
-bool PlaybackControllerStub::isPlayAllowed() const
+muse::Ret PlaybackControllerStub::isPlayAllowed() const
 {
-    return false;
+    return muse::NotSupportedRet;
 }
 
-muse::async::Channel<bool> PlaybackControllerStub::isPlayAllowedChanged() const
+muse::async::Channel<muse::Ret> PlaybackControllerStub::isPlayAllowedChanged() const
 {
     return {};
 }
@@ -49,6 +49,16 @@ bool PlaybackControllerStub::isPlaybackInited() const
 }
 
 muse::async::Channel<bool> PlaybackControllerStub::playbackInitedChanged() const
+{
+    return {};
+}
+
+muse::audio::secs_t PlaybackControllerStub::playbackPosition() const
+{
+    return 0.0;
+}
+
+muse::async::Channel<muse::audio::secs_t> PlaybackControllerStub::playbackPositionChanged() const
 {
     return {};
 }
@@ -154,6 +164,17 @@ const IPlaybackController::InstrumentTrackIdMap& PlaybackControllerStub::instrum
     return m;
 }
 
+const mu::engraving::InstrumentTrackIdSet& PlaybackControllerStub::audibleInstrumentTrackIds() const
+{
+    static const engraving::InstrumentTrackIdSet m;
+    return m;
+}
+
+muse::async::Notification PlaybackControllerStub::audibleInstrumentTrackIdsChanged() const
+{
+    return {};
+}
+
 const IPlaybackController::AuxTrackIdMap& PlaybackControllerStub::auxTrackIdMap() const
 {
     static const AuxTrackIdMap m;
@@ -195,6 +216,16 @@ const PlaybackControllerStub::SoloMuteState& PlaybackControllerStub::trackSoloMu
 
 void PlaybackControllerStub::setTrackSoloMuteState(const engraving::InstrumentTrackId&, const SoloMuteState&)
 {
+}
+
+muse::audio::ControlParams PlaybackControllerStub::currentTrackControlParams(const engraving::InstrumentTrackId&) const
+{
+    return {};
+}
+
+muse::audio::ControlParams PlaybackControllerStub::currentMasterControlParams() const
+{
+    return {};
 }
 
 void PlaybackControllerStub::playElements(const std::vector<const engraving::EngravingItem*>&, const PlayParams&, bool)

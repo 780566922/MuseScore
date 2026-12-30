@@ -22,14 +22,48 @@
 
 var Navigation = require("Navigation.js")
 
+function isLayoutPanelOpened()
+{
+    var panels = api.navigation.panels("NavigationLeftPanel")
+    for (var i = 0; i < panels.length; ++i) {
+        if (panels[i].name === "InstrumentsHeader") {
+            return panels[i].enabled
+        }
+    }
+    return false
+}
+
+//! NOTE Triggering the tab again while it is being opened hides the panel, so trigger only if needed
 function doOpenInstrumentsPanel()
 {
-    Navigation.triggerControl("NavigationLeftPanel", "PanelTabs", "Instruments")
+    if (isLayoutPanelOpened()) {
+        return
+    }
+
+    Navigation.triggerControl("NavigationLeftPanel", "PanelTabs", "Layout")
+
+    for (var i = 0; i < 50 && !isLayoutPanelOpened(); ++i) {
+        api.testflow.sleep(100)
+    }
+
+    if (!isLayoutPanelOpened()) {
+        api.testflow.error("instruments: the Layout panel is not opened")
+    }
 }
 
 function doGoToInstrument(name)
 {
-    Navigation.goToControl("NavigationLeftPanel", "InstrumentsTree", name)
+    Navigation.goToControl("NavigationLeftPanel", "LayoutPanelTree", name)
+}
+
+//! NOTE trigger() only queues the command, but going to another control is immediate.
+//! Let the row be selected first, otherwise the header button acts on the previously selected instrument.
+//! The wait is fixed because Testflow can't see which row is selected
+function doSelectInstrument(name)
+{
+    doGoToInstrument(name)
+    Navigation.trigger()
+    api.testflow.sleep(200)
 }
 
 module.exports = {
@@ -38,8 +72,10 @@ module.exports = {
     openAddInstrumentsDialog: function()
     {
         doOpenInstrumentsPanel()
-        Navigation.goToControl("NavigationLeftPanel", "InstrumentsHeader", "Add")
-        api.testflow.seeChanges()
+        //! NOTE "Add" opens a menu: new instrument or system markings
+        Navigation.triggerControl("NavigationLeftPanel", "InstrumentsHeader", "Add")
+        Navigation.goToControlInPopup("StyledMenu", "ADD_INSTRUMENT")
+        //! NOTE The dialog is modal, so open it without waiting
         api.testflow.async(function() {
             api.navigation.trigger()
         })
@@ -47,14 +83,21 @@ module.exports = {
 
     chooseInstrument: function(family, instrument)
     {
-        Navigation.goToControl("DialogView", "FamilyView", family)
+        //! NOTE Only a triggered family switches the instruments list
+        Navigation.triggerControl("DialogView", "FamilyView", family)
+        //! NOTE The instruments list is rebuilt asynchronously, an instrument triggered meanwhile is added twice
+        api.testflow.sleep(500)
         Navigation.goToControl("DialogView", "InstrumentsView", instrument)
         Navigation.trigger()
+        //! NOTE The instrument is added to the selected list asynchronously
+        if (!api.navigation.waitControl("DialogView", "ListView", instrument, 5000)) {
+            api.testflow.error("instruments: not added to the selected list: " + instrument)
+        }
     },
 
     doneAddInstruments: function()
     {
-        Navigation.triggerControl("DialogView", "BottomPanel", "OK")
+        Navigation.triggerControl("DialogView", "ButtonBox", "OK")
     },
 
     goToInstrument: doGoToInstrument,
@@ -71,28 +114,31 @@ module.exports = {
         doGoToInstrument(instrument)
         Navigation.left()
         Navigation.trigger()
+        Navigation.popupOpened()
+    },
+
+    closeSettingsInstrument: function()
+    {
+        Navigation.closePopupIfOpened()
     },
 
     moveDownInstrument: function(instrument)
     {
-        doGoToInstrument(instrument)
-        Navigation.trigger() // select instrument
+        doSelectInstrument(instrument)
         Navigation.triggerControl("NavigationLeftPanel", "InstrumentsHeader", "Down")
 
     },
 
     moveUpInstrument: function(instrument)
     {
-        doGoToInstrument(instrument)
-        Navigation.trigger() // select instrument
+        doSelectInstrument(instrument)
         Navigation.triggerControl("NavigationLeftPanel", "InstrumentsHeader", "Up")
 
     },
 
     removeInstrument: function(instrument)
     {
-        doGoToInstrument(instrument)
-        Navigation.trigger() // select instrument
+        doSelectInstrument(instrument)
         Navigation.triggerControl("NavigationLeftPanel", "InstrumentsHeader", "Remove")
     }
 }

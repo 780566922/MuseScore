@@ -3,6 +3,7 @@
 #include "internal/guiapp.h"
 #include "internal/consoleapp.h"
 
+#include "global/iapplicationeventcontroller.h"
 #include "global/runtime.h"
 
 #include "muse_framework_config.h"
@@ -146,7 +147,11 @@
 #endif
 
 // Modules
+#ifdef MUE_CONFIGURATION_IS_APPWEB
+#include "web/appshell/appshellmodule.h"
+#else
 #include "appshell/appshellmodule.h"
+#endif
 
 #ifdef MUSE_MODULE_TESTFLOW
 #include "testflow/testflowmodule.h"
@@ -163,8 +168,6 @@
 #else
 #include "stubs/braille/braillestubmodule.h"
 #endif
-
-#include "context/contextmodule.h"
 
 #ifdef MUE_BUILD_CONVERTER_MODULE
 #include "converter/convertermodule.h"
@@ -185,9 +188,6 @@
 #include "importexport/midi/midimodule.h"
 #else
 #include "stubs/importexport/midi/midimodule.h"
-#endif
-#ifdef MUE_BUILD_IMPEXP_MLSCORE_MODULE
-#include "importexport/mlscore/mlscoremodule.h"
 #endif
 #ifdef MUE_BUILD_IMPEXP_MNX_MODULE
 #include "importexport/mnx/mnxmodule.h"
@@ -291,10 +291,15 @@
 using namespace muse;
 using namespace mu::app;
 
-std::shared_ptr<muse::IApplication> AppFactory::newApp(const std::shared_ptr<MuseScoreCmdOptions>& options) const
+std::shared_ptr<muse::IApplication> AppFactory::newApp(const std::shared_ptr<MuseScoreCmdOptions>& options,
+                                                       const std::shared_ptr<IApplicationEventController>& eventController) const
 {
     IF_ASSERT_FAILED(options) {
         return nullptr;
+    }
+
+    if (eventController) {
+        modularity::globalIoc()->registerExport<IApplicationEventController>("app", eventController);
     }
 
     if (options->runMode == IApplication::RunMode::GuiApp) {
@@ -375,7 +380,6 @@ std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const std::shared_ptr<
     app->addModule(new mu::braille::BrailleModule());
 
     app->addModule(new muse::cloud::CloudModule());
-    app->addModule(new mu::context::ContextModule());
 
 #ifdef MUE_BUILD_CONVERTER_MODULE
     app->addModule(new mu::converter::ConverterModule());
@@ -393,9 +397,6 @@ std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const std::shared_ptr<
     app->addModule(new mu::iex::capella::CapellaModule());
 #endif
     app->addModule(new mu::iex::midi::MidiModule());
-#ifdef MUE_BUILD_IMPEXP_MLSCORE_MODULE
-    app->addModule(new mu::iex::mlscore::MlScoreModule());
-#endif
     app->addModule(new mu::iex::mnxio::MnxModule());
 #ifdef MUE_BUILD_IMPEXP_MUSEDATA_MODULE
     app->addModule(new mu::iex::musedata::MuseDataModule());
@@ -495,11 +496,11 @@ static void addConsoleModules(std::shared_ptr<MuseScoreConsoleApp> app)
     app->addModule(new muse::vst::VSTModule());
 #endif
 
+    app->addModule(new muse::media::MediaModule());
+
 #ifdef MUSE_MODULE_TESTFLOW
     app->addModule(new muse::testflow::TestflowModule());
 #endif
-
-    app->addModule(new mu::context::ContextModule());
 
 #ifdef MUE_BUILD_CONVERTER_MODULE
     app->addModule(new mu::converter::ConverterModule());
@@ -517,9 +518,6 @@ static void addConsoleModules(std::shared_ptr<MuseScoreConsoleApp> app)
     app->addModule(new mu::iex::capella::CapellaModule());
 #endif
     app->addModule(new mu::iex::midi::MidiModule());
-#ifdef MUE_BUILD_IMPEXP_MLSCORE_MODULE
-    app->addModule(new mu::iex::mlscore::MlScoreModule());
-#endif
     app->addModule(new mu::iex::mnxio::MnxModule());
 #ifdef MUE_BUILD_IMPEXP_MUSEDATA_MODULE
     app->addModule(new mu::iex::musedata::MuseDataModule());

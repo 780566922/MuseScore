@@ -23,7 +23,7 @@
 #pragma once
 
 #include "modularity/ioc.h"
-#include "context/iglobalcontext.h"
+#include "project/iprojectsession.h"
 
 #include "uicomponents/qml/Muse/UiComponents/abstractmenumodel.h"
 
@@ -37,11 +37,12 @@ class NotationContextMenuModel : public muse::uicomponents::AbstractMenuModel
     Q_OBJECT
     QML_ELEMENT;
 
-    muse::ContextInject<context::IGlobalContext> globalContext = { this };
+    muse::ContextInject<project::IProjectSession> projectSession = { this };
     muse::GlobalInject<INotationConfiguration> notationConfiguration;
 
 public:
-    Q_INVOKABLE void loadItems(int elementType);
+    Q_INVOKABLE void loadElementItems(int elementType);
+    Q_INVOKABLE void loadAutomationPointItems();
 
 private:
     muse::uicomponents::MenuItemList makeItemsByElementType(engraving::ElementType type);
@@ -59,18 +60,21 @@ private:
     muse::uicomponents::MenuItemList makeSelectItems();
     muse::uicomponents::MenuItemList makeElementItems();
     muse::uicomponents::MenuItemList makeInsertMeasuresItems();
-    muse::uicomponents::MenuItemList makeMoveMeasureItems();
+    muse::uicomponents::MenuItemList makeSystemAndPageLayoutItems();
+    muse::uicomponents::MenuItemList makeSystemLayoutItems(bool locked, int nSystems, int nMeasures);
+    muse::uicomponents::MenuItemList makePageLayoutItems(bool locked, int nPages, int nSystems);
     muse::uicomponents::MenuItemList makeChangeInstrumentItems();
     muse::uicomponents::MenuItemList makeVerticalBoxItems();
     muse::uicomponents::MenuItemList makeHorizontalBoxItems();
     muse::uicomponents::MenuItemList makeHairpinItems();
     muse::uicomponents::MenuItemList makeGradualTempoChangeItems();
     muse::uicomponents::MenuItemList makeTextItems();
-    muse::uicomponents::MenuItemList makeAutomationTypeItems();
+    muse::uicomponents::MenuItemList makeAutomationLaneItems();
+    muse::uicomponents::MenuItemList makeAutomationPointItems();
+    void appendAutomationLaneItemsIfNeed(muse::uicomponents::MenuItemList& items);
 
     muse::uicomponents::MenuItem* makeEditStyle(const engraving::EngravingItem* element);
-    muse::uicomponents::MenuItem* makeAutomationTypeItem(AutomationType type, const std::string& queryTypeParam,
-                                                         const muse::TranslatableString& title);
+    muse::uicomponents::MenuItem* makeAutomationLaneItem(AutomationLane lane, const muse::TranslatableString& title);
 
     bool isSingleSelection() const;
     bool canSelectSimilarInRange() const;

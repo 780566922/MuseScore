@@ -81,7 +81,6 @@
 #include "log.h"
 #define LOG_PROP() if (0) LOGD()
 
-using namespace mu;
 using namespace muse::io;
 using namespace muse::draw;
 using namespace mu::engraving;
@@ -469,6 +468,12 @@ bool EngravingItem::onTabStaff() const
     return stt ? stt->isTabStaff() : false;
 }
 
+bool EngravingItem::onJianpuStaff() const
+{
+    const Staff* st = staff();
+    return st ? st->isJianpuStaff(tick()) : false;
+}
+
 bool EngravingItem::hasGrips() const
 {
     return gripsCount() > 0;
@@ -666,6 +671,12 @@ Part* EngravingItem::part() const
 {
     Staff* s = staff();
     return s ? s->part() : 0;
+}
+
+Part* EngravingItem::originPart() const
+{
+    Part* p = part();
+    return p ? p->originPart(track(), tick()) : nullptr;
 }
 
 void EngravingItem::setColor(const Color& c)
@@ -1545,7 +1556,7 @@ void EngravingItem::setPlacementBasedOnVoiceAssignment(DirectionV styledDirectio
     } else {
         VoiceAssignment voiceAssignment = getProperty(Pid::VOICE_ASSIGNMENT).value<VoiceAssignment>();
         if (voiceAssignment == VoiceAssignment::ALL_VOICE_IN_INSTRUMENT || voiceAssignment == VoiceAssignment::ALL_VOICE_IN_STAFF) {
-            if (style().styleB(Sid::dynamicsHairpinsAboveForVocalStaves) && part()->instrument()->isVocalInstrument()) {
+            if (style().styleB(Sid::dynamicsHairpinsAboveForVocalStaves) && originPart()->instrument(tick())->isVocalInstrument()) {
                 newPlacement = PlacementV::ABOVE;
             } else {
                 newPlacement = PlacementV::BELOW;
@@ -1752,9 +1763,8 @@ PropertyValue EngravingItem::propertyDefault(Pid pid) const
     }
     case Pid::SELECTED:
         return false;
-    case Pid::OFFSET: {
+    case Pid::OFFSET:
         return PropertyValue::fromValue(PointF());
-    }
     case Pid::MIN_DISTANCE: {
         PropertyValue v = EngravingObject::propertyDefault(pid);
         if (v.isValid()) {
@@ -1936,17 +1946,17 @@ void EngravingItem::undoAddElement(EngravingItem* element, bool addToLinkedStave
 
 void EngravingItem::drawSymbol(SymId id, Painter* p, const PointF& o, double scale) const
 {
-    score()->engravingFont()->draw(id, p, magS() * scale, o);
+    score()->engravingFont()->draw(score()->resolveSym(id), p, magS() * scale, o);
 }
 
 void EngravingItem::drawSymbols(const SymIdList& symbols, Painter* p, const PointF& o, double scale) const
 {
-    score()->engravingFont()->draw(symbols, p, magS() * scale, o);
+    score()->engravingFont()->draw(score()->resolveSyms(symbols), p, magS() * scale, o);
 }
 
 void EngravingItem::drawSymbols(const SymIdList& symbols, Painter* p, const PointF& o, const SizeF& scale) const
 {
-    score()->engravingFont()->draw(symbols, p, SizeF(magS() * scale), o);
+    score()->engravingFont()->draw(score()->resolveSyms(symbols), p, SizeF(magS() * scale), o);
 }
 
 //---------------------------------------------------------
@@ -1955,7 +1965,7 @@ void EngravingItem::drawSymbols(const SymIdList& symbols, Painter* p, const Poin
 
 double EngravingItem::symHeight(SymId id) const
 {
-    return score()->engravingFont()->height(id, magS());
+    return score()->engravingFont()->height(score()->resolveSym(id), magS());
 }
 
 //---------------------------------------------------------
@@ -1964,12 +1974,12 @@ double EngravingItem::symHeight(SymId id) const
 
 double EngravingItem::symWidth(SymId id) const
 {
-    return score()->engravingFont()->width(id, magS());
+    return score()->engravingFont()->width(score()->resolveSym(id), magS());
 }
 
 double EngravingItem::symWidth(const SymIdList& symbols) const
 {
-    return score()->engravingFont()->width(symbols, magS());
+    return score()->engravingFont()->width(score()->resolveSyms(symbols), magS());
 }
 
 //---------------------------------------------------------
@@ -1978,7 +1988,7 @@ double EngravingItem::symWidth(const SymIdList& symbols) const
 
 double EngravingItem::symAdvance(SymId id) const
 {
-    return score()->engravingFont()->advance(id, magS());
+    return score()->engravingFont()->advance(score()->resolveSym(id), magS());
 }
 
 //---------------------------------------------------------
@@ -1987,17 +1997,17 @@ double EngravingItem::symAdvance(SymId id) const
 
 RectF EngravingItem::symBbox(SymId id) const
 {
-    return score()->engravingFont()->bbox(id, magS());
+    return score()->engravingFont()->bbox(score()->resolveSym(id), magS());
 }
 
 RectF EngravingItem::symBbox(const SymIdList& symbols) const
 {
-    return score()->engravingFont()->bbox(symbols, magS());
+    return score()->engravingFont()->bbox(score()->resolveSyms(symbols), magS());
 }
 
 Shape EngravingItem::symShapeWithCutouts(SymId id) const
 {
-    Shape shape = score()->engravingFont()->shapeWithCutouts(id, magS());
+    Shape shape = score()->engravingFont()->shapeWithCutouts(score()->resolveSym(id), magS());
     for (ShapeElement& element : shape.elements()) {
         element.setItem(this);
     }
@@ -2011,7 +2021,7 @@ Shape EngravingItem::symShapeWithCutouts(SymId id) const
 
 PointF EngravingItem::symSmuflAnchor(SymId symId, SmuflAnchorId anchorId) const
 {
-    return score()->engravingFont()->smuflAnchor(symId, anchorId, magS());
+    return score()->engravingFont()->smuflAnchor(score()->resolveSym(symId), anchorId, magS());
 }
 
 //---------------------------------------------------------
@@ -2020,7 +2030,7 @@ PointF EngravingItem::symSmuflAnchor(SymId symId, SmuflAnchorId anchorId) const
 
 bool EngravingItem::symIsValid(SymId id) const
 {
-    return score()->engravingFont()->isValid(id);
+    return score()->engravingFont()->isValid(score()->resolveSym(id));
 }
 
 //---------------------------------------------------------
@@ -2276,7 +2286,7 @@ bool EngravingItem::isUserModified() const
 
 void EngravingItem::triggerLayout() const
 {
-    if (ownershipParent()) {
+    if (isInScoreTree()) {
         score()->setLayout(tick(), staffIdx(), this);
     }
 }
@@ -2291,14 +2301,14 @@ void EngravingItem::triggerLayout() const
 
 void EngravingItem::triggerLayoutAll() const
 {
-    if (ownershipParent()) {
+    if (isInScoreTree()) {
         score()->setLayoutAll(staffIdx(), this);
     }
 }
 
 void EngravingItem::triggerLayoutToEnd() const
 {
-    if (ownershipParent()) {
+    if (isInScoreTree()) {
         score()->setLayout(tick(), score()->endTick(), staffIdx(), staffIdx(), this);
     }
 }
@@ -2417,7 +2427,11 @@ void EngravingItem::endDrag(EditData& ed)
     }
     for (const auto& [id, v, f] : eed->propertyData) {
         setPropertyFlags(id, f);     // reset initial property flags state
-        score()->undoPropertyChanged(this, id, v,
+
+        // Commit on the property's owner, so propagation uses its link list
+        EngravingObject* owner = propertyDelegate(id);
+        EngravingItem* target = owner && owner->isEngravingItem() ? toEngravingItem(owner) : this;
+        score()->undoPropertyChanged(target, id, v,
                                      f == PropertyFlags::STYLED ? PropertyFlags::UNSTYLED : f);
         setGenerated(false);
     }
@@ -2554,7 +2568,10 @@ void EngravingItem::endDragGrip(EditData& ed)
             if (f == PropertyFlags::STYLED) {
                 f = PropertyFlags::UNSTYLED;
             }
-            if (score()->undoPropertyChanged(this, id, data, f)) {
+            // Commit on the property's owner, so propagation uses its link list
+            EngravingObject* owner = propertyDelegate(id);
+            EngravingItem* target = owner && owner->isEngravingItem() ? toEngravingItem(owner) : this;
+            if (score()->undoPropertyChanged(target, id, data, f)) {
                 changed = true;
             }
         }
@@ -2944,6 +2961,35 @@ void EngravingItem::LayoutData::disconnectItemSnappedAfter()
     }
     m_itemSnappedAfter->mutldata()->m_itemSnappedBefore = nullptr;
     m_itemSnappedAfter = nullptr;
+}
+
+void EngravingItem::LayoutData::scanConnectedItemsInSnappingChain(const System* system,
+                                                                  const std::function<void(EngravingItem*)>& func) const
+{
+    EngravingItem* item = const_cast<EngravingItem*>(m_item);
+    func(item);
+
+    std::vector<EngravingItem*> visited = { item }; // To break out of circular snap chains
+
+    EngravingItem* snappedBefore = m_itemSnappedBefore;
+    while (snappedBefore && snappedBefore->findAncestor(ElementType::SYSTEM) == system) {
+        IF_ASSERT_FAILED(!muse::contains(visited, snappedBefore)) {
+            break;
+        }
+        visited.push_back(snappedBefore);
+        func(snappedBefore);
+        snappedBefore = snappedBefore->ldata()->itemSnappedBefore();
+    }
+
+    EngravingItem* snappedAfter = m_itemSnappedAfter;
+    while (snappedAfter && snappedAfter->findAncestor(ElementType::SYSTEM) == system) {
+        IF_ASSERT_FAILED(!muse::contains(visited, snappedAfter)) {
+            break;
+        }
+        visited.push_back(snappedAfter);
+        func(snappedAfter);
+        snappedAfter = snappedAfter->ldata()->itemSnappedAfter();
+    }
 }
 
 const RectF& EngravingItem::LayoutData::bbox(LD_ACCESS mode) const

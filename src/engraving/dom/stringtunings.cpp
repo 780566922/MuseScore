@@ -34,7 +34,6 @@
 #include "containers.h"
 #include "translation.h"
 
-using namespace mu;
 using namespace mu::engraving;
 
 // STYLE
@@ -253,10 +252,7 @@ void StringTunings::triggerLayout() const
 
     Fraction startTick = tick();
 
-    const std::map<int, StringTunings*>& allStringTuningsOnThisPart = part()->stringTunings();
-    auto iterOfNextStringTuningOnThisPart = allStringTuningsOnThisPart.upper_bound(startTick.ticks());
-    StringTunings* nextStringTuning = iterOfNextStringTuningOnThisPart != allStringTuningsOnThisPart.end()
-                                      ? iterOfNextStringTuningOnThisPart->second : nullptr;
+    StringTunings* nextStringTuning = originPart()->nextStringTuning(startTick);
 
     Fraction endTick = nextStringTuning ? nextStringTuning->tick() : score()->endTick();
 

@@ -28,14 +28,17 @@ namespace mu::playback {
 class PlaybackControllerStub : public IPlaybackController
 {
 public:
-    bool isPlayAllowed() const override;
-    muse::async::Channel<bool> isPlayAllowedChanged() const override;
+    muse::Ret isPlayAllowed() const override;
+    muse::async::Channel<muse::Ret> isPlayAllowedChanged() const override;
 
     bool isPlaying() const override;
     muse::async::Channel<bool> isPlayingChanged() const override;
 
     bool isPlaybackInited() const override;
     muse::async::Channel<bool> playbackInitedChanged() const override;
+
+    muse::audio::secs_t playbackPosition() const override;
+    muse::async::Channel<muse::audio::secs_t> playbackPositionChanged() const override;
 
     muse::Ret togglePlay() override;
     muse::Ret play(bool showErrors = true) override;
@@ -63,6 +66,8 @@ public:
     muse::Ret reloadPlaybackCache() override;
 
     const InstrumentTrackIdMap& instrumentTrackIdMap() const override;
+    const engraving::InstrumentTrackIdSet& audibleInstrumentTrackIds() const override;
+    muse::async::Notification audibleInstrumentTrackIdsChanged() const override;
     const AuxTrackIdMap& auxTrackIdMap() const override;
 
     muse::async::Channel<muse::audio::TrackId> trackAdded() const override;
@@ -76,6 +81,9 @@ public:
 
     const SoloMuteState& trackSoloMuteState(const engraving::InstrumentTrackId& trackId) const override;
     void setTrackSoloMuteState(const engraving::InstrumentTrackId& trackId, const SoloMuteState& state) override;
+
+    muse::audio::ControlParams currentTrackControlParams(const engraving::InstrumentTrackId& trackId) const override;
+    muse::audio::ControlParams currentMasterControlParams() const override;
 
     void playElements(const std::vector<const engraving::EngravingItem*>& elements,
                       const PlayParams& params = PlayParams(), bool isMidi = false) override;

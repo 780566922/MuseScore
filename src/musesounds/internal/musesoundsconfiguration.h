@@ -39,17 +39,23 @@ public:
     muse::network::RequestHeaders headers() const override;
 
     muse::UriQuery soundsUri() const override;
-    muse::UriQuery soundPageUri(const muse::String& soundCode) const override;
+
+    MuseHubUrls museHubUrls(MuseHubPage page, const std::string& utmContent,
+                            const SoundLibraryInfo& soundLibrary = SoundLibraryInfo()) const override;
 
     bool needCheckForMuseSoundsUpdate() const override;
 
     QUrl checkForMuseSoundsUpdateUrl() const override;
     QUrl checkForMuseSamplerUpdateUrl() const override;
+    QUrl museSoundsTroubleshootUrl() const override;
 
     QString getMuseSamplerVersionQuery() const override;
 
     std::string lastShownMuseSoundsReleaseVersion() const override;
     void setLastShownMuseSoundsReleaseVersion(const std::string& version) override;
+
+    bool showLoadingFailedWarning() const override;
+    void setShowLoadingFailedWarning(bool show) override;
 
     bool museSoundsCheckForUpdateTestMode() const override;
 

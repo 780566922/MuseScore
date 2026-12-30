@@ -21,6 +21,8 @@
  */
 #include "scoreorder.h"
 
+#include "global/translation.h"
+
 #include "rw/xmlreader.h"
 #include "rw/xmlwriter.h"
 
@@ -33,8 +35,6 @@
 #include "../editing/editstaffbrackets.h"
 
 #include "log.h"
-
-using namespace mu;
 
 namespace mu::engraving {
 static const String SOLOISTS_ID(u"<soloists>");
@@ -217,9 +217,19 @@ bool ScoreOrder::isCustom() const
 //   getName
 //---------------------------------------------------------
 
-TranslatableString ScoreOrder::getName() const
+String ScoreOrder::getName() const
 {
-    return customized ? TranslatableString("engraving/scoreorder", "%1 (Customized)").arg(name) : name;
+    return customized ? String(u"%1 (Customized)").arg(name) : name;
+}
+
+String ScoreOrder::getTranslatedName() const
+{
+    // strings are "declared" at the bottom of instrumentsxml.h
+    const String translatedName = muse::mtrc("engraving/scoreorder", name);
+    if (!customized) {
+        return translatedName;
+    }
+    return muse::mtrc("engraving/scoreorder", "%1 (Customized)").arg(translatedName);
 }
 
 //---------------------------------------------------------
@@ -506,7 +516,7 @@ void ScoreOrder::read(XmlReader& reader)
     const String sectionId;
     while (reader.readNextStartElement()) {
         if (reader.name() == "name") {
-            name = TranslatableString("engraving/scoreorder", reader.readText());
+            name = reader.readText();
         } else if (reader.name() == "section") {
             readSection(reader);
         } else if (reader.name() == "instrument") {
@@ -551,7 +561,7 @@ void ScoreOrder::write(XmlWriter& xml) const
     }
 
     xml.startElement("Order", { { "id", id } });
-    xml.tag("name", name.str);
+    xml.tag("name", name);
 
     for (const auto& p : instrumentMap) {
         xml.startElement("instrument", { { "id", p.first } });

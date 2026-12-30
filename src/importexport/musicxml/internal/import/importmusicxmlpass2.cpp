@@ -109,7 +109,6 @@
 #include "log.h"
 
 using namespace muse;
-using namespace mu;
 using namespace mu::engraving;
 using namespace mu::engraving::rendering::score;
 using namespace mu::iex::musicxml;
@@ -838,7 +837,7 @@ static String text2syms(const String& t, bool isDolet = false)
 namespace xmlpass2 {
 static String nextPartOfFormattedString(XmlStreamReader& e, bool isDolet = false)
 {
-    //String lang       = e.attribute(String("xml:lang"), "it");
+    //String lang       = e.attribute("xml:lang", "it");
     String fontWeight = e.attribute("font-weight");
     String fontSize   = e.attribute("font-size");
     String fontStyle  = e.attribute("font-style");
@@ -925,6 +924,113 @@ static void colorItem(EngravingItem* item, const Color color)
         item->setProperty(Pid::COLOR, color);
         item->setPropertyFlags(Pid::COLOR, PropertyFlags::UNSTYLED);
     }
+}
+
+//---------------------------------------------------------
+//   dynamics helpers
+//---------------------------------------------------------
+
+static bool isDynamicsString(const String& str)
+{
+    if (str.empty()) {
+        return false;
+    }
+    for (size_t i = 0; i < str.size(); ++i) {
+        char16_t u = str.at(i).unicode();
+        if (u != u'f' && u != u'm' && u != u'n' && u != u'p' && u != u'r' && u != u's' && u != u'z') {
+            return false;
+        }
+    }
+    return true;
+}
+
+static String dynamicTagToSym(const String& tag)
+{
+    if (isDynamicsString(tag)) {
+        String res;
+        for (size_t i = 0; i < tag.size(); ++i) {
+            char16_t u = tag.at(i).unicode();
+            switch (u) {
+            case u'p':
+                res += u"<sym>dynamicPiano</sym>";
+                break;
+            case u'm':
+                res += u"<sym>dynamicMezzo</sym>";
+                break;
+            case u'f':
+                res += u"<sym>dynamicForte</sym>";
+                break;
+            case u'r':
+                res += u"<sym>dynamicRinforzando</sym>";
+                break;
+            case u's':
+                res += u"<sym>dynamicSforzando</sym>";
+                break;
+            case u'z':
+                res += u"<sym>dynamicZ</sym>";
+                break;
+            case u'n':
+                res += u"<sym>dynamicNiente</sym>";
+                break;
+            default:
+                break;
+            }
+        }
+        return res;
+    }
+
+    return tag;
+}
+
+static void parseDynamicsChildren(XmlStreamReader& e, StringList& dynamicsList, MusicXmlLogger* logger)
+{
+    String dynamicStr;
+    while (e.readNextStartElement()) {
+        if (e.name() == "other-dynamics") {
+            const String smufl = e.attribute("smufl");
+            if (!smufl.empty()) {
+                dynamicStr += u"<sym>" + smufl + u"</sym>";
+                e.skipCurrentElement();
+            } else {
+                const String text = e.readText();
+                // ‘other-dynamics’ is often mistakenly used to refer to non-dynamic characters
+                if (!isDynamicsString(text)) {
+                    if (logger) {
+                        logger->logError(String(u"other-dynamics '%1' contains non-dynamics characters").arg(text), &e);
+                    }
+                    dynamicStr += text;
+                } else {
+                    dynamicStr += dynamicTagToSym(text);
+                }
+            }
+        } else {
+            dynamicStr += dynamicTagToSym(String::fromAscii(e.name().ascii()));
+            e.skipCurrentElement();
+        }
+    }
+    if (!dynamicStr.empty()) {
+        dynamicsList.push_back(dynamicStr);
+    }
+}
+
+static Dynamic* createDynamicElement(Score* score, const String& dynStr, const Color& color,
+                                     const String& enclosure, bool visible)
+{
+    Dynamic* dynamic = Factory::createDynamic(score->dummy());
+    dynamic->setDynamicType(dynStr);
+    colorItem(dynamic, color);
+
+    if (enclosure == u"circle") {
+        dynamic->setFrameType(FrameType::CIRCLE);
+    } else if (enclosure == u"none") {
+        dynamic->setFrameType(FrameType::NO_FRAME);
+    } else if (enclosure == u"rectangle") {
+        dynamic->setFrameType(FrameType::RECTANGLE);
+        dynamic->setFrameRound(0_sp);
+    }
+
+    dynamic->setVisible(visible);
+    return dynamic;
 }
 
 //---------------------------------------------------------
@@ -1068,7 +1174,11 @@ void MusicXmlParserPass2::addElemOffset(engraving::EngravingItem* el, engraving:
             }
         }
         if (!found) {
-            el->setOwnershipParent(s);
+            if (el->isMarker() || el->isJump()) {
+                el->setOwnershipParent(measure);
+            } else {
+                el->setOwnershipParent(s);
+            }
             addSystemElement(el, elTick);
         }
     } else {
@@ -1261,7 +1371,7 @@ static void addFermataToChord(const Notation& notation, ChordRest* cr)
     const String direction = notation.attribute(u"type");
     Segment* seg = cr->segment();
     Fermata* fermata = Factory::createFermata(parentOrDummy(seg, cr->score()->dummy()));
-    fermata->setSymIdAndTimeStretch(articSym);
+    fermata->setFermataTypeAndTimeStretch(Fermata::fermataTypeFromSymId(articSym));
     fermata->setTrack(cr->track());
     fermata->setVisible(notation.visible());
     colorItem(fermata, Color::fromString(notation.attribute(u"color")));
@@ -1974,7 +2084,7 @@ int MusicXmlParserPass2::getAndDecMultiMeasureRestCount()
 
 void MusicXmlParserDirection::skipLogCurrElem()
 {
-    //_logger->logDebugInfo(String("skipping '%1'").arg(_e.name().toString()), &_e);
+    //_logger->logDebugInfo(String(u"skipping '%1'").arg(_e.name().toString()), &_e);
     m_e.skipCurrentElement();
 }
 
@@ -1988,7 +2098,7 @@ void MusicXmlParserDirection::skipLogCurrElem()
 
 void MusicXmlParserPass2::skipLogCurrElem()
 {
-    //_logger->logDebugInfo(String("skipping '%1'").arg(_e.name().toString()), &_e);
+    //_logger->logDebugInfo(String(u"skipping '%1'").arg(_e.name().toString()), &_e);
     m_e.skipCurrentElement();
 }
 
@@ -2121,7 +2231,7 @@ void MusicXmlParserPass2::scorePartwise()
         m_score->undoAddElement(sysEl);
 
         // Remove potential duplicated text for text and text lines
-        const bool elIsText = (sysEl->isTextBase() || sysEl->isTextLineBase());
+        const bool elIsText = (sysEl->isTextBase() || sysEl->isTextLineBase()) && !sysEl->isMarker() && !sysEl->isJump();
         if (!elIsText) {
             continue;
         }
@@ -2269,6 +2379,11 @@ void MusicXmlParserPass2::part()
     }
 #endif
 
+    // Pass 1 records octave shifts in cumulative part time.
+    const bool hasOctaveShifts = mxmlPart.hasOctaveShifts();
+    const size_t partMeasureCount = mxmlPart.nMeasures();
+    Fraction partMeasureStart;
+
     // read the measures
     size_t nr = 0; // current measure sequence number (always increments by one for each measure)
     m_measureNumber = 0; // written measure number (doesn't always increment by 1)
@@ -2276,10 +2391,17 @@ void MusicXmlParserPass2::part()
         if (m_e.name() == "measure") {
             Fraction t = m_pass1.getMeasureStart(nr);
             if (t.isValid()) {
-                measure(id, t);
+                Fraction octaveShiftTimeOffset(0, 0); // Invalid when the part has no octave shifts.
+                if (hasOctaveShifts) {
+                    octaveShiftTimeOffset = nr < partMeasureCount ? partMeasureStart - t : Fraction(0, 1);
+                }
+                measure(id, t, octaveShiftTimeOffset);
             } else {
                 m_logger->logError(String(u"no valid start time for measure %1").arg(nr + 1), &m_e);
                 m_e.skipCurrentElement();
+            }
+            if (hasOctaveShifts && nr < partMeasureCount) {
+                partMeasureStart += mxmlPart.measureDuration(nr);
             }
             ++nr;
         } else {
@@ -2712,7 +2834,7 @@ static bool canAddTempoText(const Score* const score, const int tick)
  Parse the /score-partwise/part/measure node.
  */
 
-void MusicXmlParserPass2::measure(const String& partId, const Fraction time)
+void MusicXmlParserPass2::measure(const String& partId, const Fraction time, const Fraction& octaveShiftTimeOffset)
 {
     // "measure numbers" don't have to be actual numbers in MusicXML
     bool isNumericMeasureNumber = false;
@@ -2841,8 +2963,8 @@ void MusicXmlParserPass2::measure(const String& partId, const Fraction time)
             int alt = -10;                          // any number outside range of xml-tag "alter"
             // note: chord and grace note handling done in note()
             // dura > 0 if valid rest or first note of chord found
-            Note* n = note(partId, measure, time + mTime, time + prevTime, missingPrev, dura, missingCurr, cv, gcl, gac, beams, fbl, alt,
-                           tupletStates, tuplets, arpMap, delayedArps);
+            Note* n = note(partId, measure, time + mTime, time + prevTime, octaveShiftTimeOffset, missingPrev, dura, missingCurr,
+                           cv, gcl, gac, beams, fbl, alt, tupletStates, tuplets, arpMap, delayedArps);
             if (n && !n->chord()->isGrace()) {
                 prevChord = n->chord();          // remember last non-grace chord
             }
@@ -3067,7 +3189,8 @@ void MusicXmlParserPass2::measureLayout(Measure* measure)
         if (m_e.name() == "measure-distance") {
             const Spatium val(m_e.readDouble() / 10.0);
             if (!measure->prev() || !measure->prev()->isHBox()) {
-                MeasureBase* gap = m_score->insertBox(ElementType::HBOX, measure);
+                MeasureBase* gap
+                    = m_score->insertBox(m_score->transactionManager()->currentOrDummyTransaction(), ElementType::HBOX, measure);
                 toHBox(gap)->setBoxWidth(val);
             }
         } else {
@@ -3707,20 +3830,8 @@ void MusicXmlParserDirection::direction(const String& partId,
     Dynamic* firstDyn = nullptr;
 
     // do dynamics
-    // LVIFIX: check import/export of <other-dynamics>unknown_text</...>
     for (StringList::iterator it = m_dynamicsList.begin(); it != m_dynamicsList.end(); ++it) {
-        Dynamic* dynamic = Factory::createDynamic(m_score->dummy());
-        dynamic->setDynamicType(*it);
-        colorItem(dynamic, m_dynamicsColor);
-
-        if (m_enclosure == "circle") {
-            dynamic->setFrameType(FrameType::CIRCLE);
-        } else if (m_enclosure == "none") {
-            dynamic->setFrameType(FrameType::NO_FRAME);
-        } else if (m_enclosure == "rectangle") {
-            dynamic->setFrameType(FrameType::RECTANGLE);
-            dynamic->setFrameRound(0_sp);
-        }
+        Dynamic* dynamic = createDynamicElement(m_score, *it, m_dynamicsColor, m_enclosure, m_visible);
 
         if (isDynamicRange) {
             if (it == m_dynamicsList.begin()) {
@@ -3735,15 +3846,9 @@ void MusicXmlParserDirection::direction(const String& partId,
 
         if (!m_dynaVelocity.empty()) {
             int dynaValue = round(m_dynaVelocity.toDouble() * 0.9);
-            if (dynaValue > 127) {
-                dynaValue = 127;
-            } else if (dynaValue < 0) {
-                dynaValue = 0;
-            }
+            dynaValue = std::clamp(dynaValue, 0, 127);
             dynamic->setVelocity(dynaValue);
         }
-
-        dynamic->setVisible(m_visible);
 
         String dynamicsPlacement = placement();
         // Case-based defaults
@@ -4217,14 +4322,7 @@ void MusicXmlParserDirection::dynamics()
     m_enclosure = m_e.attribute("enclosure");
     m_dynamicsPlacement = m_e.attribute("placement");
 
-    while (m_e.readNextStartElement()) {
-        if (m_e.name() == "other-dynamics") {
-            m_dynamicsList.push_back(m_e.readText());
-        } else {
-            m_dynamicsList.push_back(String::fromAscii(m_e.name().ascii()));
-            m_e.skipCurrentElement();
-        }
-    }
+    parseDynamicsChildren(m_e, m_dynamicsList, m_logger);
 }
 
 //---------------------------------------------------------
@@ -4763,7 +4861,8 @@ void MusicXmlParserDirection::handleRepeats(Measure* measure, const Fraction tic
             MeasureBase* prevMeasureBase = measure->prev();
             bool hbox = prevMeasureBase && prevMeasureBase->isHBox();
             if (tb->isMarker() && toMarker(tb)->markerType() == MarkerType::CODA && !hbox) {
-                MeasureBase* gap = m_score->insertBox(ElementType::HBOX, measure);
+                MeasureBase* gap
+                    = m_score->insertBox(m_score->transactionManager()->currentOrDummyTransaction(), ElementType::HBOX, measure);
                 toHBox(gap)->setBoxWidth(10_sp);
             }
             tb->setVisible(m_visible);
@@ -5806,8 +5905,7 @@ void MusicXmlParserPass2::barline(const String& partId, Measure* measure, const 
             if (segnoColor.isValid()) {
                 colorItem(m, segnoColor);
             }
-            const track_idx_t track = m_pass1.trackForPart(partId);
-            addElemOffset(m, track, u"above", markedMeasure, markedMeasure->tick());
+            addElemOffset(m, 0, u"above", markedMeasure, markedMeasure->tick());
             m_e.skipCurrentElement();
         } else if (m_e.name() == "coda") {
             const Color codaColor = Color::fromString(m_e.asciiAttribute("color").ascii());
@@ -5829,8 +5927,7 @@ void MusicXmlParserPass2::barline(const String& partId, Measure* measure, const 
             if (codaColor.isValid()) {
                 colorItem(m, codaColor);
             }
-            const track_idx_t track = m_pass1.trackForPart(partId);
-            addElemOffset(m, track, u"above", markedMeasure, markedMeasure->tick());
+            addElemOffset(m, 0, u"above", markedMeasure, markedMeasure->tick());
             m_e.skipCurrentElement();
         } else if (m_e.name() == "fermata") {
             const Color fermataColor = Color::fromString(m_e.asciiAttribute("color").ascii());
@@ -5844,7 +5941,7 @@ void MusicXmlParserPass2::barline(const String& partId, Measure* measure, const 
             Segment* const segment = measure->getSegment(st, locTick);
             const track_idx_t track = m_pass1.trackForPart(partId);
             Fermata* fermata = Factory::createFermata(segment);
-            fermata->setSymId(convertFermataToSymId(m_e.readText()));
+            fermata->setFermataType(Fermata::fermataTypeFromSymId(convertFermataToSymId(m_e.readText())));
             fermata->setTrack(track);
             segment->add(fermata);
             colorItem(fermata, fermataColor);
@@ -6986,6 +7083,7 @@ Note* MusicXmlParserPass2::note(const String& partId,
                                 Measure* measure,
                                 const Fraction sTime,
                                 const Fraction prevSTime,
+                                const Fraction& octaveShiftTimeOffset,
                                 Fraction& missingPrev,
                                 Fraction& dura,
                                 Fraction& missingCurr,
@@ -7270,8 +7368,11 @@ Note* MusicXmlParserPass2::note(const String& partId,
             }
         }
         note = Factory::createNote(c);
-        const staff_idx_t ottavaStaff = (msTrack - m_pass1.trackForPart(partId)) / VOICES;
-        const int octaveShift = m_pass1.octaveShift(partId, ottavaStaff, noteStartTime);
+        int octaveShift = 0;
+        if (octaveShiftTimeOffset.isValid()) {
+            const staff_idx_t ottavaStaff = (msTrack - m_pass1.trackForPart(partId)) / VOICES;
+            octaveShift = m_pass1.octaveShift(partId, ottavaStaff, noteStartTime + octaveShiftTimeOffset);
+        }
         const Staff* st = c->staff();
         if (isSingleDrumset && mnp.unpitched() && instrumentId.empty()) {
             xmlSetDrumsetPitch(note, c, st, mnp.displayStep(), mnp.displayOctave(), headGroup, stemDir, instrument);
@@ -7569,7 +7670,7 @@ void MusicXmlParserPass2::duration(Fraction& dura)
     if (elementText.toInt() > 0) {
         dura = m_pass1.calcTicks(elementText.toInt(), m_divs, &m_e);
     } else {
-        m_logger->logError(String(u"illegal duration %1").arg(dura.toString()), &m_e);
+        m_logger->logError(String(u"illegal duration %1").arg(elementText), &m_e);
     }
     //LOGD("duration %s valid %d", muPrintable(dura.print()), dura.isValid());
 }
@@ -8178,14 +8279,14 @@ MusicXmlParserLyric::MusicXmlParserLyric(const LyricNumberHandler lyricNumberHan
 
 void MusicXmlParserLyric::skipLogCurrElem()
 {
-    //_logger->logDebugInfo(String("skipping '%1'").arg(_e.name().toString()), &_e);
+    //_logger->logDebugInfo(String(u"skipping '%1'").arg(_e.name().toString()), &_e);
     m_e.skipCurrentElement();
 }
 
 void MusicXmlParserLyric::readElision(String& formattedText)
 {
-    const String text = m_e.readText();
     const String smufl = m_e.attribute("smufl");
+    const String text = m_e.readText();
     if (!text.empty()) {
         formattedText += text;
     } else if (!smufl.empty()) {
@@ -8506,14 +8607,7 @@ void MusicXmlParserNotations::dynamics()
     m_dynamicsColor = Color::fromString(m_e.attribute("color"));
     m_dynamicsPlacement = m_e.attribute("placement");
 
-    while (m_e.readNextStartElement()) {
-        if (m_e.name() == "other-dynamics") {
-            m_dynamicsList.push_back(m_e.readText());
-        } else {
-            m_dynamicsList.push_back(String::fromAscii(m_e.name().ascii()));
-            m_e.skipCurrentElement();  // skip but don't log
-        }
-    }
+    parseDynamicsChildren(m_e, m_dynamicsList, m_logger);
 }
 
 //---------------------------------------------------------
@@ -9001,7 +9095,12 @@ static void addGlissandoSlide(const Notation& notation, Note* note,
             }
             gliss->setText(glissandoText);
             gliss->setGlissandoType(glissandoTag || (lineType == u"wavy") ? GlissandoType::WAVY : GlissandoType::STRAIGHT);
-            gliss->setGlissandoStyle(note->part()->instrument(tick)->glissandoStyle());
+            const GlissandoStyle instrumentStyle = note->part()->instrument(tick)->glissandoStyle();
+            if (instrumentStyle != gliss->glissandoStyle()) {
+                gliss->setGlissandoStyle(instrumentStyle);
+                // the instrument's style, not the score's: keep it when the score is saved
+                gliss->setPropertyFlags(Pid::GLISS_STYLE, PropertyFlags::UNSTYLED);
+            }
             spanners[gliss] = std::pair<int, int>(tick.ticks(), -1);
             // LOGD("glissando/slide=%p inserted at first tick %d", gliss, tick);
         }
@@ -9016,7 +9115,6 @@ static void addGlissandoSlide(const Notation& notation, Note* note,
             cl->setChordLineType(ChordLineType::FALL);
             cl->setWavy(gliss->glissandoType() == GlissandoType::WAVY ? true : false);
             cl->setStraight(true);
-            cl->setOwnershipParent(note);
             note->chord()->add(cl);
             spanners.erase(gliss);
             delete gliss;
@@ -9411,7 +9509,7 @@ void MusicXmlParserNotations::addError(const String& error)
 
 void MusicXmlParserNotations::skipLogCurrElem()
 {
-    //_logger->logDebugInfo(String("skipping '%1'").arg(_e.name().toString()), &_e);
+    //_logger->logDebugInfo(String(u"skipping '%1'").arg(_e.name().toString()), &_e);
     m_e.skipCurrentElement();
 }
 
@@ -9541,13 +9639,8 @@ void MusicXmlParserNotations::addToScore(ChordRest* const cr, Note* const note, 
         }
     }
 
-    // more than one dynamic ???
-    // LVIFIX: check import/export of <other-dynamics>unknown_text</...>
-    // TODO: remove duplicate code (see MusicXml::direction)
     for (const String& d : std::as_const(m_dynamicsList)) {
-        Dynamic* dynamic = Factory::createDynamic(m_score->dummy());
-        dynamic->setDynamicType(d);
-        colorItem(dynamic, m_dynamicsColor);
+        Dynamic* dynamic = createDynamicElement(m_score, d, m_dynamicsColor, u"", m_visible);
         m_pass2.addElemOffset(dynamic, cr->track(), m_dynamicsPlacement, cr->measure(), tick);
     }
 }
@@ -9665,8 +9758,9 @@ void MusicXmlParserNotations::otherNotation()
                                                              m_e.attributes(), u"notations", id);
         notation.setVisible(m_visible);
         m_notations.push_back(notation);
-        m_e.skipCurrentElement();
     }
+
+    m_e.skipCurrentElement();
 }
 
 //---------------------------------------------------------

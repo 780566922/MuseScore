@@ -21,6 +21,8 @@
  */
 #include "musesoundsconfiguration.h"
 
+#include <QLocale>
+
 #include "settings.h"
 #include "translation.h"
 #include "log.h"
@@ -33,10 +35,35 @@ static const std::string module_name("musesounds");
 static const Settings::Key CHECK_FOR_MUSESOUNDS_UPDATE_KEY(module_name, "musesounds/checkForUpdate");
 static const Settings::Key GET_SOUNDS_TEST_MODE_KEY(module_name, "musesounds/getSoundsTestMode");
 static const Settings::Key LAST_MUSESOUNDS_SHOWN_VERSION_KEY(module_name, "application/lastShownMuseSoundsReleaseVersion");
+static const Settings::Key SHOW_LOADING_FAILED_WARNING_KEY(module_name, "musesounds/showLoadingFailedWarning");
 
 static const Settings::Key MUSESOUNDS_CHECK_FOR_UPDATE_TEST_MODE(module_name, "musesounds/checkForUpdateTestMode");
 
-static const muse::String OPEN_SOUND_URL("https://www.musehub.com/muse-sounds/");
+static std::string utmParams(const std::string& campaignParams, const std::string& utmContent, const std::string& utmTerm)
+{
+    std::string params = campaignParams;
+
+    if (!utmContent.empty()) {
+        params += "&utm_content=" + utmContent;
+    }
+
+    if (!utmTerm.empty()) {
+        params += "&utm_term=" + utmTerm;
+    }
+
+    return params;
+}
+
+static std::string museHubParams(const std::string& utmContent, const std::string& utmTerm = std::string())
+{
+    return utmParams("utm_medium=Referral&utm_source=mss&utm_campaign=MH_WW_REF_MSS_DESKTOP_ALL_261026_crosslink", utmContent, utmTerm);
+}
+
+static std::string museHubAppParams(const std::string& utmContent, const std::string& utmTerm = std::string())
+{
+    return utmParams("from=musescore&utm_medium=referral&utm_source=MSS&utm_campaign=MH_WW_REF_MSS_APP_ALL_011226_crosslink",
+                     utmContent, utmTerm);
+}
 
 static QString osCode()
 {
@@ -59,6 +86,7 @@ void MuseSoundsConfiguration::init()
     settings()->setDescription(CHECK_FOR_MUSESOUNDS_UPDATE_KEY, muse::trc("musesounds", "Show occasional MuseHub promotions"));
     settings()->setDefaultValue(GET_SOUNDS_TEST_MODE_KEY, Val(false));
     settings()->setDefaultValue(MUSESOUNDS_CHECK_FOR_UPDATE_TEST_MODE, Val(false));
+    settings()->setDefaultValue(SHOW_LOADING_FAILED_WARNING_KEY, Val(true));
 }
 
 bool MuseSoundsConfiguration::needCheckForMuseSoundsUpdate() const
@@ -80,10 +108,44 @@ UriQuery MuseSoundsConfiguration::soundsUri() const
            : UriQuery("https://customers-api-dev.musehub.com/graphql/v3");
 }
 
-UriQuery MuseSoundsConfiguration::soundPageUri(const muse::String& soundCode) const
+MuseHubUrls MuseSoundsConfiguration::museHubUrls(MuseHubPage page, const std::string& utmContent,
+                                                 const SoundLibraryInfo& soundLibrary) const
 {
-    String utm = String("?utm_source=mss-app&utm_medium=mh-cta&utm_campaign=mss-app-home-mh-%1").arg(soundCode);
-    return UriQuery(OPEN_SOUND_URL + soundCode + utm);
+    const std::string baseUrl = globalConfiguration()->museHubWebUrl();
+
+    switch (page) {
+    case MuseHubPage::MuseSounds:
+        return { "musehub://musesounds?" + museHubAppParams(utmContent),
+                 baseUrl + "muse-sounds?" + museHubParams(utmContent) };
+    case MuseHubPage::FreeMuseSounds:
+        return { "musehub://product/store?type=bundle&id=musesounds-core&" + museHubAppParams(utmContent),
+                 baseUrl + "free-musesounds?" + museHubParams(utmContent) };
+    case MuseHubPage::MuseSoundsCore:
+        return { "musehub://product/store?type=bundle&id=musesounds-core&" + museHubAppParams(utmContent),
+                 baseUrl + "muse-sounds/musesounds-core?" + museHubParams(utmContent) };
+    case MuseHubPage::MuseSoundsPro:
+        return { "musehub://product/store?type=platformSubscription&id=musesounds-pro&" + museHubAppParams(utmContent),
+                 baseUrl + "muse-sounds/musesounds-pro?" + museHubParams(utmContent) };
+    case MuseHubPage::Plugins:
+        return { "musehub://plugins?" + museHubAppParams(utmContent),
+                 baseUrl + "plugins?" + museHubParams(utmContent) };
+    case MuseHubPage::SoundLibrary: {
+        IF_ASSERT_FAILED(!soundLibrary.code.empty()) {
+            break;
+        }
+
+        const std::string codeStr = soundLibrary.code.toStdString();
+        const std::string idStr = !soundLibrary.id.empty() ? soundLibrary.id.toStdString() : codeStr;
+
+        return { "musehub://product/store?type=library&id=" + idStr + "&" + museHubAppParams(utmContent, codeStr),
+                 baseUrl + "muse-sounds/" + codeStr + "?" + museHubParams(utmContent, codeStr) };
+    }
+    case MuseHubPage::MuseSamplerUpdate:
+        return { "musehub://requestUpdateCheck?" + museHubAppParams(utmContent),
+                 baseUrl + "?" + museHubParams(utmContent) };
+    }
+
+    return { "musehub://", baseUrl };
 }
 
 QUrl MuseSoundsConfiguration::checkForMuseSoundsUpdateUrl() const
@@ -96,6 +158,12 @@ QUrl MuseSoundsConfiguration::checkForMuseSoundsUpdateUrl() const
 QUrl MuseSoundsConfiguration::checkForMuseSamplerUpdateUrl() const
 {
     return QUrl("https://customers-api.musehub.com/graphql/v3");
+}
+
+QUrl MuseSoundsConfiguration::museSoundsTroubleshootUrl() const
+{
+    return QUrl(QString("https://support.musehub.com/%1/articles/15070619-musesounds-missing-in-musescore-studio")
+                .arg(QLocale().bcp47Name()));
 }
 
 QString MuseSoundsConfiguration::getMuseSamplerVersionQuery() const
@@ -112,6 +180,16 @@ std::string MuseSoundsConfiguration::lastShownMuseSoundsReleaseVersion() const
 void MuseSoundsConfiguration::setLastShownMuseSoundsReleaseVersion(const std::string& version)
 {
     settings()->setSharedValue(LAST_MUSESOUNDS_SHOWN_VERSION_KEY, Val(version));
+}
+
+bool MuseSoundsConfiguration::showLoadingFailedWarning() const
+{
+    return settings()->value(SHOW_LOADING_FAILED_WARNING_KEY).toBool();
+}
+
+void MuseSoundsConfiguration::setShowLoadingFailedWarning(bool show)
+{
+    settings()->setSharedValue(SHOW_LOADING_FAILED_WARNING_KEY, Val(show));
 }
 
 bool MuseSoundsConfiguration::museSoundsCheckForUpdateTestMode() const

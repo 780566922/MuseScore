@@ -52,7 +52,7 @@ public:
 
     void spatiumChanged(double /*oldValue*/, double /*newValue*/) override;
 
-    EngravingObject* propertyDelegate(Pid) const override;
+    PropertyDelegate resolvePropertyDelegate(Pid) const override;
 
     bool setProperty(Pid id, const PropertyValue& v) override;
 
@@ -147,9 +147,10 @@ public:
     PropertyValue getProperty(Pid id) const override;
     bool setProperty(Pid propertyId, const PropertyValue&) override;
     PropertyValue propertyDefault(Pid) const override;
+    PropertyFlags propertyFlags(Pid) const override;
     void setPropertyFlags(Pid, PropertyFlags) override;
 
-    static const std::array<Pid, 44>& textLineBasePropertyIds();
+    static const std::array<Pid, 45>& textLineBasePropertyIds();
 
     void reset() override;
 

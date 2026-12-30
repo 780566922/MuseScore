@@ -54,7 +54,7 @@
 #include "iprojectautosaver.h"
 #include "notation/iexcerptnotation.h" // IWYU pragma: keep
 #include "notation/inotationundostack.h" // IWYU pragma: keep
-#include "notation/inotationviewstate.h"
+#include "notation/view/inotationviewstate.h"
 #include "notation/internal/masternotation.h"
 #include "notation/notationerrors.h"
 #include "projectaudiosettings.h"
@@ -66,7 +66,6 @@
 #include "defer.h"
 #include "log.h"
 
-using namespace mu;
 using namespace muse;
 using namespace muse::io;
 using namespace mu::engraving;
@@ -154,7 +153,8 @@ Ret NotationProject::load(const muse::io::path_t& path, const OpenParams& openPa
     return ret;
 }
 
-Ret NotationProject::doLoad(const muse::io::path_t& path, const OpenParams& openParams, const std::string& format)
+Ret NotationProject::doLoad(const muse::io::path_t& path, const OpenParams& openParams, const std::string& format,
+                            const ProjectCreateOptions* templateOptions)
 {
     TRACEFUNC;
 
@@ -230,6 +230,11 @@ Ret NotationProject::doLoad(const muse::io::path_t& path, const OpenParams& open
     }
 
     mu::engraving::compat::EngravingCompat::doPostLayoutCompatIfNeeded(m_engravingProject->masterScore());
+
+    if (templateOptions) {
+        setupScoreMetaTags(masterScore, *templateOptions);
+        m_masterNotation->applyOptions(masterScore, templateOptions->scoreOptions, true /*createdFromTemplate*/);
+    }
 
     // Load audio settings
     bool tryCompatAudio = false;
@@ -405,20 +410,17 @@ Ret NotationProject::loadTemplate(const ProjectCreateOptions& projectOptions)
 {
     TRACEFUNC;
 
-    Ret ret = load(projectOptions.templatePath);
+    const muse::io::path_t& templatePath = projectOptions.templatePath;
+    setPath(templatePath);
+
+    Ret ret = doLoad(templatePath, OpenParams(), io::suffix(templatePath), &projectOptions);
 
     if (ret) {
         setPath(projectOptions.title.isEmpty() ? scoreDefaultTitle() : projectOptions.title);
-
-        mu::engraving::MasterScore* masterScore = m_masterNotation->masterScore();
-        setupScoreMetaTags(masterScore, projectOptions);
-
-        m_masterNotation->notation()->undoStack()->lock();
-        m_masterNotation->applyOptions(masterScore, projectOptions.scoreOptions, true /*createdFromTemplate*/);
-        m_masterNotation->notation()->undoStack()->unlock();
-
+        listenIfNeedSaveChanges();
         setNeedSave(false);
         m_isNewlyCreated = true;
+        m_isImported = m_masterNotation->mscVersion() < 400;
     }
 
     return ret;
@@ -449,7 +451,7 @@ QString NotationProject::displayName() const
 {
     if (isNewlyCreated()) {
         if (m_path.empty()) {
-            QString workTitle = m_masterNotation->notation()->workTitle();
+            QString workTitle = m_masterNotation->notation()->workTitle().toQString();
             if (workTitle.isEmpty()) {
                 return scoreDefaultTitle();
             }
@@ -543,7 +545,7 @@ Ret NotationProject::save(const muse::io::path_t& path, SaveMode saveMode, bool 
                 }
             }
             if (timestampsUpdated) {
-                globalContext()->currentNotation()->notationChanged().send(muse::RectF());
+                projectSession()->currentNotation()->notationChanged().send(muse::RectF());
             }
         }
     } break;
@@ -1020,7 +1022,7 @@ Ret NotationProject::exportProject(const muse::io::path_t& path, const std::stri
         return false;
     }
 
-    Ret ret = writer->write(m_masterNotation->notation(), outBuf);
+    Ret ret = writer->writeSync(m_masterNotation->notation(), outBuf);
     if (!ret) {
         return ret;
     }

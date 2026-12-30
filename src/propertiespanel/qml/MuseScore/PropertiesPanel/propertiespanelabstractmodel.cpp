@@ -31,9 +31,9 @@
 #include "notation/inotationinteraction.h" // IWYU pragma: keep
 #include "notation/inotationstyle.h"
 #include "notation/inotationundostack.h"
+#include "notation/utilities/offsetutilities.h"
 
 #include "modularity/ioc.h"
-#include "shortcuts/shortcutstypes.h"
 
 #include "types/texttypes.h"
 
@@ -56,6 +56,8 @@ static const QMap<mu::engraving::ElementType, PropertiesPanelModelType> NOTATION
     { mu::engraving::ElementType::GLISSANDO_SEGMENT, PropertiesPanelModelType::TYPE_GLISSANDO },
     { mu::engraving::ElementType::VIBRATO, PropertiesPanelModelType::TYPE_VIBRATO },
     { mu::engraving::ElementType::VIBRATO_SEGMENT, PropertiesPanelModelType::TYPE_VIBRATO },
+    { mu::engraving::ElementType::BOXLINE, PropertiesPanelModelType::TYPE_BOXLINE },
+    { mu::engraving::ElementType::BOXLINE_SEGMENT, PropertiesPanelModelType::TYPE_BOXLINE },
     { mu::engraving::ElementType::SLUR, PropertiesPanelModelType::TYPE_SLUR },
     { mu::engraving::ElementType::SLUR_SEGMENT, PropertiesPanelModelType::TYPE_SLUR },
     { mu::engraving::ElementType::HAMMER_ON_PULL_OFF, PropertiesPanelModelType::TYPE_HAMMER_ON_PULL_OFF },
@@ -157,9 +159,9 @@ static const QMap<mu::engraving::TempoTextType, PropertiesPanelModelType> TEMPO_
     { mu::engraving::TempoTextType::TEMPO_PRIMO, PropertiesPanelModelType::TYPE_TEMPO_PRIMO },
 };
 
-QString PropertiesPanelAbstractModel::shortcutsForActionCode(std::string code) const
+QString PropertiesPanelAbstractModel::shortcutsForCommand(const muse::rcommand::Command& command) const
 {
-    std::vector<std::string> shortcuts = shortcutsRegister()->shortcut(code).sequences;
+    std::vector<std::string> shortcuts = commandShortcutsRegister()->shortcut(command).sequences;
     return muse::shortcuts::sequencesToNativeText(shortcuts);
 }
 
@@ -354,13 +356,13 @@ static bool barlineWithPlayText(const QList<mu::engraving::EngravingItem*>& sele
     return false;
 }
 
-static bool hasValidTextLineBaseSegment(const QList<mu::engraving::EngravingItem*>& selectedElementList)
+static bool hasValidTextLineBaseSegment(const QList<mu::engraving::EngravingItem*>& elementList)
 {
-    if (selectedElementList.empty()) {
+    if (elementList.empty()) {
         return false;
     }
 
-    for (const EngravingItem* item : selectedElementList) {
+    for (const EngravingItem* item : elementList) {
         if (!item->isTextLineBaseSegment()) {
             continue;
         }
@@ -378,8 +380,7 @@ static bool hasValidTextLineBaseSegment(const QList<mu::engraving::EngravingItem
 }
 
 PropertiesPanelSectionTypeSet PropertiesPanelAbstractModel::sectionTypesByElementKeys(const ElementKeySet& elementKeySet, bool isRange,
-                                                                                      const QList<mu::engraving::EngravingItem*>&
-                                                                                      selectedElementList)
+                                                                                      const QList<mu::engraving::EngravingItem*>& elementList)
 {
     PropertiesPanelSectionTypeSet types;
 
@@ -390,11 +391,6 @@ PropertiesPanelSectionTypeSet PropertiesPanelAbstractModel::sectionTypesByElemen
         ElementType::FBOX,
     };
 
-    static const PropertiesPanelSectionTypeSet measureBaseModels {
-        PropertiesPanelSectionType::SECTION_SYSTEM_PAGE_LAYOUT,
-        PropertiesPanelSectionType::SECTION_EMPTY_STAVES,
-    };
-
     for (const ElementKey& key : elementKeySet) {
         if (NOTATION_ELEMENT_MODEL_TYPES.contains(key.type)
             && (modelTypeByElementKey(key) != PropertiesPanelModelType::TYPE_UNDEFINED)) {
@@ -402,12 +398,12 @@ PropertiesPanelSectionTypeSet PropertiesPanelAbstractModel::sectionTypesByElemen
         }
 
         // Don't show the "Text" propertiespanel panel for "pure" dynamics (i.e. without custom text)
-        if ((TEXT_ELEMENT_TYPES.contains(key.type) && !isPureDynamics(selectedElementList)) || barlineWithPlayText(selectedElementList)) {
+        if ((TEXT_ELEMENT_TYPES.contains(key.type) && !isPureDynamics(elementList)) || barlineWithPlayText(elementList)) {
             types << PropertiesPanelSectionType::SECTION_TEXT;
         }
 
         // Look for a TextLineBaseSegment with begin, continue, or end text...
-        if (hasValidTextLineBaseSegment(selectedElementList)) {
+        if (hasValidTextLineBaseSegment(elementList)) {
             types << PropertiesPanelSectionType::SECTION_TEXT;
         }
 
@@ -416,26 +412,29 @@ PropertiesPanelSectionTypeSet PropertiesPanelAbstractModel::sectionTypesByElemen
         }
 
         if (boxTypes.contains(key.type)) {
-            types.insert(measureBaseModels.begin(), measureBaseModels.end());
+            types << PropertiesPanelSectionType::SECTION_SYSTEM_PAGE_LAYOUT;
         }
     }
 
     if (isRange) {
-        if (!selectedElementList.empty()) {
-            //! NOTE: "Box only" selections will be empty...
+        const bool rangeHasNonBoxes = std::any_of(elementList.cbegin(), elementList.cend(), [](const EngravingItem* item) {
+            return !item->isBox();
+        });
+        if (rangeHasNonBoxes) {
             types << PropertiesPanelSectionType::SECTION_MEASURES;
+            types << PropertiesPanelSectionType::SECTION_SYSTEM_PAGE_LAYOUT;
+            types << PropertiesPanelSectionType::SECTION_EMPTY_STAVES;
         }
-        types.insert(measureBaseModels.begin(), measureBaseModels.end());
     }
 
-    if (showPartsSection(selectedElementList)) {
+    if (showPartsSection(elementList)) {
         types << PropertiesPanelSectionType::SECTION_PARTS;
     }
 
     return types;
 }
 
-bool PropertiesPanelAbstractModel::showPartsSection(const QList<EngravingItem*>& selectedElementList)
+bool PropertiesPanelAbstractModel::showPartsSection(const QList<EngravingItem*>& elementList)
 {
     static const std::unordered_set<ElementType> noAvailableChangePartsSettingsTypes {
         ElementType::LAYOUT_BREAK,
@@ -443,7 +442,7 @@ bool PropertiesPanelAbstractModel::showPartsSection(const QList<EngravingItem*>&
         ElementType::SOUND_FLAG
     };
 
-    for (EngravingItem* element : selectedElementList) {
+    for (EngravingItem* element : elementList) {
         if ((!element->score()->isMaster() && !muse::contains(noAvailableChangePartsSettingsTypes, element->type()))
             || element->canBeExcludedFromOtherParts()) {
             return true;
@@ -649,7 +648,7 @@ PropertyValue PropertiesPanelAbstractModel::valueToElementUnits(const mu::engrav
         if (pid == Pid::OFFSET) {
             // Displayed: positive = up, negative = down
             // Internal:  negative = up, positive = down
-            point.setY(-point.y());
+            point = OffsetUtils::flipYSign(point);
         }
 
         if (pid == Pid::OFFSET ? element->offsetIsSpatiumDependent() : element->sizeIsSpatiumDependent()) {
@@ -708,7 +707,7 @@ QVariant PropertiesPanelAbstractModel::valueFromElementUnits(const mu::engraving
         if (pid == Pid::OFFSET) {
             // Displayed: positive = up, negative = down
             // Internal:  negative = up, positive = down
-            point.setY(-point.y());
+            point = OffsetUtils::flipYSign(point);
         }
 
         return point.toQPointF();
@@ -889,9 +888,113 @@ void PropertiesPanelAbstractModel::loadPropertyItem(PropertyItem* propertyItem, 
     propertyItem->setIsModified(isModified);
 }
 
+void PropertiesPanelAbstractModel::loadPositionPropertyItem(PropertyItem* propertyItem)
+{
+    IF_ASSERT_FAILED(propertyItem) {
+        return;
+    }
+
+    QVariant value;
+    bool isUndefined = false;
+    bool isModified = false;
+
+    for (const EngravingItem* item : m_elementList) {
+        IF_ASSERT_FAILED(item) {
+            continue;
+        }
+
+        Position position = Position::POSITION_CENTER;
+        if (!item->getProperty(Pid::CENTER_ON_STAFF).toBool()) {
+            const PlacementV placement = item->getProperty(Pid::PLACEMENT).value<PlacementV>();
+            position = placement == PlacementV::ABOVE ? Position::POSITION_ABOVE : Position::POSITION_BELOW;
+        }
+
+        if (!value.isValid()) {
+            value = static_cast<int>(position);
+        } else if (value.toInt() != static_cast<int>(position)) {
+            isUndefined = true;
+        }
+
+        for (Pid pid : { Pid::PLACEMENT, Pid::CENTER_ON_STAFF }) {
+            if (item->propertyFlags(pid) == PropertyFlags::UNSTYLED
+                || item->getProperty(pid) != item->propertyDefault(pid)) {
+                isModified = true;
+            }
+        }
+
+        if (isUndefined && isModified) {
+            break;
+        }
+    }
+
+    // Above/Below can be saved to the placement style (if any); Center has no style value
+    const bool isCenter = !isUndefined && value.toInt() == static_cast<int>(Position::POSITION_CENTER);
+    propertyItem->setStyleId(isCenter ? Sid::NOSTYLE : styleIdByPropertyId(Pid::PLACEMENT));
+
+    propertyItem->setIsEnabled(value.isValid());
+    propertyItem->updateCurrentValue(isUndefined ? QVariant() : value);
+    propertyItem->setIsModified(isModified);
+}
+
+void PropertiesPanelAbstractModel::setPosition(PropertyItem* propertyItem, Position position)
+{
+    if (m_elementList.empty()) {
+        return;
+    }
+
+    beginCommand(TranslatableString("undoableAction", "Edit %1").arg(propertyUserName(Pid::PLACEMENT)));
+
+    const bool center = position == Position::POSITION_CENTER;
+    for (EngravingItem* item : m_elementList) {
+        IF_ASSERT_FAILED(item) {
+            continue;
+        }
+
+        if (item->getProperty(Pid::CENTER_ON_STAFF).isValid()) {
+            item->undoChangeProperty(Pid::CENTER_ON_STAFF, center);
+        }
+        if (!center) {
+            const PlacementV placement = position == Position::POSITION_ABOVE ? PlacementV::ABOVE : PlacementV::BELOW;
+            PropertyFlags flags = item->propertyFlags(Pid::PLACEMENT);
+            if (flags == PropertyFlags::STYLED) {
+                flags = PropertyFlags::UNSTYLED;
+            }
+            item->undoChangeProperty(Pid::PLACEMENT, placement, flags);
+        }
+    }
+
+    updateNotation();
+    endCommand();
+    loadPositionPropertyItem(propertyItem);
+}
+
+void PropertiesPanelAbstractModel::resetPosition(PropertyItem* propertyItem)
+{
+    if (m_elementList.empty()) {
+        return;
+    }
+
+    beginCommand(TranslatableString("undoableAction", "Reset %1").arg(propertyUserName(Pid::PLACEMENT)));
+
+    for (EngravingItem* item : m_elementList) {
+        IF_ASSERT_FAILED(item) {
+            continue;
+        }
+
+        if (item->getProperty(Pid::CENTER_ON_STAFF).isValid()) {
+            item->undoResetProperty(Pid::CENTER_ON_STAFF);
+        }
+        item->undoResetProperty(Pid::PLACEMENT);
+    }
+
+    updateNotation();
+    endCommand();
+    loadPositionPropertyItem(propertyItem);
+}
+
 bool PropertiesPanelAbstractModel::isNotationExisting() const
 {
-    return context()->currentProject() != nullptr;
+    return context()->project() != nullptr;
 }
 
 INotationStylePtr PropertiesPanelAbstractModel::style() const

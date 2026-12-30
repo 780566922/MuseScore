@@ -63,11 +63,6 @@
     <name>BreaksDialog</name>
     <message>
         <location filename="src/notationscene/widgets/breaksdialog.ui" line="1"/>
-        <source>Measures per system</source>
-        <translation type="unfinished">Measures per system</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/widgets/breaksdialog.ui" line="1"/>
         <source>Lock layout with X measures per system</source>
         <translation type="unfinished">Lock layout with X measures per system</translation>
     </message>
@@ -372,7 +367,7 @@
         <translation type="unfinished">Show clef</translation>
     </message>
     <message>
-        <location filename="src/notationscene/widgets/editstaff.ui" line="2"/>
+        <location filename="src/notationscene/widgets/editstaff.ui" line="3"/>
         <source>Auto</source>
         <translation type="unfinished">Auto</translation>
     </message>
@@ -475,6 +470,26 @@
         <location filename="src/notationscene/widgets/editstaff.ui" line="1"/>
         <source>Instrument properties</source>
         <translation type="unfinished">Instrument properties</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstaff.ui" line="1"/>
+        <source>Instrument label visibility:</source>
+        <translation type="unfinished">Instrument label visibility:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstaff.ui" line="1"/>
+        <source>Long</source>
+        <translation type="unfinished">Long</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstaff.ui" line="1"/>
+        <source>Short</source>
+        <translation type="unfinished">Short</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstaff.ui" line="1"/>
+        <source>Hide</source>
+        <translation type="unfinished">Hide</translation>
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstaff.ui" line="1"/>
@@ -1379,7 +1394,7 @@
         <translation type="unfinished">Staff line thickness:</translation>
     </message>
     <message>
-        <location filename="src/notationscene/widgets/editstyle.ui" line="118"/>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="125"/>
         <source>sp</source>
         <extracomment>spatium unit
 ----------
@@ -1387,7 +1402,7 @@ space unit</extracomment>
         <translation type="unfinished">sp</translation>
     </message>
     <message>
-        <location filename="src/notationscene/widgets/editstyle.ui" line="185"/>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="197"/>
         <source>Reset to default</source>
         <translation type="unfinished">Reset to default</translation>
     </message>
@@ -2737,6 +2752,11 @@ space unit</extracomment>
         <translation type="unfinished">Chord brackets</translation>
     </message>
     <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="2"/>
+        <source>Jianpu</source>
+        <translation type="unfinished">Jianpu</translation>
+    </message>
+    <message>
         <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
         <source>Group brackets</source>
         <translation type="unfinished">Group brackets</translation>
@@ -2838,6 +2858,16 @@ space unit</extracomment>
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Use oversized noteheads</source>
+        <translation type="unfinished">Use oversized noteheads</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Place nested tuplets opposite the outer tuplet</source>
+        <translation type="unfinished">Place nested tuplets opposite the outer tuplet</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
         <source>Default positions of dynamics and hairpins</source>
         <translation type="unfinished">Default positions of dynamics and hairpins</translation>
     </message>
@@ -2862,9 +2892,14 @@ space unit</extracomment>
         <translation type="unfinished">Place above the staff on vocal instruments</translation>
     </message>
     <message>
-        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="3"/>
         <source>Center on grand staff instruments automatically</source>
         <translation type="unfinished">Center on grand staff instruments automatically</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="3"/>
+        <source>Center between adjacent vocal staves automatically</source>
+        <translation type="unfinished">Center between adjacent vocal staves automatically</translation>
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.ui" line="2"/>
@@ -3206,6 +3241,36 @@ space unit</extracomment>
         <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
         <source>Reset &apos;Avoid barlines&apos;</source>
         <translation type="unfinished">Reset &apos;Avoid barlines&apos;</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Center on grand staff instruments automatically&apos;</source>
+        <translation type="unfinished">Reset &apos;Center on grand staff instruments automatically&apos;</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Center between adjacent vocal staves automatically&apos;</source>
+        <translation type="unfinished">Reset &apos;Center between adjacent vocal staves automatically&apos;</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="2"/>
+        <source>Use legacy stacking order</source>
+        <translation type="unfinished">Use legacy stacking order</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Use legacy stacking order&apos;</source>
+        <translation type="unfinished">Reset &apos;Use legacy stacking order&apos;</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="2"/>
+        <source>Keep spacing between verses constant</source>
+        <translation type="unfinished">Keep spacing between verses constant</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Keep spacing between verses constant&apos;</source>
+        <translation type="unfinished">Reset &apos;Keep spacing between verses constant&apos;</translation>
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
@@ -3592,6 +3657,96 @@ followed by dashes</translation>
         <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
         <source>Musical symbols</source>
         <translation type="unfinished">Musical symbols</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Number vertical distance:</source>
+        <translation type="unfinished">Number vertical distance:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Vertical distance&apos; value</source>
+        <translation type="unfinished">Reset &apos;Vertical distance&apos; value</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Voice vertical distance:</source>
+        <translation type="unfinished">Voice vertical distance:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Voice vertical distance&apos; value</source>
+        <translation type="unfinished">Reset &apos;Voice vertical distance&apos; value</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Octave dot radius:</source>
+        <translation type="unfinished">Octave dot radius:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Octave dot radius&apos; value</source>
+        <translation type="unfinished">Reset &apos;Octave dot radius&apos; value</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Octave dot distance:</source>
+        <translation type="unfinished">Octave dot distance:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Octave dot distance&apos; value</source>
+        <translation type="unfinished">Reset &apos;Octave dot distance&apos; value</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Diminution beam thickness:</source>
+        <translation type="unfinished">Diminution beam thickness:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Diminution beam thickness&apos; value</source>
+        <translation type="unfinished">Reset &apos;Diminution beam thickness&apos; value</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Diminution beam distance:</source>
+        <translation type="unfinished">Diminution beam distance:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Diminution beam distance&apos; value</source>
+        <translation type="unfinished">Reset &apos;Diminution beam distance&apos; value</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Diminution beam placement:</source>
+        <translation type="unfinished">Diminution beam placement:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Above</source>
+        <translation type="unfinished">Above</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Below</source>
+        <translation type="unfinished">Below</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Diminution beam placement&apos; value</source>
+        <translation type="unfinished">Reset &apos;Diminution beam placement&apos; value</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Duration line thickness:</source>
+        <translation type="unfinished">Duration line thickness:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
+        <source>Reset &apos;Duration line thickness&apos; value</source>
+        <translation type="unfinished">Reset &apos;Duration line thickness&apos; value</translation>
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
@@ -4856,6 +5011,21 @@ followed by dashes</translation>
     </message>
     <message>
         <location filename="src/notationscene/widgets/tupletdialog.ui" line="1"/>
+        <source>Use selected duration as:</source>
+        <translation type="unfinished">Use selected duration as:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/tupletdialog.ui" line="1"/>
+        <source>Subdivision</source>
+        <translation type="unfinished">Subdivision</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/tupletdialog.ui" line="1"/>
+        <source>Tuplet length</source>
+        <translation type="unfinished">Tuplet length</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/widgets/tupletdialog.ui" line="1"/>
         <source>Format</source>
         <translation type="unfinished">Format</translation>
     </message>
@@ -4980,5057 +5150,4553 @@ followed by dashes</translation>
 <context>
     <name>action</name>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="2"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="2"/>
+        <location filename="src/appshell/appshellcommands.h" line="2"/>
         <source>Quit</source>
         <translation type="unfinished">Quit</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="2"/>
+        <location filename="src/appshell/appshellcommands.h" line="2"/>
         <source>Restart</source>
         <translation type="unfinished">Restart</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Full screen</source>
         <translation type="unfinished">&amp;Full screen</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Full screen</source>
         <translation type="unfinished">Full screen</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;About MuseScore Studio…</source>
         <translation type="unfinished">&amp;About MuseScore Studio…</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>About &amp;Qt…</source>
         <translation type="unfinished">About &amp;Qt…</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>About &amp;MusicXML…</source>
         <translation type="unfinished">About &amp;MusicXML…</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Online &amp;handbook</source>
         <translation type="unfinished">Online &amp;handbook</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Open online handbook</source>
         <translation type="unfinished">Open online handbook</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>As&amp;k for help</source>
         <translation type="unfinished">As&amp;k for help</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Accessibility &amp;statement</source>
         <translation type="unfinished">Accessibility &amp;statement</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <source>Revert to &amp;factory settings</source>
-        <translation type="unfinished">Revert to &amp;factory settings</translation>
-    </message>
-    <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="2"/>
+        <location filename="src/appshell/appshellcommands.h" line="2"/>
         <source>Revert to factory settings</source>
         <translation type="unfinished">Revert to factory settings</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <source>Restore the &amp;default layout</source>
-        <translation type="unfinished">Restore the &amp;default layout</translation>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
+        <source>Toggle panel</source>
+        <translation type="unfinished">Toggle panel</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <source>Restore the default layout</source>
-        <translation type="unfinished">Restore the default layout</translation>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
+        <source>Show or hide a panel</source>
+        <translation type="unfinished">Show or hide a panel</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Playback controls</source>
         <translation type="unfinished">&amp;Playback controls</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide playback controls</source>
         <translation type="unfinished">Show/hide playback controls</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Note input</source>
         <translation type="unfinished">&amp;Note input</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide note input toolbar</source>
         <translation type="unfinished">Show/hide note input toolbar</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Palettes</source>
         <translation type="unfinished">&amp;Palettes</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide palettes</source>
         <translation type="unfinished">Show/hide palettes</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Layout</source>
         <translation type="unfinished">&amp;Layout</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide layout panel</source>
         <translation type="unfinished">Show/hide layout panel</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Propert&amp;ies</source>
         <translation type="unfinished">Propert&amp;ies</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide properties</source>
         <translation type="unfinished">Show/hide properties</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>S&amp;election filter</source>
         <translation type="unfinished">S&amp;election filter</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide selection filter</source>
         <translation type="unfinished">Show/hide selection filter</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;History</source>
         <translation type="unfinished">&amp;History</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide undo history</source>
         <translation type="unfinished">Show/hide undo history</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Navigator</source>
         <translation type="unfinished">&amp;Navigator</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide navigator</source>
         <translation type="unfinished">Show/hide navigator</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Braille</source>
         <translation type="unfinished">&amp;Braille</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide braille panel</source>
         <translation type="unfinished">Show/hide braille panel</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Tim&amp;eline</source>
         <translation type="unfinished">Tim&amp;eline</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide timeline</source>
         <translation type="unfinished">Show/hide timeline</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Mixer</source>
         <translation type="unfinished">Mixer</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide mixer</source>
         <translation type="unfinished">Show/hide mixer</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Piano &amp;keyboard</source>
         <translation type="unfinished">Piano &amp;keyboard</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide piano keyboard</source>
         <translation type="unfinished">Show/hide piano keyboard</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Percussion</source>
         <translation type="unfinished">Percussion</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide percussion panel</source>
         <translation type="unfinished">Show/hide percussion panel</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <source>Score comparison tool</source>
-        <translation type="unfinished">Score comparison tool</translation>
-    </message>
-    <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Status bar</source>
         <translation type="unfinished">&amp;Status bar</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Show/hide status bar</source>
         <translation type="unfinished">Show/hide status bar</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>&amp;Preferences…</source>
         <translation type="unfinished">&amp;Preferences…</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Preferences</source>
         <translation type="unfinished">Preferences</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="4"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/internal/undoredotoolbarmodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>Undo</source>
         <translation type="unfinished">Undo</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="4"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/internal/undoredotoolbarmodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>Redo</source>
         <translation type="unfinished">Redo</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/internal/undoredotoolbarmodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>Undo ‘%1’</source>
         <translation type="unfinished">Undo ‘%1’</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/internal/undoredotoolbarmodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>Redo ‘%1’</source>
         <translation type="unfinished">Redo ‘%1’</translation>
     </message>
     <message>
-        <location filename="src/instrumentsscene/internal/instrumentscommandsregister.cpp" line="1"/>
-        <location filename="src/instrumentsscene/internal/instrumentsuiactions.cpp" line="1"/>
+        <location filename="src/instrumentsscene/instrumentscommands.h" line="1"/>
         <source>Add/remove instruments…</source>
         <translation type="unfinished">Add/remove instruments…</translation>
     </message>
     <message>
-        <location filename="src/instrumentsscene/internal/instrumentscommandsregister.cpp" line="1"/>
-        <location filename="src/instrumentsscene/internal/instrumentsuiactions.cpp" line="1"/>
+        <location filename="src/instrumentsscene/instrumentscommands.h" line="1"/>
         <source>Add/remove instruments</source>
         <translation type="unfinished">Add/remove instruments</translation>
     </message>
     <message>
-        <location filename="src/instrumentsscene/internal/instrumentscommandsregister.cpp" line="1"/>
-        <location filename="src/instrumentsscene/internal/instrumentsuiactions.cpp" line="1"/>
+        <location filename="src/instrumentsscene/instrumentscommands.h" line="1"/>
         <source>Select instrument…</source>
         <translation type="unfinished">Select instrument…</translation>
     </message>
     <message>
-        <location filename="src/instrumentsscene/internal/instrumentscommandsregister.cpp" line="1"/>
-        <location filename="src/instrumentsscene/internal/instrumentsuiactions.cpp" line="1"/>
+        <location filename="src/instrumentsscene/instrumentscommands.h" line="1"/>
         <source>Select instrument</source>
         <translation type="unfinished">Select instrument</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>C</source>
         <extracomment>Note</extracomment>
         <translation type="unfinished">C</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>D</source>
         <extracomment>Note</extracomment>
         <translation type="unfinished">D</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>E</source>
         <extracomment>Note</extracomment>
         <translation type="unfinished">E</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>F</source>
         <extracomment>Note</extracomment>
         <translation type="unfinished">F</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>G</source>
         <extracomment>Note</extracomment>
         <translation type="unfinished">G</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>A</source>
         <extracomment>Note</extracomment>
         <translation type="unfinished">A</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>B</source>
         <extracomment>Note</extracomment>
         <translation type="unfinished">B</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter note %1</source>
+        <extracomment>Enter note %1</extracomment>
         <translation type="unfinished">Enter note %1</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add %1 to chord</source>
+        <extracomment>Add %1 to chord</extracomment>
         <translation type="unfinished">Add %1 to chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add note %1 to chord</source>
+        <extracomment>Add note %1 to chord</extracomment>
         <translation type="unfinished">Add note %1 to chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert %1</source>
+        <extracomment>Insert %1</extracomment>
         <translation type="unfinished">Insert %1</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Fret %1 (TAB)</source>
+        <extracomment>Fret %1 (TAB)</extracomment>
         <translation type="unfinished">Fret %1 (TAB)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter TAB: fret %1</source>
+        <extracomment>Enter TAB: fret %1</extracomment>
         <translation type="unfinished">Enter TAB: fret %1</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>%1 (TAB)</source>
-        <extracomment>Addition to the name of an action to indicate that this action only applies to tablature notation. &apos;%1&apos; is the name of the action.</extracomment>
-        <translation type="unfinished">%1 (TAB)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Copy</source>
-        <translation type="unfinished">Copy</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Cut</source>
-        <translation type="unfinished">Cut</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Paste</source>
-        <translation type="unfinished">Paste</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Put note</source>
         <translation type="unfinished">Put note</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Remove note</source>
         <translation type="unfinished">Remove note</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Next element</source>
         <translation type="unfinished">Next element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select next element in score</source>
         <translation type="unfinished">Select next element in score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Previous element</source>
         <translation type="unfinished">Previous element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select previous element in score</source>
         <translation type="unfinished">Select previous element in score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Next chord / Shift text right</source>
-        <translation type="unfinished">Next chord / Shift text right</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Select next chord / move text right</source>
-        <translation type="unfinished">Select next chord / move text right</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Previous chord / Shift text left</source>
-        <translation type="unfinished">Previous chord / Shift text left</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Select previous chord / move text left</source>
-        <translation type="unfinished">Select previous chord / move text left</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Next measure / Shift text right quickly</source>
-        <translation type="unfinished">Next measure / Shift text right quickly</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Go to next measure / move text right quickly</source>
-        <translation type="unfinished">Go to next measure / move text right quickly</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Previous measure / Shift text left quickly</source>
-        <translation type="unfinished">Previous measure / Shift text left quickly</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Go to previous measure / move text left quickly</source>
-        <translation type="unfinished">Go to previous measure / move text left quickly</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Up note in chord</source>
         <translation type="unfinished">Up note in chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select note/rest above</source>
         <translation type="unfinished">Select note/rest above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Down note in chord</source>
         <translation type="unfinished">Down note in chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select note/rest below</source>
         <translation type="unfinished">Select note/rest below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Top note in chord</source>
         <translation type="unfinished">Top note in chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select top note in chord</source>
         <translation type="unfinished">Select top note in chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Bottom note in chord</source>
         <translation type="unfinished">Bottom note in chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select bottom note in chord</source>
         <translation type="unfinished">Select bottom note in chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>First element</source>
         <translation type="unfinished">First element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Go to first element in score</source>
         <translation type="unfinished">Go to first element in score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Last element</source>
         <translation type="unfinished">Last element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Go to last element in score</source>
         <translation type="unfinished">Go to last element in score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Move to staff above</source>
         <translation type="unfinished">Move to staff above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Move selected note/rest to staff above</source>
         <translation type="unfinished">Move selected note/rest to staff above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Move to staff below</source>
         <translation type="unfinished">Move to staff below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Move selected note/rest to staff below</source>
         <translation type="unfinished">Move selected note/rest to staff below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Next staff or voice</source>
         <translation type="unfinished">Next staff or voice</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Go to next staff or voice</source>
         <translation type="unfinished">Go to next staff or voice</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Previous staff or voice</source>
         <translation type="unfinished">Previous staff or voice</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Go to previous staff or voice</source>
         <translation type="unfinished">Go to previous staff or voice</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Next frame</source>
         <translation type="unfinished">Next frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Go to next frame</source>
         <translation type="unfinished">Go to next frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Previous frame</source>
         <translation type="unfinished">Previous frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Go to previous frame</source>
         <translation type="unfinished">Go to previous frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Next system</source>
         <translation type="unfinished">Next system</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Go to next system</source>
         <translation type="unfinished">Go to next system</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Previous system</source>
         <translation type="unfinished">Previous system</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Go to previous system</source>
         <translation type="unfinished">Go to previous system</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Lock/unlock selected page(s)</source>
         <translation type="unfinished">Lock/unlock selected page(s)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle turn up</source>
         <translation type="unfinished">Toggle turn up</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add ornament: turn up</source>
         <translation type="unfinished">Add ornament: turn up</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Toggle bold</source>
         <translation type="unfinished">Toggle bold</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Toggle italic</source>
         <translation type="unfinished">Toggle italic</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Toggle underline</source>
         <translation type="unfinished">Toggle underline</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Toggle strike</source>
         <translation type="unfinished">Toggle strike</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Toggle subscript</source>
         <translation type="unfinished">Toggle subscript</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Toggle superscript</source>
         <translation type="unfinished">Toggle superscript</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add next chord to selection</source>
         <translation type="unfinished">Add next chord to selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add to selection: next note/rest</source>
         <translation type="unfinished">Add to selection: next note/rest</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add previous chord to selection</source>
         <translation type="unfinished">Add previous chord to selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add to selection: previous note/rest</source>
         <translation type="unfinished">Add to selection: previous note/rest</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Move chord/rest left</source>
         <translation type="unfinished">Move chord/rest left</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Move chord/rest right</source>
         <translation type="unfinished">Move chord/rest right</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Snap to &amp;previous</source>
         <translation type="unfinished">Snap to &amp;previous</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Snap to previous</source>
         <translation type="unfinished">Snap to previous</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Snap to &amp;next</source>
         <translation type="unfinished">Snap to &amp;next</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Snap to next</source>
         <translation type="unfinished">Snap to next</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Up</source>
-        <translation type="unfinished">Up</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Move pitch/selection up</source>
-        <translation type="unfinished">Move pitch/selection up</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Down</source>
-        <translation type="unfinished">Down</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Move pitch/selection down</source>
-        <translation type="unfinished">Move pitch/selection down</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Down octave</source>
-        <translation type="unfinished">Down octave</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Move pitch down an octave</source>
-        <translation type="unfinished">Move pitch down an octave</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Up octave</source>
-        <translation type="unfinished">Up octave</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Move pitch up an octave</source>
-        <translation type="unfinished">Move pitch up an octave</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Double duration</source>
         <translation type="unfinished">Double duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Double selected duration</source>
         <translation type="unfinished">Double selected duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Halve duration</source>
         <translation type="unfinished">Halve duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Halve selected duration</source>
         <translation type="unfinished">Halve selected duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Double selected duration (dotted)</source>
         <translation type="unfinished">Double selected duration (dotted)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Double selected duration (includes dotted values)</source>
         <translation type="unfinished">Double selected duration (includes dotted values)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Halve selected duration (dotted)</source>
         <translation type="unfinished">Halve selected duration (dotted)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Halve selected duration (includes dotted values)</source>
         <translation type="unfinished">Halve selected duration (includes dotted values)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Paste &amp;half duration</source>
         <translation type="unfinished">Paste &amp;half duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Paste half duration</source>
         <translation type="unfinished">Paste half duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Paste &amp;double duration</source>
         <translation type="unfinished">Paste &amp;double duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Paste double duration</source>
         <translation type="unfinished">Paste double duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Paste special</source>
         <translation type="unfinished">Paste special</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Swap with clipboard</source>
         <translation type="unfinished">&amp;Swap with clipboard</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Copy/paste: swap with clipboard</source>
         <translation type="unfinished">Copy/paste: swap with clipboard</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Toggle visibility of elements</source>
         <translation type="unfinished">Toggle visibility of elements</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select &amp;all</source>
         <translation type="unfinished">Select &amp;all</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select all</source>
         <translation type="unfinished">Select all</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select sectio&amp;n</source>
         <translation type="unfinished">Select sectio&amp;n</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select section</source>
         <translation type="unfinished">Select section</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Similar</source>
         <translation type="unfinished">Similar</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Copy</source>
         <translation type="unfinished">&amp;Copy</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Copy the current notation element</source>
         <translation type="unfinished">Copy the current notation element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Cu&amp;t</source>
         <translation type="unfinished">Cu&amp;t</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Cut the current notation element</source>
         <translation type="unfinished">Cut the current notation element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Past&amp;e</source>
         <translation type="unfinished">Past&amp;e</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Paste the current notation element</source>
         <translation type="unfinished">Paste the current notation element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>De&amp;lete</source>
         <translation type="unfinished">De&amp;lete</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Delete the current notation element</source>
         <translation type="unfinished">Delete the current notation element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Cancel</source>
         <translation type="unfinished">Cancel</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Cancel the current notation operation</source>
         <translation type="unfinished">Cancel the current notation operation</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Undo the last notation operation</source>
         <translation type="unfinished">Undo the last notation operation</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Redo the last notation operation</source>
         <translation type="unfinished">Redo the last notation operation</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Move right</source>
-        <translation type="unfinished">Move right</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Go to next notation element</source>
-        <translation type="unfinished">Go to next notation element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Move right quickly</source>
-        <translation type="unfinished">Move right quickly</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Go to next notation element quickly</source>
-        <translation type="unfinished">Go to next notation element quickly</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Move left</source>
-        <translation type="unfinished">Move left</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Go to previous notation element</source>
-        <translation type="unfinished">Go to previous notation element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Move left quickly</source>
-        <translation type="unfinished">Move left quickly</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Go to previous notation element quickly</source>
-        <translation type="unfinished">Go to previous notation element quickly</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pitch up</source>
         <translation type="unfinished">Pitch up</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pitch up the current note</source>
         <translation type="unfinished">Pitch up the current note</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pitch down</source>
         <translation type="unfinished">Pitch down</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pitch down the current note</source>
         <translation type="unfinished">Pitch down the current note</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pitch up octave</source>
         <translation type="unfinished">Pitch up octave</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pitch up the current note by an octave</source>
         <translation type="unfinished">Pitch up the current note by an octave</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pitch down octave</source>
         <translation type="unfinished">Pitch down octave</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pitch down the current note by an octave</source>
         <translation type="unfinished">Pitch down the current note by an octave</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Edit next word</source>
-        <translation type="unfinished">Edit next word</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Go to edit next notation word</source>
-        <translation type="unfinished">Go to edit next notation word</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Edit next text element</source>
-        <translation type="unfinished">Edit next text element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Go to edit next notation text element</source>
-        <translation type="unfinished">Go to edit next notation text element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Edit previous text element</source>
-        <translation type="unfinished">Edit previous text element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Go to edit previous notation text element</source>
-        <translation type="unfinished">Go to edit previous notation text element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Note input</source>
         <translation type="unfinished">Note input</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Paste</source>
+        <translation type="unfinished">Paste</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle note input mode</source>
         <translation type="unfinished">Toggle note input mode</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Note input by note name</source>
-        <translation type="unfinished">Note input by note name</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Toggle note input mode by note name</source>
-        <translation type="unfinished">Toggle note input mode by note name</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Note input by duration</source>
         <translation type="unfinished">Note input by duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle note input mode by duration</source>
         <translation type="unfinished">Toggle note input mode by duration</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Rhythm only (not pitch)</source>
         <translation type="unfinished">Rhythm only (not pitch)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle note input mode: rhythm only (not pitch)</source>
         <translation type="unfinished">Toggle note input mode: rhythm only (not pitch)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Re-pitch existing notes</source>
         <translation type="unfinished">Re-pitch existing notes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle note input mode: re-pitch existing notes</source>
         <translation type="unfinished">Toggle note input mode: re-pitch existing notes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Real-time (metronome)</source>
         <translation type="unfinished">Real-time (metronome)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle note input mode: real-time (metronome)</source>
         <translation type="unfinished">Toggle note input mode: real-time (metronome)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Real-time (foot pedal)</source>
         <translation type="unfinished">Real-time (foot pedal)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle note input mode: real-time (foot pedal)</source>
         <translation type="unfinished">Toggle note input mode: real-time (foot pedal)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert</source>
         <translation type="unfinished">Insert</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle note input mode: insert (increases measure duration)</source>
         <translation type="unfinished">Toggle note input mode: insert (increases measure duration)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Real-time advance</source>
         <translation type="unfinished">Real-time advance</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Longa</source>
         <translation type="unfinished">Longa</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Set duration: longa</source>
         <translation type="unfinished">Set duration: longa</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Breve</source>
         <translation type="unfinished">Breve</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Set duration: breve</source>
         <translation type="unfinished">Set duration: breve</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Change duration</source>
+        <translation type="unfinished">Change duration</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Toggle dots</source>
+        <translation type="unfinished">Toggle dots</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle rest mode for the next note; outside note input, replace selected notes with rests</source>
+        <translation type="unfinished">Toggle rest mode for the next note; outside note input, replace selected notes with rests</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Enter rest (TAB)</source>
+        <translation type="unfinished">Enter rest (TAB)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Toggle accidental</source>
+        <translation type="unfinished">Toggle accidental</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle double-flat</source>
         <translation type="unfinished">Toggle double-flat</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle accidental: double-flat</source>
         <translation type="unfinished">Toggle accidental: double-flat</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle flat</source>
         <translation type="unfinished">Toggle flat</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle accidental: flat</source>
         <translation type="unfinished">Toggle accidental: flat</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle natural</source>
         <translation type="unfinished">Toggle natural</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle accidental: natural</source>
         <translation type="unfinished">Toggle accidental: natural</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle sharp</source>
         <translation type="unfinished">Toggle sharp</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle accidental: sharp</source>
         <translation type="unfinished">Toggle accidental: sharp</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle double-sharp</source>
         <translation type="unfinished">Toggle double-sharp</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle accidental: double-sharp</source>
         <translation type="unfinished">Toggle accidental: double-sharp</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Add grace note</source>
+        <translation type="unfinished">Add grace note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Add interval</source>
+        <translation type="unfinished">Add interval</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Add text</source>
+        <translation type="unfinished">Add text</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set beam</source>
+        <translation type="unfinished">Set beam</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set beam by mode</source>
+        <translation type="unfinished">Set beam by mode</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Add ornament</source>
+        <translation type="unfinished">Add ornament</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Add fret</source>
+        <translation type="unfinished">Add fret</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Advance cursor</source>
+        <translation type="unfinished">Advance cursor</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Advance cursor in chord symbols / figured bass</source>
+        <translation type="unfinished">Advance cursor in chord symbols / figured bass</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle font style</source>
+        <translation type="unfinished">Toggle font style</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle font style of the edited text</source>
+        <translation type="unfinished">Toggle font style of the edited text</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle vertical alignment</source>
+        <translation type="unfinished">Toggle vertical alignment</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle subscript / superscript of the edited text</source>
+        <translation type="unfinished">Toggle subscript / superscript of the edited text</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Tie</source>
         <translation type="unfinished">Tie</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add tied note</source>
         <translation type="unfinished">Add tied note</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Slur</source>
         <translation type="unfinished">Slur</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add slur</source>
         <translation type="unfinished">Add slur</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Laissez vibrer</source>
         <translation type="unfinished">Laissez vibrer</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add laissez vibrer</source>
         <translation type="unfinished">Add laissez vibrer</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Navigate lyrics</source>
+        <translation type="unfinished">Navigate lyrics</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Navigate between lyric verses or syllables</source>
+        <translation type="unfinished">Navigate between lyric verses or syllables</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Toggle articulation</source>
+        <translation type="unfinished">Toggle articulation</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Marcato</source>
         <translation type="unfinished">Marcato</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add articulation: marcato</source>
         <translation type="unfinished">Add articulation: marcato</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Accent</source>
         <translation type="unfinished">Accent</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add articulation: accent</source>
         <translation type="unfinished">Add articulation: accent</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Tenuto</source>
         <translation type="unfinished">Tenuto</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add articulation: tenuto</source>
         <translation type="unfinished">Add articulation: tenuto</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Staccato</source>
         <translation type="unfinished">Staccato</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add articulation: staccato</source>
         <translation type="unfinished">Add articulation: staccato</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set visibility</source>
+        <translation type="unfinished">Set visibility</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set visibility of selected element(s)</source>
+        <translation type="unfinished">Set visibility of selected element(s)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Voice 1</source>
         <translation type="unfinished">Voice 1</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Use voice 1</source>
         <translation type="unfinished">Use voice 1</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Voice 2</source>
         <translation type="unfinished">Voice 2</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Use voice 2</source>
         <translation type="unfinished">Use voice 2</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Voice 3</source>
         <translation type="unfinished">Voice 3</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Use voice 3</source>
         <translation type="unfinished">Use voice 3</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Voice 4</source>
         <translation type="unfinished">Voice 4</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Use voice 4</source>
         <translation type="unfinished">Use voice 4</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Swap voices</source>
+        <translation type="unfinished">Swap voices</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Swap two voices</source>
+        <translation type="unfinished">Swap two voices</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add tuplet</source>
+        <translation type="unfinished">Add tuplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add duplet</source>
+        <translation type="unfinished">Add duplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add triplet</source>
+        <translation type="unfinished">Add triplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add quadruplet</source>
+        <translation type="unfinished">Add quadruplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add quintuplet</source>
+        <translation type="unfinished">Add quintuplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add sextuplet</source>
+        <translation type="unfinished">Add sextuplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add septuplet</source>
+        <translation type="unfinished">Add septuplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add octuplet</source>
+        <translation type="unfinished">Add octuplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add nonuplet</source>
+        <translation type="unfinished">Add nonuplet</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Add boxes</source>
+        <translation type="unfinished">Add boxes</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Flip direction</source>
         <translation type="unfinished">Flip direction</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Get note input state</source>
+        <translation type="unfinished">Get note input state</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Flip horizontally</source>
         <translation type="unfinished">Flip horizontally</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add note</source>
         <translation type="unfinished">Add note</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add drum note</source>
         <translation type="unfinished">Add drum note</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show tuplet configure</source>
         <translation type="unfinished">Show tuplet configure</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Enter tuplet</source>
-        <translation type="unfinished">Enter tuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Duplet</source>
         <translation type="unfinished">Duplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Triplet</source>
         <translation type="unfinished">Triplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Quadruplet</source>
         <translation type="unfinished">Quadruplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Quintuplet</source>
         <translation type="unfinished">Quintuplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Sextuplet</source>
         <translation type="unfinished">Sextuplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Septuplet</source>
         <translation type="unfinished">Septuplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Octuplet</source>
         <translation type="unfinished">Octuplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Nonuplet</source>
         <translation type="unfinished">Nonuplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select</source>
         <translation type="unfinished">Select</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select items by target</source>
         <translation type="unfinished">Select items by target</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Selection options</source>
-        <translation type="unfinished">Selection options</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Open selection options</source>
-        <translation type="unfinished">Open selection options</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Next segment element</source>
-        <translation type="unfinished">Next segment element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Select next segment element</source>
-        <translation type="unfinished">Select next segment element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Previous segment element</source>
-        <translation type="unfinished">Previous segment element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Select previous segment element</source>
-        <translation type="unfinished">Select previous segment element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select similar elements</source>
         <translation type="unfinished">Select similar elements</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Similar on this staff</source>
         <translation type="unfinished">Similar on this staff</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select similar elements on the same staff</source>
         <translation type="unfinished">Select similar elements on the same staff</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Similar in this range</source>
         <translation type="unfinished">Similar in this range</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select similar elements in the selected range</source>
         <translation type="unfinished">Select similar elements in the selected range</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Notes in chord</source>
         <translation type="unfinished">Notes in chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select notes in chord</source>
         <translation type="unfinished">Select notes in chord</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <source>Get location</source>
-        <translation type="unfinished">Get location</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Increase dynamics</source>
         <translation type="unfinished">Increase dynamics</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Increase selected dynamics</source>
         <translation type="unfinished">Increase selected dynamics</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Decrease dynamics</source>
         <translation type="unfinished">Decrease dynamics</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Decrease selected dynamics</source>
         <translation type="unfinished">Decrease selected dynamics</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Select to beginning of system</source>
-        <translation type="unfinished">Select to beginning of system</translation>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Freeze current placement</source>
+        <translation type="unfinished">Freeze current placement</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add to selection: beginning of system</source>
-        <translation type="unfinished">Add to selection: beginning of system</translation>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Turn off auto-place and freeze the selection’s current position</source>
+        <translation type="unfinished">Turn off auto-place and freeze the selection’s current position</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Select to end of system</source>
-        <translation type="unfinished">Select to end of system</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add to selection: end of system</source>
-        <translation type="unfinished">Add to selection: end of system</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add to selection: end of score</source>
         <translation type="unfinished">Add to selection: end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Edit text</source>
         <translation type="unfinished">Edit text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Edit current element</source>
+        <translation type="unfinished">Edit current element</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Edit screen element</source>
+        <translation type="unfinished">Edit screen element</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Context menu of selection</source>
         <translation type="unfinished">Context menu of selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Open context menu of selection</source>
         <translation type="unfinished">Open context menu of selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <source>Show search</source>
-        <translation type="unfinished">Show search</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Piano keyboard: Set number of keys</source>
         <translation type="unfinished">Piano keyboard: Set number of keys</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Set number of keys for piano keyboard</source>
         <translation type="unfinished">Set number of keys for piano keyboard</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>View redraw</source>
         <translation type="unfinished">View redraw</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Diagnostic: Redraw the view</source>
         <translation type="unfinished">Diagnostic: Redraw the view</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Show element bounding rects</source>
         <translation type="unfinished">Show element bounding rects</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Show element bounding rects</source>
         <translation type="unfinished">Diagnostic: Show element bounding rects</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Show segment shapes</source>
         <translation type="unfinished">Diagnostic: Show segment shapes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Color segment shapes</source>
         <translation type="unfinished">Diagnostic: Color segment shapes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Show Skylines</source>
         <translation type="unfinished">Show Skylines</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Show Skylines</source>
         <translation type="unfinished">Diagnostic: Show Skylines</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Show system bounding rects</source>
         <translation type="unfinished">Show system bounding rects</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Show system bounding rects</source>
         <translation type="unfinished">Diagnostic: Show system bounding rects</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Show element masks</source>
         <translation type="unfinished">Diagnostic: Show element masks</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Show line attach points</source>
         <translation type="unfinished">Show line attach points</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Show line attach points</source>
         <translation type="unfinished">Diagnostic: Show line attach points</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Mark empty staff</source>
         <translation type="unfinished">Mark empty staff</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Mark empty staff</source>
         <translation type="unfinished">Diagnostic: Mark empty staff</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Show gap rests</source>
         <translation type="unfinished">Diagnostic: Show gap rests</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Show origin and combined</source>
         <translation type="unfinished">Show origin and combined</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Show origin and combined</source>
         <translation type="unfinished">Diagnostic: Show origin and combined</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Diagnostic: Check for score corruptions</source>
         <translation type="unfinished">Diagnostic: Check for score corruptions</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>More…</source>
-        <translation type="unfinished">More…</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Select similar elements with more options</source>
-        <translation type="unfinished">Select similar elements with more options</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Style…</source>
         <translation type="unfinished">&amp;Style…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Format style</source>
         <translation type="unfinished">Format style</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Page settings…</source>
         <translation type="unfinished">&amp;Page settings…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Page settings</source>
         <translation type="unfinished">Page settings</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Load style…</source>
         <translation type="unfinished">&amp;Load style…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Load style</source>
         <translation type="unfinished">Load style</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>S&amp;ave style…</source>
         <translation type="unfinished">S&amp;ave style…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Save style</source>
         <translation type="unfinished">Save style</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Transpose…</source>
         <translation type="unfinished">&amp;Transpose…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Transpose</source>
         <translation type="unfinished">Transpose</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Explode</source>
         <translation type="unfinished">&amp;Explode</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Explode</source>
         <translation type="unfinished">Explode</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Implode</source>
         <translation type="unfinished">&amp;Implode</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Implode</source>
         <translation type="unfinished">Implode</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add &amp;fretboard diagram</source>
         <translation type="unfinished">Add &amp;fretboard diagram</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add fretboard diagram</source>
         <translation type="unfinished">Add fretboard diagram</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Realize &amp;chord symbols</source>
         <translation type="unfinished">Realize &amp;chord symbols</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Realize chord symbols</source>
         <translation type="unfinished">Realize chord symbols</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Extend to next note</source>
         <translation type="unfinished">Extend to next note</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Remove selected ran&amp;ge</source>
         <translation type="unfinished">Remove selected ran&amp;ge</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Delete selected measures</source>
         <translation type="unfinished">Delete selected measures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Fill with &amp;slashes</source>
         <translation type="unfinished">Fill with &amp;slashes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Fill with slashes</source>
         <translation type="unfinished">Fill with slashes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle rhythmic sl&amp;ash notation</source>
         <translation type="unfinished">Toggle rhythmic sl&amp;ash notation</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle rhythmic slash notation</source>
         <translation type="unfinished">Toggle rhythmic slash notation</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Optimize enharmonic spelling</source>
         <translation type="unfinished">&amp;Optimize enharmonic spelling</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Optimize enharmonic spelling</source>
         <translation type="unfinished">Optimize enharmonic spelling</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Respell pitches with &amp;sharps</source>
         <translation type="unfinished">Respell pitches with &amp;sharps</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Respell pitches with sharps</source>
         <translation type="unfinished">Respell pitches with sharps</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Respell pitches with &amp;flats</source>
         <translation type="unfinished">Respell pitches with &amp;flats</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Respell pitches with flats</source>
         <translation type="unfinished">Respell pitches with flats</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Regroup &amp;rhythms</source>
         <translation type="unfinished">Regroup &amp;rhythms</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Regroup rhythms</source>
         <translation type="unfinished">Regroup rhythms</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Resequence re&amp;hearsal marks</source>
         <translation type="unfinished">Resequence re&amp;hearsal marks</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Resequence rehearsal marks</source>
         <translation type="unfinished">Resequence rehearsal marks</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>U&amp;nroll repeats</source>
         <translation type="unfinished">U&amp;nroll repeats</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Unroll repeats</source>
         <translation type="unfinished">Unroll repeats</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Copy &amp;lyrics to clipboard</source>
         <translation type="unfinished">Copy &amp;lyrics to clipboard</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Copy lyrics</source>
         <translation type="unfinished">Copy lyrics</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Remove empty trailing meas&amp;ures</source>
         <translation type="unfinished">Remove empty trailing meas&amp;ures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Remove empty trailing measures</source>
         <translation type="unfinished">Remove empty trailing measures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Parts</source>
         <translation type="unfinished">Parts</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Manage parts</source>
-        <translation type="unfinished">Manage parts</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Page view</source>
         <translation type="unfinished">Page view</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Display page view</source>
         <translation type="unfinished">Display page view</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Floating</source>
         <translation type="unfinished">Floating</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Continuous view (horizontal)</source>
         <translation type="unfinished">Continuous view (horizontal)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Display continuous view (horizontal)</source>
         <translation type="unfinished">Display continuous view (horizontal)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Continuous view (vertical)</source>
         <translation type="unfinished">Continuous view (vertical)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Display continuous view (vertical)</source>
         <translation type="unfinished">Display continuous view (vertical)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>&amp;Find / Go to</source>
-        <translation type="unfinished">&amp;Find / Go to</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Find / Go to</source>
-        <translation type="unfinished">Find / Go to</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Staff text properties…</source>
         <translation type="unfinished">Staff text properties…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Staff text properties</source>
         <translation type="unfinished">Staff text properties</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>System text properties…</source>
         <translation type="unfinished">System text properties…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>System text properties</source>
         <translation type="unfinished">System text properties</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Measure properties…</source>
         <translation type="unfinished">Measure properties…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Measure properties</source>
         <translation type="unfinished">Measure properties</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Measures per s&amp;ystem…</source>
         <translation type="unfinished">Measures per s&amp;ystem…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Measures per system</source>
         <translation type="unfinished">Measures per system</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Exchange voice &amp;1-2</source>
         <translation type="unfinished">Exchange voice &amp;1-2</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Exchange voice 1-2</source>
         <translation type="unfinished">Exchange voice 1-2</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Exchange voice 1-3</source>
         <translation type="unfinished">Exchange voice 1-3</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Exchange voice 1-&amp;4</source>
         <translation type="unfinished">Exchange voice 1-&amp;4</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Exchange voice 1-4</source>
         <translation type="unfinished">Exchange voice 1-4</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Exchange voice &amp;2-3</source>
         <translation type="unfinished">Exchange voice &amp;2-3</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Exchange voice 2-3</source>
         <translation type="unfinished">Exchange voice 2-3</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Exchange voice 2-4</source>
         <translation type="unfinished">Exchange voice 2-4</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Exchange voice &amp;3-4</source>
         <translation type="unfinished">Exchange voice &amp;3-4</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Exchange voice 3-4</source>
         <translation type="unfinished">Exchange voice 3-4</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add/remove system break</source>
         <translation type="unfinished">Add/remove system break</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add/remove page break</source>
         <translation type="unfinished">Add/remove page break</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add/remove system lock</source>
         <translation type="unfinished">Add/remove system lock</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Move measure to previous system</source>
         <translation type="unfinished">Move measure to previous system</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Move measure to next system</source>
         <translation type="unfinished">Move measure to next system</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Create system from selection</source>
         <translation type="unfinished">Create system from selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add/remove section break</source>
         <translation type="unfinished">Add/remove section break</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Split measure before selected note/rest</source>
         <translation type="unfinished">&amp;Split measure before selected note/rest</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Split measure before selected note/rest</source>
         <translation type="unfinished">Split measure before selected note/rest</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Join selected measures</source>
         <translation type="unfinished">&amp;Join selected measures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Join selected measures</source>
         <translation type="unfinished">Join selected measures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Insert one measure before selection</source>
         <translation type="unfinished">&amp;Insert one measure before selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert one measure before selection</source>
         <translation type="unfinished">Insert one measure before selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert measures before selection</source>
         <translation type="unfinished">Insert measures before selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert measures after selection</source>
         <translation type="unfinished">Insert measures after selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert measures at start of score</source>
         <translation type="unfinished">Insert measures at start of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert one measure at end of score</source>
         <translation type="unfinished">Insert one measure at end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert &amp;before selection…</source>
         <translation type="unfinished">Insert &amp;before selection…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Instrument / Staff properties…</source>
-        <translation type="unfinished">Instrument / Staff properties…</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Instrument / Staff properties</source>
-        <translation type="unfinished">Instrument / Staff properties</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add/remove page lock</source>
         <translation type="unfinished">Add/remove page lock</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Move measure to previous page</source>
-        <translation type="unfinished">Move measure to previous page</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Move measure to next page</source>
-        <translation type="unfinished">Move measure to next page</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Create page from selection</source>
         <translation type="unfinished">Create page from selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Move system to previous page</source>
         <translation type="unfinished">Move system to previous page</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Move system to next page</source>
         <translation type="unfinished">Move system to next page</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert &amp;after selection…</source>
         <translation type="unfinished">Insert &amp;after selection…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert at &amp;start of score…</source>
         <translation type="unfinished">Insert at &amp;start of score…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert &amp;one measure at end of score</source>
         <translation type="unfinished">Insert &amp;one measure at end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Toggle note input</source>
+        <translation type="unfinished">Toggle note input</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Set duration</source>
+        <translation type="unfinished">Set duration</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Voice</source>
+        <translation type="unfinished">Voice</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Use voice</source>
+        <translation type="unfinished">Use voice</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert at &amp;end of score…</source>
         <translation type="unfinished">Insert at &amp;end of score…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert measures at end of score</source>
         <translation type="unfinished">Insert measures at end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert &amp;horizontal frame</source>
         <translation type="unfinished">Insert &amp;horizontal frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert horizontal frame</source>
         <translation type="unfinished">Insert horizontal frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert &amp;vertical frame</source>
         <translation type="unfinished">Insert &amp;vertical frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert vertical frame</source>
         <translation type="unfinished">Insert vertical frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert &amp;text frame</source>
         <translation type="unfinished">Insert &amp;text frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert text frame</source>
         <translation type="unfinished">Insert text frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert &amp;fretboard diagram legend</source>
         <translation type="unfinished">Insert &amp;fretboard diagram legend</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert fretboard diagram legend</source>
         <translation type="unfinished">Insert fretboard diagram legend</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Horizontal frame</source>
         <translation type="unfinished">&amp;Horizontal frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert horizontal frame at end of score</source>
         <translation type="unfinished">Insert horizontal frame at end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Vertical frame</source>
         <translation type="unfinished">&amp;Vertical frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert vertical frame at end of score</source>
         <translation type="unfinished">Insert vertical frame at end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Text frame</source>
         <translation type="unfinished">&amp;Text frame</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert text frame at end of score</source>
         <translation type="unfinished">Insert text frame at end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Fretboard diagram legend</source>
         <translation type="unfinished">&amp;Fretboard diagram legend</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Insert fretboard diagram legend at end of score</source>
         <translation type="unfinished">Insert fretboard diagram legend at end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Navigate to text</source>
+        <translation type="unfinished">Navigate to text</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Navigate to the next or previous text element</source>
+        <translation type="unfinished">Navigate to the next or previous text element</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add clef</source>
+        <translation type="unfinished">Add clef</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Insert a clef at the current position</source>
+        <translation type="unfinished">Insert a clef at the current position</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle snap to item</source>
+        <translation type="unfinished">Toggle snap to item</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle snapping of the selected hairpin or tempo change to the adjacent item</source>
+        <translation type="unfinished">Toggle snapping of the selected hairpin or tempo change to the adjacent item</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Edit strings…</source>
         <translation type="unfinished">Edit strings…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Edit strings</source>
         <translation type="unfinished">Edit strings</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>&amp;Parts…</source>
-        <translation type="unfinished">&amp;Parts…</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Grid size…</source>
         <translation type="unfinished">&amp;Grid size…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Grid size</source>
         <translation type="unfinished">Grid size</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add image</source>
         <translation type="unfinished">Add image</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Acciaccatura</source>
         <translation type="unfinished">Acciaccatura</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add grace note: acciaccatura</source>
         <translation type="unfinished">Add grace note: acciaccatura</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Appoggiatura</source>
         <translation type="unfinished">Appoggiatura</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add grace note: appoggiatura</source>
         <translation type="unfinished">Add grace note: appoggiatura</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Grace: quarter</source>
         <translation type="unfinished">Grace: quarter</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add grace note: quarter</source>
         <translation type="unfinished">Add grace note: quarter</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Grace: 16th</source>
         <translation type="unfinished">Grace: 16th</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add grace note: 16th</source>
         <translation type="unfinished">Add grace note: 16th</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Grace: 32nd</source>
         <translation type="unfinished">Grace: 32nd</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add grace note: 32nd</source>
         <translation type="unfinished">Add grace note: 32nd</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Grace: 8th after</source>
         <translation type="unfinished">Grace: 8th after</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add grace note: eighth after</source>
         <translation type="unfinished">Add grace note: eighth after</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Grace: 16th after</source>
         <translation type="unfinished">Grace: 16th after</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add grace note: 16th after</source>
         <translation type="unfinished">Add grace note: 16th after</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Grace: 32nd after</source>
         <translation type="unfinished">Grace: 32nd after</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add grace note: 32nd after</source>
         <translation type="unfinished">Add grace note: 32nd after</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Auto beam</source>
         <translation type="unfinished">Auto beam</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add beam: auto</source>
         <translation type="unfinished">Add beam: auto</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>No beam</source>
         <translation type="unfinished">No beam</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add beam: none</source>
         <translation type="unfinished">Add beam: none</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Break beam left</source>
         <translation type="unfinished">Break beam left</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Break inner beams (8th)</source>
         <translation type="unfinished">Break inner beams (8th)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Break inner beams (eighth)</source>
         <translation type="unfinished">Break inner beams (eighth)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Break inner beams (16th)</source>
         <translation type="unfinished">Break inner beams (16th)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Join beams</source>
         <translation type="unfinished">Join beams</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Undefined</source>
+        <translation type="unfinished">Undefined</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <source>Feathered beam, decelerate</source>
         <translation type="unfinished">Feathered beam, decelerate</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add feathered beam: decelerate</source>
-        <translation type="unfinished">Add feathered beam: decelerate</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <source>Feathered beam, accelerate</source>
         <translation type="unfinished">Feathered beam, accelerate</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add feathered beam: accelerate</source>
-        <translation type="unfinished">Add feathered beam: accelerate</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Beam selected range</source>
         <translation type="unfinished">Beam selected range</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add brackets to accidental</source>
         <translation type="unfinished">Add brackets to accidental</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add braces to element</source>
         <translation type="unfinished">Add braces to element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add parentheses to element</source>
         <translation type="unfinished">Add parentheses to element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Unison</source>
         <translation type="unfinished">&amp;Unison</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: unison</source>
         <translation type="unfinished">Enter interval: unison</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Se&amp;cond above</source>
         <translation type="unfinished">Se&amp;cond above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: second above</source>
         <translation type="unfinished">Enter interval: second above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Thir&amp;d above</source>
         <translation type="unfinished">Thir&amp;d above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: third above</source>
         <translation type="unfinished">Enter interval: third above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Fou&amp;rth above</source>
         <translation type="unfinished">Fou&amp;rth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: fourth above</source>
         <translation type="unfinished">Enter interval: fourth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Fift&amp;h above</source>
         <translation type="unfinished">Fift&amp;h above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: fifth above</source>
         <translation type="unfinished">Enter interval: fifth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Si&amp;xth above</source>
         <translation type="unfinished">Si&amp;xth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: sixth above</source>
         <translation type="unfinished">Enter interval: sixth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Seve&amp;nth above</source>
         <translation type="unfinished">Seve&amp;nth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: seventh above</source>
         <translation type="unfinished">Enter interval: seventh above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Octave &amp;above</source>
         <translation type="unfinished">Octave &amp;above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: octave above</source>
         <translation type="unfinished">Enter interval: octave above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Ninth abov&amp;e</source>
         <translation type="unfinished">Ninth abov&amp;e</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: ninth above</source>
         <translation type="unfinished">Enter interval: ninth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Tenth above</source>
         <translation type="unfinished">Tenth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: tenth above</source>
         <translation type="unfinished">Enter interval: tenth above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Second below</source>
         <translation type="unfinished">&amp;Second below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: second below</source>
         <translation type="unfinished">Enter interval: second below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Third below</source>
         <translation type="unfinished">&amp;Third below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: third below</source>
         <translation type="unfinished">Enter interval: third below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>F&amp;ourth below</source>
         <translation type="unfinished">F&amp;ourth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: fourth below</source>
         <translation type="unfinished">Enter interval: fourth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Fifth below</source>
         <translation type="unfinished">&amp;Fifth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: fifth below</source>
         <translation type="unfinished">Enter interval: fifth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>S&amp;ixth below</source>
         <translation type="unfinished">S&amp;ixth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: sixth below</source>
         <translation type="unfinished">Enter interval: sixth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Se&amp;venth below</source>
         <translation type="unfinished">Se&amp;venth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: seventh below</source>
         <translation type="unfinished">Enter interval: seventh below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Octave &amp;below</source>
         <translation type="unfinished">Octave &amp;below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: octave below</source>
         <translation type="unfinished">Enter interval: octave below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Ninth belo&amp;w</source>
         <translation type="unfinished">Ninth belo&amp;w</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: ninth below</source>
         <translation type="unfinished">Enter interval: ninth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Tenth below</source>
         <translation type="unfinished">Tenth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter interval: tenth below</source>
         <translation type="unfinished">Enter interval: tenth below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="3"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="3"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Rest</source>
         <translation type="unfinished">Rest</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Enter rest</source>
         <translation type="unfinished">Enter rest</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Ottava 8va &amp;alta</source>
         <translation type="unfinished">Ottava 8va &amp;alta</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add ottava 8va alta</source>
         <translation type="unfinished">Add ottava 8va alta</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Ottava 8va &amp;bassa</source>
         <translation type="unfinished">Ottava 8va &amp;bassa</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add ottava 8va bassa</source>
         <translation type="unfinished">Add ottava 8va bassa</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Dynamic</source>
         <translation type="unfinished">&amp;Dynamic</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add dynamic</source>
         <translation type="unfinished">Add dynamic</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Crescendo</source>
         <translation type="unfinished">&amp;Crescendo</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add hairpin: crescendo</source>
         <translation type="unfinished">Add hairpin: crescendo</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Diminuendo</source>
         <translation type="unfinished">&amp;Diminuendo</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add hairpin: diminuendo</source>
         <translation type="unfinished">Add hairpin: diminuendo</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Note-anchored line</source>
         <translation type="unfinished">&amp;Note-anchored line</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add note-anchored line</source>
         <translation type="unfinished">Add note-anchored line</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add tied note to chord</source>
-        <translation type="unfinished">Add tied note to chord</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Image</source>
         <translation type="unfinished">Image</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Title</source>
         <translation type="unfinished">&amp;Title</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: title</source>
         <translation type="unfinished">Add text: title</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Subtitle</source>
         <translation type="unfinished">&amp;Subtitle</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: subtitle</source>
         <translation type="unfinished">Add text: subtitle</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Composer</source>
         <translation type="unfinished">&amp;Composer</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: composer</source>
         <translation type="unfinished">Add text: composer</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Lyricist</source>
         <translation type="unfinished">&amp;Lyricist</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: lyricist</source>
         <translation type="unfinished">Add text: lyricist</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Part name</source>
         <translation type="unfinished">&amp;Part name</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: part name</source>
         <translation type="unfinished">Add text: part name</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Text</source>
         <translation type="unfinished">Text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add frame text</source>
         <translation type="unfinished">Add frame text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Syst&amp;em text</source>
         <translation type="unfinished">Syst&amp;em text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: system text</source>
         <translation type="unfinished">Add text: system text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>St&amp;aff text</source>
         <translation type="unfinished">St&amp;aff text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: staff text</source>
         <translation type="unfinished">Add text: staff text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>E&amp;xpression text</source>
         <translation type="unfinished">E&amp;xpression text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: expression text</source>
         <translation type="unfinished">Add text: expression text</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Rehearsal mark</source>
         <translation type="unfinished">&amp;Rehearsal mark</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: rehearsal mark</source>
         <translation type="unfinished">Add text: rehearsal mark</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Instrument change</source>
         <translation type="unfinished">&amp;Instrument change</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: instrument change</source>
         <translation type="unfinished">Add text: instrument change</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Fingering</source>
         <translation type="unfinished">&amp;Fingering</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: fingering</source>
         <translation type="unfinished">Add text: fingering</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Stic&amp;king</source>
         <translation type="unfinished">Stic&amp;king</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: sticking</source>
         <translation type="unfinished">Add text: sticking</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>C&amp;hord symbol</source>
         <translation type="unfinished">C&amp;hord symbol</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: chord symbol</source>
         <translation type="unfinished">Add text: chord symbol</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>R&amp;oman numeral analysis</source>
         <translation type="unfinished">R&amp;oman numeral analysis</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: Roman numeral analysis</source>
         <translation type="unfinished">Add text: Roman numeral analysis</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Nashville number</source>
         <translation type="unfinished">&amp;Nashville number</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: Nashville number</source>
         <translation type="unfinished">Add text: Nashville number</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>L&amp;yrics</source>
         <translation type="unfinished">L&amp;yrics</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: lyrics</source>
         <translation type="unfinished">Add text: lyrics</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Figured &amp;bass</source>
         <translation type="unfinished">Figured &amp;bass</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: figured bass</source>
         <translation type="unfinished">Add text: figured bass</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Tempo &amp;marking</source>
         <translation type="unfinished">Tempo &amp;marking</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add text: tempo marking</source>
         <translation type="unfinished">Add text: tempo marking</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>&amp;Duplet</source>
-        <translation type="unfinished">&amp;Duplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: duplet</source>
-        <translation type="unfinished">Enter tuplet: duplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>&amp;Triplet</source>
-        <translation type="unfinished">&amp;Triplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: triplet</source>
-        <translation type="unfinished">Enter tuplet: triplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>&amp;Quadruplet</source>
-        <translation type="unfinished">&amp;Quadruplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: quadruplet</source>
-        <translation type="unfinished">Enter tuplet: quadruplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Q&amp;uintuplet</source>
-        <translation type="unfinished">Q&amp;uintuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: quintuplet</source>
-        <translation type="unfinished">Enter tuplet: quintuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Se&amp;xtuplet</source>
-        <translation type="unfinished">Se&amp;xtuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: sextuplet</source>
-        <translation type="unfinished">Enter tuplet: sextuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Se&amp;ptuplet</source>
-        <translation type="unfinished">Se&amp;ptuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: septuplet</source>
-        <translation type="unfinished">Enter tuplet: septuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>&amp;Octuplet</source>
-        <translation type="unfinished">&amp;Octuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: octuplet</source>
-        <translation type="unfinished">Enter tuplet: octuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>&amp;Nonuplet</source>
-        <translation type="unfinished">&amp;Nonuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: nonuplet</source>
-        <translation type="unfinished">Enter tuplet: nonuplet</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Othe&amp;r…</source>
         <translation type="unfinished">Othe&amp;r…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Enter tuplet: other</source>
-        <translation type="unfinished">Enter tuplet: other</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Decrease layout stretch</source>
         <translation type="unfinished">&amp;Decrease layout stretch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Decrease layout stretch</source>
         <translation type="unfinished">Decrease layout stretch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Increase layout stretch</source>
         <translation type="unfinished">&amp;Increase layout stretch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Increase layout stretch</source>
         <translation type="unfinished">Increase layout stretch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>&amp;Reset layout stretch</source>
         <translation type="unfinished">&amp;Reset layout stretch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset layout stretch</source>
         <translation type="unfinished">Reset layout stretch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset &amp;text style overrides</source>
         <translation type="unfinished">Reset &amp;text style overrides</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset all text style overrides to default</source>
         <translation type="unfinished">Reset all text style overrides to default</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset &amp;beams</source>
         <translation type="unfinished">Reset &amp;beams</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset beams to default grouping</source>
         <translation type="unfinished">Reset beams to default grouping</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset s&amp;hapes and positions</source>
         <translation type="unfinished">Reset s&amp;hapes and positions</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset shapes and positions</source>
         <translation type="unfinished">Reset shapes and positions</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset entire score to &amp;default layout</source>
         <translation type="unfinished">Reset entire score to &amp;default layout</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Reset entire score to default layout</source>
         <translation type="unfinished">Reset entire score to default layout</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Zoom in</source>
         <translation type="unfinished">Zoom in</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Zoom out</source>
         <translation type="unfinished">Zoom out</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Zoom to 100%</source>
         <translation type="unfinished">Zoom to 100%</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Zoom to page width</source>
         <translation type="unfinished">Zoom to page width</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Zoom to whole page</source>
         <translation type="unfinished">Zoom to whole page</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Zoom to two pages</source>
         <translation type="unfinished">Zoom to two pages</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Accessibility: Get location</source>
-        <translation type="unfinished">Accessibility: Get location</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Accessibility: get location</source>
-        <translation type="unfinished">Accessibility: get location</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Edit element</source>
         <translation type="unfinished">Edit element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Select to beginning of measure</source>
-        <translation type="unfinished">Select to beginning of measure</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Select to end of measure</source>
-        <translation type="unfinished">Select to end of measure</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Select to beginning of line</source>
-        <translation type="unfinished">Select to beginning of line</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Select to end of line</source>
-        <translation type="unfinished">Select to end of line</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select to beginning of score</source>
         <translation type="unfinished">Select to beginning of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add to selection: beginning of score</source>
         <translation type="unfinished">Add to selection: beginning of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select to end of score</source>
         <translation type="unfinished">Select to end of score</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add staff above to selection</source>
         <translation type="unfinished">Add staff above to selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add to selection</source>
+        <translation type="unfinished">Add to selection</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add items to selection by target</source>
+        <translation type="unfinished">Add items to selection by target</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add next measure to selection</source>
         <translation type="unfinished">Add next measure to selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add to selection: next measure</source>
         <translation type="unfinished">Add to selection: next measure</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add previous measure to selection</source>
         <translation type="unfinished">Add previous measure to selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add to selection: previous measure</source>
         <translation type="unfinished">Add to selection: previous measure</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add to selection: staff above</source>
         <translation type="unfinished">Add to selection: staff above</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add staff below to selection</source>
         <translation type="unfinished">Add staff below to selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add to selection: staff below</source>
         <translation type="unfinished">Add to selection: staff below</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Zoom to percent</source>
         <translation type="unfinished">Zoom to percent</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set view mode</source>
+        <translation type="unfinished">Set view mode</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set the view mode</source>
+        <translation type="unfinished">Set the view mode</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Display floating view</source>
         <translation type="unfinished">Display floating view</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Screen: Previous</source>
         <translation type="unfinished">Screen: Previous</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Jump to previous screen</source>
         <translation type="unfinished">Jump to previous screen</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Screen: Next</source>
         <translation type="unfinished">Screen: Next</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Jump to next screen</source>
         <translation type="unfinished">Jump to next screen</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Page: Previous</source>
         <translation type="unfinished">Page: Previous</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Jump to previous page</source>
         <translation type="unfinished">Jump to previous page</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Page: Next</source>
         <translation type="unfinished">Page: Next</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Jump to next page</source>
         <translation type="unfinished">Jump to next page</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Page: Top of first</source>
         <translation type="unfinished">Page: Top of first</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Jump to top of first page</source>
         <translation type="unfinished">Jump to top of first page</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Page: Bottom of last</source>
         <translation type="unfinished">Page: Bottom of last</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Jump to bottom of last page</source>
         <translation type="unfinished">Jump to bottom of last page</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Context sensitive help</source>
-        <translation type="unfinished">Context sensitive help</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Repeat selection</source>
         <translation type="unfinished">Repeat selection</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Lock/unlock all systems</source>
         <translation type="unfinished">Lock/unlock all systems</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Lock/unlock selected system(s)</source>
         <translation type="unfinished">Lock/unlock selected system(s)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Change enharmonic spelling (concert and transposed &amp;pitch)</source>
         <translation type="unfinished">Change enharmonic spelling (concert and transposed &amp;pitch)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Change enharmonic spelling (concert and transposed pitch)</source>
         <translation type="unfinished">Change enharmonic spelling (concert and transposed pitch)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Change enharmonic spelling (&amp;current pitch mode only)</source>
         <translation type="unfinished">Change enharmonic spelling (&amp;current pitch mode only)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Change enharmonic spelling (current pitch mode only)</source>
         <translation type="unfinished">Change enharmonic spelling (current pitch mode only)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Concert pitch</source>
         <translation type="unfinished">Concert pitch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle concert pitch</source>
         <translation type="unfinished">Toggle concert pitch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Next word</source>
-        <translation type="unfinished">Next word</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Go to next word</source>
-        <translation type="unfinished">Go to next word</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Next text element</source>
-        <translation type="unfinished">Next text element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Go to next text element</source>
-        <translation type="unfinished">Go to next text element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Previous text element</source>
-        <translation type="unfinished">Previous text element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Go to previous text element</source>
-        <translation type="unfinished">Go to previous text element</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: next beat (chord symbols)</source>
         <translation type="unfinished">Advance cursor: next beat (chord symbols)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: previous beat (chord symbols)</source>
         <translation type="unfinished">Advance cursor: previous beat (chord symbols)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: longa (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: longa (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: breve (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: breve (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: whole note (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: whole note (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: half note (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: half note (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: quarter note (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: quarter note (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: eighth note (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: eighth note (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: 16th note (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: 16th note (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: 32nd note (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: 32nd note (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Advance cursor: 64th note (chord symbols/figured bass)</source>
         <translation type="unfinished">Advance cursor: 64th note (chord symbols/figured bass)</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Next lyric verse</source>
         <translation type="unfinished">Next lyric verse</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Move text/go to next lyric verse</source>
         <translation type="unfinished">Move text/go to next lyric verse</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Previous lyric verse</source>
         <translation type="unfinished">Previous lyric verse</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Move text/go to previous lyric verse</source>
         <translation type="unfinished">Move text/go to previous lyric verse</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Next syllable</source>
         <translation type="unfinished">Next syllable</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Lyrics: enter hyphen</source>
         <translation type="unfinished">Lyrics: enter hyphen</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add extension line</source>
         <translation type="unfinished">Add extension line</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Lyrics: enter extension line</source>
         <translation type="unfinished">Lyrics: enter extension line</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Add lyrics verse</source>
         <translation type="unfinished">Add lyrics verse</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Bold face</source>
-        <translation type="unfinished">Bold face</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Format text: bold</source>
-        <translation type="unfinished">Format text: bold</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Italic</source>
-        <translation type="unfinished">Italic</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Format text: italic</source>
-        <translation type="unfinished">Format text: italic</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Underline</source>
-        <translation type="unfinished">Underline</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Format text: underline</source>
-        <translation type="unfinished">Format text: underline</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Strikethrough</source>
-        <translation type="unfinished">Strikethrough</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Format text: strikethrough</source>
-        <translation type="unfinished">Format text: strikethrough</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Subscript</source>
-        <translation type="unfinished">Subscript</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Format text: subscript</source>
-        <translation type="unfinished">Format text: subscript</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Superscript</source>
-        <translation type="unfinished">Superscript</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Format text: superscript</source>
-        <translation type="unfinished">Format text: superscript</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Diatonic pitch up</source>
         <translation type="unfinished">Diatonic pitch up</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Move pitch up diatonically</source>
         <translation type="unfinished">Move pitch up diatonically</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Diatonic pitch down</source>
         <translation type="unfinished">Diatonic pitch down</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Move pitch down diatonically</source>
         <translation type="unfinished">Move pitch down diatonically</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Go to top staff</source>
         <translation type="unfinished">Go to top staff</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Go to first empty trailing measure</source>
         <translation type="unfinished">Go to first empty trailing measure</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
         <source>Mirror notehead</source>
         <translation type="unfinished">Mirror notehead</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle turn</source>
         <translation type="unfinished">Toggle turn</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: turn</source>
-        <translation type="unfinished">Add ornament: turn</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle inverted turn</source>
-        <translation type="unfinished">Toggle inverted turn</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: inverted turn</source>
-        <translation type="unfinished">Add ornament: inverted turn</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle turn with slash</source>
-        <translation type="unfinished">Toggle turn with slash</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: turn with slash</source>
-        <translation type="unfinished">Add ornament: turn with slash</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle vertical turn</source>
-        <translation type="unfinished">Toggle vertical turn</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: vertical turn</source>
-        <translation type="unfinished">Add ornament: vertical turn</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle vertical inverted turn</source>
-        <translation type="unfinished">Toggle vertical inverted turn</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: vertical inverted turn</source>
-        <translation type="unfinished">Add ornament: vertical inverted turn</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle trill</source>
-        <translation type="unfinished">Toggle trill</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: trill</source>
-        <translation type="unfinished">Add ornament: trill</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle short trill</source>
-        <translation type="unfinished">Toggle short trill</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: short trill</source>
-        <translation type="unfinished">Add ornament: short trill</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle mordent</source>
-        <translation type="unfinished">Toggle mordent</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: mordent</source>
-        <translation type="unfinished">Add ornament: mordent</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle Haydn ornament</source>
-        <translation type="unfinished">Toggle Haydn ornament</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: Haydn ornament</source>
-        <translation type="unfinished">Add ornament: Haydn ornament</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle tremblement</source>
-        <translation type="unfinished">Toggle tremblement</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: tremblement</source>
-        <translation type="unfinished">Add ornament: tremblement</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle prall mordent</source>
-        <translation type="unfinished">Toggle prall mordent</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: prall mordent</source>
-        <translation type="unfinished">Add ornament: prall mordent</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle shake</source>
-        <translation type="unfinished">Toggle shake</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: shake</source>
-        <translation type="unfinished">Add ornament: shake</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle shake (Muffat)</source>
-        <translation type="unfinished">Toggle shake (Muffat)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: shake (Muffat)</source>
-        <translation type="unfinished">Add ornament: shake (Muffat)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle tremblement appuyé (Couperin)</source>
-        <translation type="unfinished">Toggle tremblement appuyé (Couperin)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add ornament: tremblement appuyé (Couperin)</source>
-        <translation type="unfinished">Add ornament: tremblement appuyé (Couperin)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle up bow</source>
-        <translation type="unfinished">Toggle up bow</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add bowing: up bow</source>
-        <translation type="unfinished">Add bowing: up bow</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle down bow</source>
-        <translation type="unfinished">Toggle down bow</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add bowing: down bow</source>
-        <translation type="unfinished">Add bowing: down bow</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Reset style</source>
-        <translation type="unfinished">Reset style</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Reset all style values to default</source>
-        <translation type="unfinished">Reset all style values to default</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add treble clef</source>
-        <translation type="unfinished">Add treble clef</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add clef: treble</source>
-        <translation type="unfinished">Add clef: treble</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add bass clef</source>
-        <translation type="unfinished">Add bass clef</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add clef: bass</source>
-        <translation type="unfinished">Add clef: bass</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add double-sharp</source>
-        <translation type="unfinished">Add double-sharp</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add accidental: double-sharp</source>
-        <translation type="unfinished">Add accidental: double-sharp</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add sharp</source>
-        <translation type="unfinished">Add sharp</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add accidental: sharp</source>
-        <translation type="unfinished">Add accidental: sharp</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add natural</source>
-        <translation type="unfinished">Add natural</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add accidental: natural</source>
-        <translation type="unfinished">Add accidental: natural</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add flat</source>
-        <translation type="unfinished">Add flat</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add accidental: flat</source>
-        <translation type="unfinished">Add accidental: flat</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add double-flat</source>
-        <translation type="unfinished">Add double-flat</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Add accidental: double-flat</source>
-        <translation type="unfinished">Add accidental: double-flat</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Transpose up</source>
-        <translation type="unfinished">Transpose up</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Transpose up a semitone</source>
-        <translation type="unfinished">Transpose up a semitone</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Transpose down</source>
-        <translation type="unfinished">Transpose down</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Transpose down a semitone</source>
-        <translation type="unfinished">Transpose down a semitone</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Diatonic pitch up (keep degree alterations)</source>
-        <translation type="unfinished">Diatonic pitch up (keep degree alterations)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Move pitch up diatonically (keep degree alterations)</source>
-        <translation type="unfinished">Move pitch up diatonically (keep degree alterations)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Diatonic pitch down (keep degree alterations)</source>
-        <translation type="unfinished">Diatonic pitch down (keep degree alterations)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Move pitch down diatonically (keep degree alterations)</source>
-        <translation type="unfinished">Move pitch down diatonically (keep degree alterations)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Full measure rest</source>
-        <translation type="unfinished">Full measure rest</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Insert full measure rest</source>
-        <translation type="unfinished">Insert full measure rest</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Toggle multimeasure rests</source>
-        <translation type="unfinished">Toggle multimeasure rests</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle empty staves</source>
-        <translation type="unfinished">Toggle empty staves</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show/hide empty staves</source>
-        <translation type="unfinished">Show/hide empty staves</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Set visible</source>
-        <translation type="unfinished">Set visible</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Make selected element(s) visible</source>
-        <translation type="unfinished">Make selected element(s) visible</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Set invisible</source>
-        <translation type="unfinished">Set invisible</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Make selected element(s) invisible</source>
-        <translation type="unfinished">Make selected element(s) invisible</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Toggle automatic placement for selected elements</source>
-        <translation type="unfinished">Toggle automatic placement for selected elements</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Toggle automatic placement for entire score</source>
-        <translation type="unfinished">Toggle automatic placement for entire score</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add standard bend</source>
-        <translation type="unfinished">Add standard bend</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add pre-bend</source>
-        <translation type="unfinished">Add pre-bend</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add grace note bend</source>
-        <translation type="unfinished">Add grace note bend</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add slight bend</source>
-        <translation type="unfinished">Add slight bend</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add dive</source>
-        <translation type="unfinished">Add dive</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add pre-dive</source>
-        <translation type="unfinished">Add pre-dive</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add dip</source>
-        <translation type="unfinished">Add dip</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <source>Add scoop</source>
-        <translation type="unfinished">Add scoop</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>String above (TAB)</source>
-        <translation type="unfinished">String above (TAB)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Go to string above (TAB)</source>
-        <translation type="unfinished">Go to string above (TAB)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>String below (TAB)</source>
-        <translation type="unfinished">String below (TAB)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Go to string below (TAB)</source>
-        <translation type="unfinished">Go to string below (TAB)</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Insert/overwrite</source>
-        <translation type="unfinished">Insert/overwrite</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle note input mode: insert/overwrite</source>
-        <translation type="unfinished">Toggle note input mode: insert/overwrite</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Input by note name</source>
-        <translation type="unfinished">Input by note name</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle note input mode: input by note name</source>
-        <translation type="unfinished">Toggle note input mode: input by note name</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Input by duration</source>
-        <translation type="unfinished">Input by duration</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle note input mode: input by duration</source>
-        <translation type="unfinished">Toggle note input mode: input by duration</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Double whole note</source>
-        <translation type="unfinished">Double whole note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Set duration: double whole note</source>
-        <translation type="unfinished">Set duration: double whole note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Whole note</source>
-        <translation type="unfinished">Whole note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: whole note</source>
-        <translation type="unfinished">Set duration: whole note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Half note</source>
-        <translation type="unfinished">Half note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: half note</source>
-        <translation type="unfinished">Set duration: half note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Quarter note</source>
-        <translation type="unfinished">Quarter note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: quarter note</source>
-        <translation type="unfinished">Set duration: quarter note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Eighth note</source>
-        <translation type="unfinished">Eighth note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: eighth note</source>
-        <translation type="unfinished">Set duration: eighth note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>16th note</source>
-        <translation type="unfinished">16th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: 16th note</source>
-        <translation type="unfinished">Set duration: 16th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>32nd note</source>
-        <translation type="unfinished">32nd note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: 32nd note</source>
-        <translation type="unfinished">Set duration: 32nd note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>64th note</source>
-        <translation type="unfinished">64th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: 64th note</source>
-        <translation type="unfinished">Set duration: 64th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>128th note</source>
-        <translation type="unfinished">128th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: 128th note</source>
-        <translation type="unfinished">Set duration: 128th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>256th note</source>
-        <translation type="unfinished">256th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: 256th note</source>
-        <translation type="unfinished">Set duration: 256th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>512th note</source>
-        <translation type="unfinished">512th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: 512th note</source>
-        <translation type="unfinished">Set duration: 512th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>1024th note</source>
-        <translation type="unfinished">1024th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="2"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Set duration: 1024th note</source>
-        <translation type="unfinished">Set duration: 1024th note</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Augmentation dot</source>
-        <translation type="unfinished">Augmentation dot</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle duration dot</source>
-        <translation type="unfinished">Toggle duration dot</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Double augmentation dot</source>
-        <translation type="unfinished">Double augmentation dot</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle duration dot: double</source>
-        <translation type="unfinished">Toggle duration dot: double</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Triple augmentation dot</source>
-        <translation type="unfinished">Triple augmentation dot</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle duration dot: triple</source>
-        <translation type="unfinished">Toggle duration dot: triple</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Quadruple augmentation dot</source>
-        <translation type="unfinished">Quadruple augmentation dot</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle duration dot: quadruple</source>
-        <translation type="unfinished">Toggle duration dot: quadruple</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Toggle rest</source>
-        <translation type="unfinished">Toggle rest</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Accessibility: Next segment element</source>
         <translation type="unfinished">Accessibility: Next segment element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select next in-staff element</source>
         <translation type="unfinished">Select next in-staff element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Accessibility: Previous segment element</source>
         <translation type="unfinished">Accessibility: Previous segment element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Select previous in-staff element</source>
         <translation type="unfinished">Select previous in-staff element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Select to beginning of line</source>
+        <translation type="unfinished">Select to beginning of line</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Select to end of line</source>
+        <translation type="unfinished">Select to end of line</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>More…</source>
+        <translation type="unfinished">More…</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select similar elements with more options</source>
+        <translation type="unfinished">Select similar elements with more options</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Accessibility: Get location</source>
+        <translation type="unfinished">Accessibility: Get location</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Accessibility: get location</source>
+        <translation type="unfinished">Accessibility: get location</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Input by note name</source>
+        <translation type="unfinished">Input by note name</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle note input mode: input by note name</source>
+        <translation type="unfinished">Toggle note input mode: input by note name</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Rest (TAB)</source>
+        <translation type="unfinished">Rest (TAB)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: turn</source>
+        <translation type="unfinished">Add ornament: turn</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle inverted turn</source>
+        <translation type="unfinished">Toggle inverted turn</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: inverted turn</source>
+        <translation type="unfinished">Add ornament: inverted turn</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle turn with slash</source>
+        <translation type="unfinished">Toggle turn with slash</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: turn with slash</source>
+        <translation type="unfinished">Add ornament: turn with slash</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle vertical inverted turn</source>
+        <translation type="unfinished">Toggle vertical inverted turn</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: vertical inverted turn</source>
+        <translation type="unfinished">Add ornament: vertical inverted turn</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle trill</source>
+        <translation type="unfinished">Toggle trill</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: trill</source>
+        <translation type="unfinished">Add ornament: trill</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle short trill</source>
+        <translation type="unfinished">Toggle short trill</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: short trill</source>
+        <translation type="unfinished">Add ornament: short trill</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle mordent</source>
+        <translation type="unfinished">Toggle mordent</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: mordent</source>
+        <translation type="unfinished">Add ornament: mordent</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle Haydn ornament</source>
+        <translation type="unfinished">Toggle Haydn ornament</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: Haydn ornament</source>
+        <translation type="unfinished">Add ornament: Haydn ornament</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle tremblement</source>
+        <translation type="unfinished">Toggle tremblement</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: tremblement</source>
+        <translation type="unfinished">Add ornament: tremblement</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle prall mordent</source>
+        <translation type="unfinished">Toggle prall mordent</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: prall mordent</source>
+        <translation type="unfinished">Add ornament: prall mordent</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle shake</source>
+        <translation type="unfinished">Toggle shake</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: shake</source>
+        <translation type="unfinished">Add ornament: shake</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle shake (Muffat)</source>
+        <translation type="unfinished">Toggle shake (Muffat)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: shake (Muffat)</source>
+        <translation type="unfinished">Add ornament: shake (Muffat)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle tremblement appuyé (Couperin)</source>
+        <translation type="unfinished">Toggle tremblement appuyé (Couperin)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add ornament: tremblement appuyé (Couperin)</source>
+        <translation type="unfinished">Add ornament: tremblement appuyé (Couperin)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Next word</source>
+        <translation type="unfinished">Next word</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Go to next word</source>
+        <translation type="unfinished">Go to next word</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Next text element</source>
+        <translation type="unfinished">Next text element</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Go to next text element</source>
+        <translation type="unfinished">Go to next text element</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Previous text element</source>
+        <translation type="unfinished">Previous text element</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Go to previous text element</source>
+        <translation type="unfinished">Go to previous text element</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Change voice assignment</source>
+        <translation type="unfinished">Change voice assignment</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Change which voices the selection applies to</source>
+        <translation type="unfinished">Change which voices the selection applies to</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Add ottava</source>
+        <translation type="unfinished">Add ottava</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Add hairpin</source>
+        <translation type="unfinished">Add hairpin</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Change dynamics</source>
+        <translation type="unfinished">Change dynamics</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Change selected dynamics</source>
+        <translation type="unfinished">Change selected dynamics</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Box (staff-attached)</source>
+        <translation type="unfinished">Box (staff-attached)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add box (staff-attached)</source>
+        <translation type="unfinished">Add box (staff-attached)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle bow</source>
+        <translation type="unfinished">Toggle bow</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle bowing</source>
+        <translation type="unfinished">Toggle bowing</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle up bow</source>
+        <translation type="unfinished">Toggle up bow</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add bowing: up bow</source>
+        <translation type="unfinished">Add bowing: up bow</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle down bow</source>
+        <translation type="unfinished">Toggle down bow</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add bowing: down bow</source>
+        <translation type="unfinished">Add bowing: down bow</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add brackets or braces to accidental</source>
+        <translation type="unfinished">Add brackets or braces to accidental</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add brackets or braces to the selected accidental</source>
+        <translation type="unfinished">Add brackets or braces to the selected accidental</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add treble clef</source>
+        <translation type="unfinished">Add treble clef</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add clef: treble</source>
+        <translation type="unfinished">Add clef: treble</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add bass clef</source>
+        <translation type="unfinished">Add bass clef</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add clef: bass</source>
+        <translation type="unfinished">Add clef: bass</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move horizontally</source>
+        <translation type="unfinished">Move horizontally</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Go to the next or previous notation element</source>
+        <translation type="unfinished">Go to the next or previous notation element</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Next chord / Shift text right</source>
+        <translation type="unfinished">Next chord / Shift text right</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select next chord / move text right</source>
+        <translation type="unfinished">Select next chord / move text right</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Previous chord / Shift text left</source>
+        <translation type="unfinished">Previous chord / Shift text left</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select previous chord / move text left</source>
+        <translation type="unfinished">Select previous chord / move text left</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Next measure / Shift text right quickly</source>
+        <translation type="unfinished">Next measure / Shift text right quickly</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Go to next measure / move text right quickly</source>
+        <translation type="unfinished">Go to next measure / move text right quickly</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Previous measure / Shift text left quickly</source>
+        <translation type="unfinished">Previous measure / Shift text left quickly</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Go to previous measure / move text left quickly</source>
+        <translation type="unfinished">Go to previous measure / move text left quickly</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move to staff</source>
+        <translation type="unfinished">Move to staff</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move selected note/rest to the staff above or below</source>
+        <translation type="unfinished">Move selected note/rest to the staff above or below</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move chord/rest</source>
+        <translation type="unfinished">Move chord/rest</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move chord/rest left or right</source>
+        <translation type="unfinished">Move chord/rest left or right</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Change leading space</source>
+        <translation type="unfinished">Change leading space</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Change the leading space of the selected notes or rests</source>
+        <translation type="unfinished">Change the leading space of the selected notes or rests</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Increase leading space</source>
+        <translation type="unfinished">Increase leading space</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Increase the leading space of the selected notes or rests</source>
+        <translation type="unfinished">Increase the leading space of the selected notes or rests</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Decrease leading space</source>
+        <translation type="unfinished">Decrease leading space</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Decrease the leading space of the selected notes or rests</source>
+        <translation type="unfinished">Decrease the leading space of the selected notes or rests</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Change pitch</source>
+        <translation type="unfinished">Change pitch</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Change pitch by a chromatic step, a diatonic step, or an octave</source>
+        <translation type="unfinished">Change pitch by a chromatic step, a diatonic step, or an octave</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move measure to system</source>
+        <translation type="unfinished">Move measure to system</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move measure to the previous or next system</source>
+        <translation type="unfinished">Move measure to the previous or next system</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add/remove layout break</source>
+        <translation type="unfinished">Add/remove layout break</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add/remove a system, page, or section break</source>
+        <translation type="unfinished">Add/remove a system, page, or section break</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move system to page</source>
+        <translation type="unfinished">Move system to page</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move system to the previous or next page</source>
+        <translation type="unfinished">Move system to the previous or next page</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Lock all systems and pages</source>
+        <translation type="unfinished">Lock all systems and pages</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Lock all systems and pages in the selection, or in the whole score if nothing is selected</source>
+        <translation type="unfinished">Lock all systems and pages in the selection, or in the whole score if nothing is selected</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Remove all layout breaks and locks</source>
+        <translation type="unfinished">Remove all layout breaks and locks</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Remove all layout breaks and locks from the selection, or from the whole score if nothing is selected</source>
+        <translation type="unfinished">Remove all layout breaks and locks from the selection, or from the whole score if nothing is selected</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Lock/unlock all pages</source>
+        <translation type="unfinished">Lock/unlock all pages</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Change layout stretch</source>
+        <translation type="unfinished">Change layout stretch</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Staff/Part properties…</source>
+        <translation type="unfinished">Staff/Part properties…</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Staff/Part properties</source>
+        <translation type="unfinished">Staff/Part properties</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Manage parts</source>
+        <translation type="unfinished">Manage parts</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Show</source>
+        <translation type="unfinished">Show</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle score display option</source>
+        <translation type="unfinished">Toggle score display option</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Implode or explode</source>
+        <translation type="unfinished">Implode or explode</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Implode or explode the selected staff</source>
+        <translation type="unfinished">Implode or explode the selected staff</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Respell pitches</source>
+        <translation type="unfinished">Respell pitches</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Respell pitches with sharps or flats</source>
+        <translation type="unfinished">Respell pitches with sharps or flats</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Change enharmonic spelling</source>
+        <translation type="unfinished">Change enharmonic spelling</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Transpose by semitone</source>
+        <translation type="unfinished">Transpose by semitone</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Transpose by one semitone</source>
+        <translation type="unfinished">Transpose by one semitone</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Transpose up</source>
+        <translation type="unfinished">Transpose up</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Transpose up a semitone</source>
+        <translation type="unfinished">Transpose up a semitone</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Transpose down</source>
+        <translation type="unfinished">Transpose down</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Transpose down a semitone</source>
+        <translation type="unfinished">Transpose down a semitone</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>&amp;Find / Go to</source>
+        <translation type="unfinished">&amp;Find / Go to</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Find / Go to</source>
+        <translation type="unfinished">Find / Go to</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Diatonic pitch up (keep degree alterations)</source>
+        <translation type="unfinished">Diatonic pitch up (keep degree alterations)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move pitch up diatonically (keep degree alterations)</source>
+        <translation type="unfinished">Move pitch up diatonically (keep degree alterations)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Diatonic pitch down (keep degree alterations)</source>
+        <translation type="unfinished">Diatonic pitch down (keep degree alterations)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Move pitch down diatonically (keep degree alterations)</source>
+        <translation type="unfinished">Move pitch down diatonically (keep degree alterations)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Full measure rest</source>
+        <translation type="unfinished">Full measure rest</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Insert full measure rest</source>
+        <translation type="unfinished">Insert full measure rest</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Toggle multimeasure rests</source>
+        <translation type="unfinished">Toggle multimeasure rests</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle empty staves</source>
+        <translation type="unfinished">Toggle empty staves</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Show/hide empty staves</source>
+        <translation type="unfinished">Show/hide empty staves</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set visible</source>
+        <translation type="unfinished">Set visible</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Make selected element(s) visible</source>
+        <translation type="unfinished">Make selected element(s) visible</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set invisible</source>
+        <translation type="unfinished">Set invisible</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Make selected element(s) invisible</source>
+        <translation type="unfinished">Make selected element(s) invisible</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle automatic placement</source>
+        <translation type="unfinished">Toggle automatic placement</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle automatic placement for the selection or all</source>
+        <translation type="unfinished">Toggle automatic placement for the selection or all</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Toggle automatic placement for selected elements</source>
+        <translation type="unfinished">Toggle automatic placement for selected elements</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="2"/>
+        <source>Toggle automatic placement for entire score</source>
+        <translation type="unfinished">Toggle automatic placement for entire score</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Navigate automation nodes</source>
+        <translation type="unfinished">Navigate automation nodes</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select an automation node relative to the selected one</source>
+        <translation type="unfinished">Select an automation node relative to the selected one</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge automation node</source>
+        <translation type="unfinished">Nudge automation node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node</source>
+        <translation type="unfinished">Nudge the selected automation node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Delete automation node</source>
+        <translation type="unfinished">Delete automation node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Delete the selected automation node and select an adjacent node</source>
+        <translation type="unfinished">Delete the selected automation node and select an adjacent node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Next node</source>
+        <translation type="unfinished">Next node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select next automation node</source>
+        <translation type="unfinished">Select next automation node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Previous node</source>
+        <translation type="unfinished">Previous node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select previous automation node</source>
+        <translation type="unfinished">Select previous automation node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Closest node above</source>
+        <translation type="unfinished">Closest node above</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select the closest automation node on a staff above</source>
+        <translation type="unfinished">Select the closest automation node on a staff above</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Closest node below</source>
+        <translation type="unfinished">Closest node below</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select the closest automation node on a staff below</source>
+        <translation type="unfinished">Select the closest automation node on a staff below</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Closest node top staff</source>
+        <translation type="unfinished">Closest node top staff</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select the closest automation node on the top staff</source>
+        <translation type="unfinished">Select the closest automation node on the top staff</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Closest node bottom staff</source>
+        <translation type="unfinished">Closest node bottom staff</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Select the closest automation node on the bottom staff</source>
+        <translation type="unfinished">Select the closest automation node on the bottom staff</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge node up</source>
+        <translation type="unfinished">Nudge node up</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node up</source>
+        <translation type="unfinished">Nudge the selected automation node up</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge node down</source>
+        <translation type="unfinished">Nudge node down</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node down</source>
+        <translation type="unfinished">Nudge the selected automation node down</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge node up more</source>
+        <translation type="unfinished">Nudge node up more</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node up by a larger amount</source>
+        <translation type="unfinished">Nudge the selected automation node up by a larger amount</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge node down more</source>
+        <translation type="unfinished">Nudge node down more</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node down by a larger amount</source>
+        <translation type="unfinished">Nudge the selected automation node down by a larger amount</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Delete node and select previous</source>
+        <translation type="unfinished">Delete node and select previous</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Delete the selected automation node and select the previous node</source>
+        <translation type="unfinished">Delete the selected automation node and select the previous node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Delete node and select next</source>
+        <translation type="unfinished">Delete node and select next</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Delete the selected automation node and select the next node</source>
+        <translation type="unfinished">Delete the selected automation node and select the next node</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge node left</source>
+        <translation type="unfinished">Nudge node left</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node left</source>
+        <translation type="unfinished">Nudge the selected automation node left</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge node right</source>
+        <translation type="unfinished">Nudge node right</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node right</source>
+        <translation type="unfinished">Nudge the selected automation node right</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge node left more</source>
+        <translation type="unfinished">Nudge node left more</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node left by a larger amount</source>
+        <translation type="unfinished">Nudge the selected automation node left by a larger amount</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge node right more</source>
+        <translation type="unfinished">Nudge node right more</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Nudge the selected automation node right by a larger amount</source>
+        <translation type="unfinished">Nudge the selected automation node right by a larger amount</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add guitar bend</source>
+        <translation type="unfinished">Add guitar bend</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add a guitar bend</source>
+        <translation type="unfinished">Add a guitar bend</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add standard bend</source>
+        <translation type="unfinished">Add standard bend</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add pre-bend</source>
+        <translation type="unfinished">Add pre-bend</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add grace note bend</source>
+        <translation type="unfinished">Add grace note bend</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add slight bend</source>
+        <translation type="unfinished">Add slight bend</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add dive</source>
+        <translation type="unfinished">Add dive</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add pre-dive</source>
+        <translation type="unfinished">Add pre-dive</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add dip</source>
+        <translation type="unfinished">Add dip</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Add scoop</source>
+        <translation type="unfinished">Add scoop</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>String above (TAB)</source>
+        <translation type="unfinished">String above (TAB)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Go to string above (TAB)</source>
+        <translation type="unfinished">Go to string above (TAB)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>String below (TAB)</source>
+        <translation type="unfinished">String below (TAB)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Go to string below (TAB)</source>
+        <translation type="unfinished">Go to string below (TAB)</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Insert/overwrite</source>
+        <translation type="unfinished">Insert/overwrite</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle note input mode: insert/overwrite</source>
+        <translation type="unfinished">Toggle note input mode: insert/overwrite</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Whole note</source>
+        <translation type="unfinished">Whole note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: whole note</source>
+        <translation type="unfinished">Set duration: whole note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Half note</source>
+        <translation type="unfinished">Half note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: half note</source>
+        <translation type="unfinished">Set duration: half note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Quarter note</source>
+        <translation type="unfinished">Quarter note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: quarter note</source>
+        <translation type="unfinished">Set duration: quarter note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Eighth note</source>
+        <translation type="unfinished">Eighth note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: eighth note</source>
+        <translation type="unfinished">Set duration: eighth note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>16th note</source>
+        <translation type="unfinished">16th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: 16th note</source>
+        <translation type="unfinished">Set duration: 16th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>32nd note</source>
+        <translation type="unfinished">32nd note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: 32nd note</source>
+        <translation type="unfinished">Set duration: 32nd note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>64th note</source>
+        <translation type="unfinished">64th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: 64th note</source>
+        <translation type="unfinished">Set duration: 64th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>128th note</source>
+        <translation type="unfinished">128th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: 128th note</source>
+        <translation type="unfinished">Set duration: 128th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>256th note</source>
+        <translation type="unfinished">256th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: 256th note</source>
+        <translation type="unfinished">Set duration: 256th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>512th note</source>
+        <translation type="unfinished">512th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: 512th note</source>
+        <translation type="unfinished">Set duration: 512th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>1024th note</source>
+        <translation type="unfinished">1024th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Set duration: 1024th note</source>
+        <translation type="unfinished">Set duration: 1024th note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Augmentation dot</source>
+        <translation type="unfinished">Augmentation dot</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle duration dot</source>
+        <translation type="unfinished">Toggle duration dot</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Double augmentation dot</source>
+        <translation type="unfinished">Double augmentation dot</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle duration dot: double</source>
+        <translation type="unfinished">Toggle duration dot: double</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Triple augmentation dot</source>
+        <translation type="unfinished">Triple augmentation dot</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle duration dot: triple</source>
+        <translation type="unfinished">Toggle duration dot: triple</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Quadruple augmentation dot</source>
+        <translation type="unfinished">Quadruple augmentation dot</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
+        <source>Toggle duration dot: quadruple</source>
+        <translation type="unfinished">Toggle duration dot: quadruple</translation>
+    </message>
+    <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/noteinputbarmodel.cpp" line="1"/>
         <source>Cross-staff beaming</source>
         <translation type="unfinished">Cross-staff beaming</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/noteinputbarmodel.cpp" line="1"/>
         <source>Tuplet</source>
         <translation type="unfinished">Tuplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>All voices on instrument</source>
         <translation type="unfinished">All voices on instrument</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Use all voices on instrument</source>
         <translation type="unfinished">Use all voices on instrument</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>All voices on staff</source>
         <translation type="unfinished">All voices on staff</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Use all voices on staff</source>
         <translation type="unfinished">Use all voices on staff</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Staff type change</source>
-        <translation type="unfinished">Staff type change</translation>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Add brackets to element</source>
+        <translation type="unfinished">Add brackets to element</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <source>Insert staff type change</source>
         <translation type="unfinished">Insert staff type change</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Standard bend</source>
         <translation type="unfinished">Standard bend</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pre-bend</source>
         <translation type="unfinished">Pre-bend</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Grace note bend</source>
         <translation type="unfinished">Grace note bend</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Slight bend</source>
         <translation type="unfinished">Slight bend</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Dive</source>
         <extracomment>Standard guitar dive, i.e. a movement of the tremolo bar between two pitches</extracomment>
         <translation type="unfinished">Dive</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Pre-dive</source>
         <extracomment>Pre-dive, i.e. a movement of the tremolo bar prepared before picking the note</extracomment>
         <translation type="unfinished">Pre-dive</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Dip</source>
         <extracomment>Dip, i.e. a quick touch of the tremolo bar after the note is picked</extracomment>
         <translation type="unfinished">Dip</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Scoop</source>
         <extracomment>Scoop, i.e. a quick movement of the tremolo bar at the start of the note</extracomment>
         <translation type="unfinished">Scoop</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Add stave sharing change</source>
+        <translation type="unfinished">Add stave sharing change</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Add stave sharing reset</source>
+        <translation type="unfinished">Add stave sharing reset</translation>
+    </message>
+    <message>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Hammer-on/pull-off</source>
         <translation type="unfinished">Hammer-on/pull-off</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Add hammer-on/pull-off</source>
         <translation type="unfinished">Add hammer-on/pull-off</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Automation</source>
         <translation type="unfinished">Automation</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Toggle automation</source>
         <translation type="unfinished">Toggle automation</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show &amp;invisible</source>
         <translation type="unfinished">Show &amp;invisible</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show/hide invisible elements</source>
         <translation type="unfinished">Show/hide invisible elements</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show f&amp;ormatting</source>
         <translation type="unfinished">Show f&amp;ormatting</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show/hide formatting</source>
         <translation type="unfinished">Show/hide formatting</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show &amp;frames</source>
         <translation type="unfinished">Show &amp;frames</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show/hide frames</source>
         <translation type="unfinished">Show/hide frames</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show page &amp;margins</source>
         <translation type="unfinished">Show page &amp;margins</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show/hide page margins</source>
         <translation type="unfinished">Show/hide page margins</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show sound flags</source>
         <translation type="unfinished">Show sound flags</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Show/hide sound flags</source>
         <translation type="unfinished">Show/hide sound flags</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Mark i&amp;rregular measures</source>
         <translation type="unfinished">Mark i&amp;rregular measures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Mark irregular measures</source>
         <translation type="unfinished">Mark irregular measures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show element bounding rectangles</source>
-        <translation type="unfinished">Show element bounding rectangles</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show/hide element bounding rectangles</source>
-        <translation type="unfinished">Show/hide element bounding rectangles</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Color element shapes</source>
         <translation type="unfinished">Color element shapes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Color element shapes</source>
         <translation type="unfinished">Diagnostic: Color element shapes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Show segment shapes</source>
         <translation type="unfinished">Show segment shapes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show/hide segment shapes</source>
-        <translation type="unfinished">Show/hide segment shapes</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Color segment shapes</source>
         <translation type="unfinished">Color segment shapes</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show skylines</source>
-        <translation type="unfinished">Show skylines</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show/hide skylines</source>
-        <translation type="unfinished">Show/hide skylines</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show system bounding rectangles</source>
-        <translation type="unfinished">Show system bounding rectangles</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show/hide system bounding rectangles</source>
-        <translation type="unfinished">Show/hide system bounding rectangles</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Show element masks</source>
         <translation type="unfinished">Show element masks</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show/hide element masks</source>
-        <translation type="unfinished">Show/hide element masks</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show line-attach points</source>
-        <translation type="unfinished">Show line-attach points</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
-        <source>Show/hide line-attach points</source>
-        <translation type="unfinished">Show/hide line-attach points</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Mark empty staff visibility overrides</source>
-        <translation type="unfinished">Mark empty staff visibility overrides</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Mark corrupted measures</source>
         <translation type="unfinished">Mark corrupted measures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Diagnostic: Mark corrupted measures</source>
         <translation type="unfinished">Diagnostic: Mark corrupted measures</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
+        <location filename="src/notation/internal/notationcommandsregister.cpp" line="1"/>
         <source>Show gap rests</source>
         <translation type="unfinished">Show gap rests</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="2"/>
-        <source>Show both origin and combined staves</source>
-        <translation type="unfinished">Show both origin and combined staves</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationcommandsregister.cpp" line="1"/>
-        <location filename="src/notationscene/internal/notationuiactions.cpp" line="1"/>
+        <location filename="src/notation/notationcommands.h" line="1"/>
         <source>Check for score corruptions</source>
         <translation type="unfinished">Check for score corruptions</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>&amp;Master palette…</source>
-        <translation type="unfinished">&amp;Master palette…</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Open master palette</source>
-        <translation type="unfinished">Open master palette</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Palette search</source>
-        <translation type="unfinished">Palette search</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Search palettes</source>
-        <translation type="unfinished">Search palettes</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Time signature properties…</source>
-        <translation type="unfinished">Time signature properties…</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Time signature properties</source>
-        <translation type="unfinished">Time signature properties</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Customize kit…</source>
-        <translation type="unfinished">Customize kit…</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Customize kit</source>
-        <translation type="unfinished">Customize kit</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="2"/>
-        <source>Apply current palette element</source>
-        <translation type="unfinished">Apply current palette element</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Insert special characters…</source>
-        <translation type="unfinished">Insert special characters…</translation>
-    </message>
-    <message>
-        <location filename="src/palette/internal/paletteuiactions.cpp" line="1"/>
-        <source>Insert special characters</source>
-        <translation type="unfinished">Insert special characters</translation>
     </message>
     <message>
         <location filename="src/playback/qml/MuseScore/Playback/playbacktoolbarmodel.cpp" line="1"/>
@@ -10038,362 +9704,37 @@ followed by dashes</translation>
         <translation type="unfinished">Playback settings</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>&amp;Open…</source>
-        <translation type="unfinished">&amp;Open…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Open</source>
-        <translation type="unfinished">Open</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>&amp;New…</source>
-        <translation type="unfinished">&amp;New…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>New</source>
-        <translation type="unfinished">New</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>&amp;Close</source>
-        <translation type="unfinished">&amp;Close</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Close</source>
-        <translation type="unfinished">Close</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>&amp;Save</source>
-        <translation type="unfinished">&amp;Save</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save</source>
-        <translation type="unfinished">Save</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save &amp;as…</source>
-        <translation type="unfinished">Save &amp;as…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save as</source>
-        <translation type="unfinished">Save as</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save a &amp;copy…</source>
-        <translation type="unfinished">Save a &amp;copy…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save a copy</source>
-        <translation type="unfinished">Save a copy</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save &amp;selection…</source>
-        <translation type="unfinished">Save &amp;selection…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save selection</source>
-        <translation type="unfinished">Save selection</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save to clo&amp;ud…</source>
-        <translation type="unfinished">Save to clo&amp;ud…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Save to cloud</source>
-        <translation type="unfinished">Save to cloud</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Publish to &amp;MuseScore.com…</source>
-        <translation type="unfinished">Publish to &amp;MuseScore.com…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Publish to MuseScore.com</source>
-        <translation type="unfinished">Publish to MuseScore.com</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Share on &amp;Audio.com…</source>
-        <translation type="unfinished">Share on &amp;Audio.com…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Share on Audio.com</source>
-        <translation type="unfinished">Share on Audio.com</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>&amp;Export…</source>
-        <translation type="unfinished">&amp;Export…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Export</source>
-        <translation type="unfinished">Export</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Import P&amp;DF…</source>
-        <translation type="unfinished">Import P&amp;DF…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Import PDF</source>
-        <translation type="unfinished">Import PDF</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Import A&amp;udio to Score…</source>
-        <translation type="unfinished">Import A&amp;udio to Score…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Import Audio to Score</source>
-        <translation type="unfinished">Import Audio to Score</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Project propert&amp;ies…</source>
-        <translation type="unfinished">Project propert&amp;ies…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Project properties</source>
-        <translation type="unfinished">Project properties</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>&amp;Print…</source>
-        <translation type="unfinished">&amp;Print…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Print</source>
-        <translation type="unfinished">Print</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>&amp;Clear list of recent files</source>
-        <translation type="unfinished">&amp;Clear list of recent files</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectuiactions.cpp" line="1"/>
-        <source>Clear list of recent files</source>
-        <translation type="unfinished">Clear list of recent files</translation>
-    </message>
-    <message>
-        <location filename="src/web/appshell/internal/applicationuiactions.cpp" line="1"/>
-        <source>Se&amp;lection filter</source>
-        <translation type="unfinished">Se&amp;lection filter</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="2"/>
-        <source>Play</source>
-        <translation type="unfinished">Play</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="2"/>
-        <source>Play from selection</source>
-        <translation type="unfinished">Play from selection</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Pause</source>
-        <translation type="unfinished">Pause</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Pause playback</source>
-        <translation type="unfinished">Pause playback</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Pause and select</source>
-        <translation type="unfinished">Pause and select</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Pause and select playback position</source>
-        <translation type="unfinished">Pause and select playback position</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Stop</source>
-        <translation type="unfinished">Stop</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Stop playback</source>
-        <translation type="unfinished">Stop playback</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="2"/>
-        <source>Rewind</source>
-        <translation type="unfinished">Rewind</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Loop playback</source>
-        <translation type="unfinished">Loop playback</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Toggle ‘Loop playback’</source>
-        <translation type="unfinished">Toggle ‘Loop playback’</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Metronome</source>
-        <translation type="unfinished">Metronome</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Toggle metronome playback</source>
-        <translation type="unfinished">Toggle metronome playback</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Playback setup</source>
-        <translation type="unfinished">Playback setup</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Open playback setup dialog</source>
-        <translation type="unfinished">Open playback setup dialog</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Enable MIDI input</source>
-        <translation type="unfinished">Enable MIDI input</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Toggle MIDI input</source>
-        <translation type="unfinished">Toggle MIDI input</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Written pitch</source>
-        <translation type="unfinished">Written pitch</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Input written pitch</source>
-        <translation type="unfinished">Input written pitch</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Sounding pitch</source>
-        <translation type="unfinished">Sounding pitch</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Input sounding pitch</source>
-        <translation type="unfinished">Input sounding pitch</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="2"/>
-        <source>Play repeats</source>
-        <translation type="unfinished">Play repeats</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="2"/>
-        <source>Play chord symbols</source>
-        <translation type="unfinished">Play chord symbols</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Hear playback when editing</source>
-        <translation type="unfinished">Hear playback when editing</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Toggle hear playback when editing</source>
-        <translation type="unfinished">Toggle hear playback when editing</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Pan score automatically</source>
-        <translation type="unfinished">Pan score automatically</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Pan score automatically during playback</source>
-        <translation type="unfinished">Pan score automatically during playback</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="2"/>
-        <source>Enable count-in when playing</source>
-        <translation type="unfinished">Enable count-in when playing</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="2"/>
-        <source>Set loop marker left</source>
-        <translation type="unfinished">Set loop marker left</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="2"/>
-        <source>Set loop marker right</source>
-        <translation type="unfinished">Set loop marker right</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Reload playback cache</source>
-        <translation type="unfinished">Reload playback cache</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackuiactions.cpp" line="1"/>
-        <source>Clear online sounds cache for this score</source>
-        <translation type="unfinished">Clear online sounds cache for this score</translation>
-    </message>
-    <message>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>About MuseScore Studio</source>
         <translation type="unfinished">About MuseScore Studio</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>About Qt</source>
         <translation type="unfinished">About Qt</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>About MusicXML</source>
         <translation type="unfinished">About MusicXML</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Ask for help</source>
         <translation type="unfinished">Ask for help</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Accessibility statement</source>
         <translation type="unfinished">Accessibility statement</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Manage &amp;extensions</source>
         <translation type="unfinished">Manage &amp;extensions</translation>
     </message>
     <message>
-        <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
+        <location filename="src/appshell/appshellcommands.h" line="1"/>
         <source>Manage extensions</source>
         <translation type="unfinished">Manage extensions</translation>
     </message>
@@ -10444,53 +9785,61 @@ followed by dashes</translation>
         <translation type="unfinished">All</translation>
     </message>
     <message>
-        <location filename="src/appshell/qml/MuseScore/AppShell/MainToolBar.qml" line="1"/>
-        <location filename="src/appshell/qml/MuseScore/AppShell/WindowContent.qml" line="1"/>
+        <location filename="src/appshell/qml/MuseScore/AppShell/WindowContent.qml" line="2"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/platform/web/Main.qml" line="2"/>
         <source>Main toolbar</source>
         <translation type="unfinished">Main toolbar</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
+        <location filename="src/appshell/qml/MuseScore/AppShell/NotationReviewPage/NotationReviewPage.qml" line="1"/>
         <location filename="src/appshell/qml/MuseScore/AppShell/PublishPage/PublishPage.qml" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
         <source>Notation toolbar</source>
         <translation type="unfinished">Notation toolbar</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
+        <location filename="src/appshell/qml/MuseScore/AppShell/NotationReviewPage/NotationReviewPage.qml" line="1"/>
         <location filename="src/appshell/qml/MuseScore/AppShell/PublishPage/PublishPage.qml" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
         <source>Playback controls</source>
         <translation type="unfinished">Playback controls</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
+        <location filename="src/appshell/qml/MuseScore/AppShell/NotationReviewPage/NotationReviewPage.qml" line="1"/>
         <source>Extensions toolbar</source>
         <translation type="unfinished">Extensions toolbar</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
+        <location filename="src/appshell/qml/MuseScore/AppShell/NotationReviewPage/NotationReviewPage.qml" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
         <source>Undo/redo</source>
         <translation type="unfinished">Undo/redo</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
         <source>Note input</source>
         <translation type="unfinished">Note input</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
-        <location filename="src/web/appshell/qml/NotationFrame.qml" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
         <source>Palettes</source>
         <translation type="unfinished">Palettes</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
-        <location filename="src/web/appshell/qml/NotationFrame.qml" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
         <source>Layout</source>
         <translation type="unfinished">Layout</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
-        <location filename="src/web/appshell/qml/NotationFrame.qml" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="1"/>
         <source>Properties</source>
         <translation type="unfinished">Properties</translation>
     </message>
@@ -10521,13 +9870,13 @@ followed by dashes</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/platform/AppMenuBar.qml" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/AppMenuBar.qml" line="1"/>
         <source>Application menu</source>
         <translation type="unfinished">Application menu</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/platform/win/AppTitleBar.qml" line="1"/>
         <location filename="src/appshell/qml/MuseScore/AppShell/mainwindowtitleprovider.cpp" line="1"/>
-        <location filename="src/web/appshell/view/mainwindowtitleprovider.cpp" line="1"/>
         <source>MuseScore Studio</source>
         <translation type="unfinished">MuseScore Studio</translation>
     </message>
@@ -10602,6 +9951,7 @@ This action will not delete any of your scores.</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/maintoolbarmodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/maintoolbarmodel.cpp" line="1"/>
         <source>Score</source>
         <translation type="unfinished">Score</translation>
     </message>
@@ -10612,6 +9962,7 @@ This action will not delete any of your scores.</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/maintoolbarmodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/maintoolbarmodel.cpp" line="1"/>
         <source>DevTools</source>
         <translation type="unfinished">DevTools</translation>
     </message>
@@ -10664,13 +10015,18 @@ This action cannot be undone.</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="1"/>
-        <source>Version:</source>
-        <translation type="unfinished">Version:</translation>
+        <source>Version: %1</source>
+        <translation type="unfinished">Version: %1</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="1"/>
-        <source>Revision:</source>
-        <translation type="unfinished">Revision:</translation>
+        <source>Revision: %1</source>
+        <translation type="unfinished">Revision: %1</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="1"/>
+        <source>Build date: %1</source>
+        <translation type="unfinished">Build date: %1</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="1"/>
@@ -10797,8 +10153,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="1"/>
-        <source>If you choose to cancel, then be sure to check out our free MuseSounds playback libraries on &lt;a href=&quot;%1&quot;&gt;MuseHub.com&lt;/a&gt;.</source>
-        <translation type="unfinished">If you choose to cancel, then be sure to check out our free MuseSounds playback libraries on &lt;a href=&quot;%1&quot;&gt;MuseHub.com&lt;/a&gt;.</translation>
+        <source>If you choose to cancel, then be sure to check out our free MuseSounds playback libraries on MuseHub.</source>
+        <translation type="unfinished">If you choose to cancel, then be sure to check out our free MuseSounds playback libraries on MuseHub.</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="1"/>
@@ -10815,54 +10171,55 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     <name>appshell/menu/add</name>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Notes</source>
         <translation type="unfinished">&amp;Notes</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Intervals</source>
         <translation type="unfinished">&amp;Intervals</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>T&amp;uplets</source>
         <translation type="unfinished">T&amp;uplets</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Measures</source>
         <translation type="unfinished">&amp;Measures</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Frames</source>
         <translation type="unfinished">&amp;Frames</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Text</source>
         <translation type="unfinished">&amp;Text</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Lines</source>
         <translation type="unfinished">&amp;Lines</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Chords and fretboard diagrams</source>
         <translation type="unfinished">&amp;Chords and fretboard diagrams</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Add</source>
         <translation type="unfinished">&amp;Add</translation>
     </message>
@@ -10871,6 +10228,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     <name>appshell/menu/add/chordandfret</name>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>Fretboard diagram legend</source>
         <translation type="unfinished">Fretboard diagram legend</translation>
     </message>
@@ -10899,6 +10257,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Engraving</source>
         <translation type="unfinished">&amp;Engraving</translation>
     </message>
@@ -10914,17 +10273,12 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <source>&amp;VST</source>
-        <translation type="unfinished">&amp;VST</translation>
-    </message>
-    <message>
-        <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Audio</source>
         <translation type="unfinished">&amp;Audio</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Diagnostics</source>
         <translation type="unfinished">&amp;Diagnostics</translation>
     </message>
@@ -10933,7 +10287,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     <name>appshell/menu/edit</name>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Edit</source>
         <translation type="unfinished">&amp;Edit</translation>
     </message>
@@ -10957,7 +10311,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;File</source>
         <translation type="unfinished">&amp;File</translation>
     </message>
@@ -10966,13 +10320,13 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     <name>appshell/menu/format</name>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>Str&amp;etch</source>
         <translation type="unfinished">Str&amp;etch</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>F&amp;ormat</source>
         <translation type="unfinished">F&amp;ormat</translation>
     </message>
@@ -10997,24 +10351,25 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     <name>appshell/menu/tools</name>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Voices</source>
         <translation type="unfinished">&amp;Voices</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Measures</source>
         <translation type="unfinished">&amp;Measures</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>Enharmonic spelling</source>
         <translation type="unfinished">Enharmonic spelling</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Tools</source>
         <translation type="unfinished">&amp;Tools</translation>
     </message>
@@ -11023,25 +10378,23 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     <name>appshell/menu/view</name>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
         <source>&amp;Toolbars</source>
         <translation type="unfinished">&amp;Toolbars</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
         <source>W&amp;orkspaces</source>
         <translation type="unfinished">W&amp;orkspaces</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;Show</source>
         <translation type="unfinished">&amp;Show</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>&amp;View</source>
         <translation type="unfinished">&amp;View</translation>
     </message>
@@ -11128,18 +10481,18 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
-        <source>Install our free MuseSounds libraries</source>
-        <translation type="unfinished">Install our free MuseSounds libraries</translation>
+        <source>Install free MuseSounds libraries</source>
+        <translation type="unfinished">Install free MuseSounds libraries</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
-        <source>Explore our collection of realistic sample libraries, including solo instruments, marching percussion, and full orchestra - available for free on MuseHub.</source>
-        <translation type="unfinished">Explore our collection of realistic sample libraries, including solo instruments, marching percussion, and full orchestra - available for free on MuseHub.</translation>
+        <source>Upgrade your sounds with realistic sample libraries, including solo instruments, marching percussion, and full orchestra — available for free on MuseHub.</source>
+        <translation type="unfinished">Upgrade your sounds with realistic sample libraries, including solo instruments, marching percussion, and full orchestra — available for free on MuseHub.</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
-        <source>Get it on MuseHub</source>
-        <translation type="unfinished">Get it on MuseHub</translation>
+        <source>Download FREE</source>
+        <translation type="unfinished">Download FREE</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
@@ -11241,6 +10594,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/engraving/accessibility/accessibleroot.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
         <source>Staff %1</source>
         <translation type="unfinished">Staff %1</translation>
     </message>
@@ -11332,47 +10686,53 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">&lt;b&gt;Voice too long&lt;/b&gt;: %1, measure %2, staff %3, voice %4. Found: %5. Expected: %6.</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/check.cpp" line="1"/>
+        <source>&lt;b&gt;Element outside measure&lt;/b&gt;: %1, measure %2, staff %3. Found at: %4. Expected between 0 and %5.</source>
+        <extracomment>%1 describes in which score the corruption is (either `Full score` or `&quot;[part name]&quot; part score`)</extracomment>
+        <translation type="unfinished">&lt;b&gt;Element outside measure&lt;/b&gt;: %1, measure %2, staff %3. Found at: %4. Expected between 0 and %5.</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>Duplet</source>
         <translation type="unfinished">Duplet</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>Triplet</source>
         <translation type="unfinished">Triplet</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>Quadruplet</source>
         <translation type="unfinished">Quadruplet</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>Quintuplet</source>
         <translation type="unfinished">Quintuplet</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>Sextuplet</source>
         <translation type="unfinished">Sextuplet</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>Septuplet</source>
         <translation type="unfinished">Septuplet</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>Octuplet</source>
         <translation type="unfinished">Octuplet</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>Nonuplet</source>
         <translation type="unfinished">Nonuplet</translation>
     </message>
     <message>
-        <location filename="src/engraving/dom/chordrest.cpp" line="1"/>
+        <location filename="src/engraving/dom/tuplet.cpp" line="1"/>
         <source>%1 note tuplet</source>
         <extracomment>%1 is tuplet ratio numerator (i.e. the number of notes in the tuplet)</extracomment>
         <translation type="unfinished">%1 note tuplet</translation>
@@ -11632,12 +10992,12 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">too high for amateurs</translation>
     </message>
     <message>
-        <location filename="src/engraving/editing/noteinput.cpp" line="1"/>
+        <location filename="src/notation/notationerrors.h" line="1"/>
         <source>Note input will remove measure repeat</source>
         <translation type="unfinished">Note input will remove measure repeat</translation>
     </message>
     <message>
-        <location filename="src/engraving/editing/noteinput.cpp" line="1"/>
+        <location filename="src/notation/notationerrors.h" line="1"/>
         <source>This measure contains a measure repeat. If you enter notes here, it will be deleted. Do you want to continue?</source>
         <translation type="unfinished">This measure contains a measure repeat. If you enter notes here, it will be deleted. Do you want to continue?</translation>
     </message>
@@ -11796,19 +11156,14 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Toggle partial tie</translation>
     </message>
     <message>
-        <location filename="src/engraving/editing/editmeasurerepeat.cpp" line="1"/>
+        <location filename="src/notation/notationerrors.h" line="1"/>
         <source>Current contents of measures will be replaced</source>
         <translation type="unfinished">Current contents of measures will be replaced</translation>
     </message>
     <message>
-        <location filename="src/engraving/editing/editmeasurerepeat.cpp" line="1"/>
+        <location filename="src/notation/notationerrors.h" line="1"/>
         <source>Continue with inserting measure repeat?</source>
         <translation type="unfinished">Continue with inserting measure repeat?</translation>
-    </message>
-    <message>
-        <location filename="src/engraving/editing/edit.cpp" line="1"/>
-        <source>Cannot create tuplet with ratio %1 for duration %2</source>
-        <translation type="unfinished">Cannot create tuplet with ratio %1 for duration %2</translation>
     </message>
     <message>
         <location filename="src/engraving/editing/edit.cpp" line="2"/>
@@ -11934,7 +11289,7 @@ Fret %1 on strings %2</translation>
         <location filename="src/engraving/rw/read400/measurerw.cpp" line="1"/>
         <location filename="src/engraving/rw/read410/measureread.cpp" line="1"/>
         <location filename="src/engraving/rw/read460/measureread.cpp" line="1"/>
-        <location filename="src/engraving/rw/read500/measureread.cpp" line="1"/>
+        <location filename="src/engraving/rw/read480/measureread.cpp" line="1"/>
         <source>MSCX error at byte offset %1: invalid measure length: %2</source>
         <translation type="unfinished">MSCX error at byte offset %1: invalid measure length: %2</translation>
     </message>
@@ -12804,6 +12159,22 @@ Fret %1 on strings %2</translation>
     </message>
     <message numerus="yes">
         <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>stave sharing change(s)</source>
+        <translation type="unfinished">
+            <numerusform>stave sharing change(s)</numerusform>
+            <numerusform>stave sharing change(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Stave sharing change(s)</source>
+        <translation type="unfinished">
+            <numerusform>Stave sharing change(s)</numerusform>
+            <numerusform>Stave sharing change(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <source>stave sharing label(s)</source>
         <translation type="unfinished">
             <numerusform>stave sharing label(s)</numerusform>
@@ -13168,6 +12539,22 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">
             <numerusform>Vibrato segment(s)</numerusform>
             <numerusform>Vibrato segment(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>box line segment(s)</source>
+        <translation type="unfinished">
+            <numerusform>box line segment(s)</numerusform>
+            <numerusform>box line segment(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Box line segment(s)</source>
+        <translation type="unfinished">
+            <numerusform>Box line segment(s)</numerusform>
+            <numerusform>Box line segment(s)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -13748,6 +13135,22 @@ Fret %1 on strings %2</translation>
     </message>
     <message numerus="yes">
         <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>box line(s)</source>
+        <translation type="unfinished">
+            <numerusform>box line(s)</numerusform>
+            <numerusform>box line(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Box line(s)</source>
+        <translation type="unfinished">
+            <numerusform>Box line(s)</numerusform>
+            <numerusform>Box line(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <source>palm mute(s)</source>
         <translation type="unfinished">
             <numerusform>palm mute(s)</numerusform>
@@ -14308,6 +13711,26 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>jianpu octave dot</source>
+        <translation type="unfinished">jianpu octave dot</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Jianpu octave dot</source>
+        <translation type="unfinished">Jianpu octave dot</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>jianpu duration line</source>
+        <translation type="unfinished">jianpu duration line</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Jianpu duration line</source>
+        <translation type="unfinished">Jianpu duration line</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <source>x%1</source>
         <translation type="unfinished">x%1</translation>
     </message>
@@ -14342,9 +13765,19 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Voice</translation>
     </message>
     <message>
-        <location filename="src/engraving/types/typesconv.cpp" line="4"/>
+        <location filename="src/engraving/types/typesconv.cpp" line="5"/>
         <source>Auto</source>
         <translation type="unfinished">Auto</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Short</source>
+        <translation type="unfinished">Short</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Hide</source>
+        <translation type="unfinished">Hide</translation>
     </message>
     <message>
         <location filename="src/engraving/types/typesconv.cpp" line="4"/>
@@ -14590,6 +14023,11 @@ Fret %1 on strings %2</translation>
         <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <source>Harp pedal text diagram</source>
         <translation type="unfinished">Harp pedal text diagram</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Jianpu number</source>
+        <translation type="unfinished">Jianpu number</translation>
     </message>
     <message>
         <location filename="src/engraving/types/typesconv.cpp" line="1"/>
@@ -15181,6 +14619,7 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Normal</translation>
     </message>
     <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <location filename="src/notationscene/widgets/editstyle.cpp" line="1"/>
         <source>Long</source>
         <translation type="unfinished">Long</translation>
@@ -15216,6 +14655,11 @@ Fret %1 on strings %2</translation>
         <source>in</source>
         <extracomment>For instrument transposition, e.g. Horn in F</extracomment>
         <translation type="unfinished">in</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/stavesharingchange.cpp" line="1"/>
+        <source>Stave sharing reset</source>
+        <translation type="unfinished">Stave sharing reset</translation>
     </message>
 </context>
 <context>
@@ -17518,6 +16962,21 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>Jianpu numbering</source>
+        <translation type="unfinished">Jianpu numbering</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>Jianpu tonal center</source>
+        <translation type="unfinished">Jianpu tonal center</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>Jianpu tonic mode</source>
+        <translation type="unfinished">Jianpu tonic mode</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
         <source>line type</source>
         <translation type="unfinished">line type</translation>
     </message>
@@ -18288,6 +17747,11 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>vertical offset of measure repeat number</source>
+        <translation type="unfinished">vertical offset of measure repeat number</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
         <source>repeat count</source>
         <translation type="unfinished">repeat count</translation>
     </message>
@@ -18313,13 +17777,13 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
-        <source>left shoulder offset</source>
-        <translation type="unfinished">left shoulder offset</translation>
+        <source>first control point offset</source>
+        <translation type="unfinished">first control point offset</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
-        <source>right shoulder offset</source>
-        <translation type="unfinished">right shoulder offset</translation>
+        <source>second control point offset</source>
+        <translation type="unfinished">second control point offset</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
@@ -18560,6 +18024,11 @@ Fret %1 on strings %2</translation>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
         <source>generating key signature</source>
         <translation type="unfinished">generating key signature</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>instrument label visibility</source>
+        <translation type="unfinished">instrument label visibility</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
@@ -18908,6 +18377,16 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>box line height</source>
+        <translation type="unfinished">box line height</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>center on staff</source>
+        <translation type="unfinished">center on staff</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
         <source>note-anchored line placement</source>
         <translation type="unfinished">note-anchored line placement</translation>
     </message>
@@ -19015,11 +18494,6 @@ Fret %1 on strings %2</translation>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
         <source>clef to barline position</source>
         <translation type="unfinished">clef to barline position</translation>
-    </message>
-    <message>
-        <location filename="src/engraving/dom/property.cpp" line="1"/>
-        <source>is header</source>
-        <translation type="unfinished">is header</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
@@ -19173,11 +18647,6 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
-        <source>path</source>
-        <translation type="unfinished">path</translation>
-    </message>
-    <message>
-        <location filename="src/engraving/dom/property.cpp" line="1"/>
         <source>prefer sharps or flats</source>
         <translation type="unfinished">prefer sharps or flats</translation>
     </message>
@@ -19185,6 +18654,11 @@ Fret %1 on strings %2</translation>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
         <source>playing technique type</source>
         <translation type="unfinished">playing technique type</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>fermata type</source>
+        <translation type="unfinished">fermata type</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
@@ -19243,8 +18717,13 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
-        <source>mask slur/tie</source>
-        <translation type="unfinished">mask slur/tie</translation>
+        <source>mask slur/tie over clefs, key and time signatures</source>
+        <translation type="unfinished">mask slur/tie over clefs, key and time signatures</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/dom/property.cpp" line="1"/>
+        <source>mask slur/tie over measure numbers</source>
+        <translation type="unfinished">mask slur/tie over measure numbers</translation>
     </message>
     <message>
         <location filename="src/engraving/dom/property.cpp" line="1"/>
@@ -19443,6 +18922,11 @@ Fret %1 on strings %2</translation>
         <source>Tablature</source>
         <translation type="unfinished">Tablature</translation>
     </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Jianpu</source>
+        <translation type="unfinished">Jianpu</translation>
+    </message>
 </context>
 <context>
     <name>engraving/stafftypes</name>
@@ -19580,6 +19064,11 @@ Fret %1 on strings %2</translation>
         <location filename="src/engraving/types/typesconv.cpp" line="1"/>
         <source>Tab. 10-str. simple</source>
         <translation type="unfinished">Tab. 10-str. simple</translation>
+    </message>
+    <message>
+        <location filename="src/engraving/types/typesconv.cpp" line="1"/>
+        <source>Jianpu</source>
+        <translation type="unfinished">Jianpu</translation>
     </message>
 </context>
 <context>
@@ -21992,23 +21481,26 @@ Fret %1 on strings %2</translation>
 <context>
     <name>global</name>
     <message>
-        <location filename="src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="1"/>
         <location filename="src/appshell/qml/MuseScore/AppShell/WelcomeDialog.qml" line="1"/>
         <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/InstrumentsDialog.qml" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/SelectMeasuresCountDialog.qml" line="1"/>
         <location filename="src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/AudioGenerationSettingsDialog.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="1"/>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
         <source>OK</source>
         <translation type="unfinished">OK</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/FirstLaunchSetupDialog.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ConvertButtonBox.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="1"/>
         <source>Back</source>
         <translation type="unfinished">Back</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/FirstLaunchSetupDialog.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/LinkPastePanel.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="1"/>
         <source>Next</source>
         <translation type="unfinished">Next</translation>
@@ -22016,6 +21508,8 @@ Fret %1 on strings %2</translation>
     <message>
         <location filename="src/musesounds/qml/MuseScore/MuseSounds/MuseSoundsPage.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/CloudScoresView.qml" line="1"/>
+        <location filename="src/project/internal/deletecloudscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/deletecloudscorescenario_tests.cpp" line="1"/>
         <source>Please check your internet connection or try again later.</source>
         <translation type="unfinished">Please check your internet connection or try again later.</translation>
     </message>
@@ -22029,11 +21523,16 @@ Fret %1 on strings %2</translation>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/CloudScoresListView.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/RecentScoresView.qml" line="1"/>
+        <location filename="src/appshell/qml/MuseScore/AppShell/aboutmodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/Properties/projectpropertiesmodel.cpp" line="1"/>
         <source>Unknown</source>
         <translation type="unfinished">Unknown</translation>
     </message>
     <message>
         <location filename="src/palette/qml/MuseScore/Palette/internal/CreateCustomPalettePopup.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ConvertButtonBox.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreListItem.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreProcessingPlaceholder.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="1"/>
         <location filename="src/project/internal/saveprojectscenario.cpp" line="3"/>
         <source>Cancel</source>
@@ -22053,6 +21552,7 @@ Fret %1 on strings %2</translation>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/internal/NotationSwitchButton.qml" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/internal/PartsBottomPanel.qml" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/PartsDialog.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/ProjectUploadedDialog.qml" line="1"/>
         <source>Close</source>
         <translation type="unfinished">Close</translation>
@@ -22070,12 +21570,14 @@ Fret %1 on strings %2</translation>
         <translation type="unfinished">Off</translation>
     </message>
     <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreDelegate.qml" line="1"/>
         <location filename="src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="1"/>
         <source>Collapse</source>
         <extracomment>Collapse a tree item</extracomment>
         <translation type="unfinished">Collapse</translation>
     </message>
     <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreDelegate.qml" line="1"/>
         <location filename="src/palette/qml/MuseScore/Palette/internal/TreePaletteHeader.qml" line="1"/>
         <source>Expand</source>
         <extracomment>Expand a tree item</extracomment>
@@ -22104,6 +21606,7 @@ Fret %1 on strings %2</translation>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/frames/internal/FretFrameGapsSection.qml" line="2"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/frames/internal/VerticalGapsSection.qml" line="4"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/images/ImageSettings.qml" line="2"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/BoxLineSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/internal/HooksAndArrowsSection.qml" line="7"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/internal/HooksSection.qml" line="2"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/internal/LineStyleSection.qml" line="1"/>
@@ -22362,6 +21865,8 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/playback/qml/MuseScore/Playback/internal/AudioProcessingProgressBar.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreListItem.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreProcessingPlaceholder.qml" line="1"/>
         <source>Processing…</source>
         <translation type="unfinished">Processing…</translation>
     </message>
@@ -22397,6 +21902,7 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/AskSaveLocationTypeDialog.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="1"/>
         <source>Don’t show again</source>
         <translation type="unfinished">Don’t show again</translation>
     </message>
@@ -22439,6 +21945,53 @@ Fret %1 on strings %2</translation>
         <source>Show more…</source>
         <translation type="unfinished">Show more…</translation>
     </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/FileItem.qml" line="1"/>
+        <source>Remove</source>
+        <translation type="unfinished">Remove</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="1"/>
+        <source>Move up</source>
+        <translation type="unfinished">Move up</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="1"/>
+        <source>Move down</source>
+        <translation type="unfinished">Move down</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="1"/>
+        <source>Select more</source>
+        <translation type="unfinished">Select more</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/SelectFilePage.qml" line="1"/>
+        <source>Select</source>
+        <translation type="unfinished">Select</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreListItem.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreProcessingPlaceholder.qml" line="1"/>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="2"/>
+        <source>Retry</source>
+        <translation type="unfinished">Retry</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <source>Proceed</source>
+        <translation type="unfinished">Proceed</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="3"/>
+        <source>Dismiss</source>
+        <translation type="unfinished">Dismiss</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/DeleteCloudScoreDialog.qml" line="1"/>
+        <source>Go back</source>
+        <translation type="unfinished">Go back</translation>
+    </message>
 </context>
 <context>
     <name>iex_audio</name>
@@ -22446,19 +21999,6 @@ Fret %1 on strings %2</translation>
         <location filename="src/importexport/audioexport/internal/abstractaudiowriter.cpp" line="1"/>
         <source>Processing online sounds…</source>
         <translation type="unfinished">Processing online sounds…</translation>
-    </message>
-</context>
-<context>
-    <name>iex_capella</name>
-    <message>
-        <location filename="src/importexport/capella/internal/capella.cpp" line="1"/>
-        <source>Import Capella</source>
-        <translation type="unfinished">Import Capella</translation>
-    </message>
-    <message>
-        <location filename="src/importexport/capella/internal/capella.cpp" line="1"/>
-        <source>Import failed: %1</source>
-        <translation type="unfinished">Import failed: %1</translation>
     </message>
 </context>
 <context>
@@ -22482,33 +22022,7 @@ Fret %1 on strings %2</translation>
     </message>
 </context>
 <context>
-    <name>iex_mei</name>
-    <message numerus="yes">
-        <location filename="src/importexport/mei/internal/meireader.cpp" line="1"/>
-        <source>%Ln problem(s) occurred and the import may be incomplete.</source>
-        <translation type="unfinished">
-            <numerusform>%Ln problem(s) occurred and the import may be incomplete.</numerusform>
-            <numerusform>%Ln problem(s) occurred and the import may be incomplete.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="src/importexport/mei/internal/meireader.cpp" line="1"/>
-        <source>Do you want to try to load this MEI file anyway?</source>
-        <translation type="unfinished">Do you want to try to load this MEI file anyway?</translation>
-    </message>
-</context>
-<context>
     <name>iex_midi</name>
-    <message>
-        <location filename="src/importexport/midi/internal/midiimport/importmidi.cpp" line="1"/>
-        <source>Import MIDI</source>
-        <translation type="unfinished">Import MIDI</translation>
-    </message>
-    <message>
-        <location filename="src/importexport/midi/internal/midiimport/importmidi.cpp" line="1"/>
-        <source>Import failed: %1</source>
-        <translation type="unfinished">Import failed: %1</translation>
-    </message>
     <message>
         <location filename="src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="1"/>
         <source>Import</source>
@@ -22716,20 +22230,6 @@ pickup measure</translation>
 <context>
     <name>iex_musicxml</name>
     <message>
-        <location filename="src/importexport/musicxml/internal/import/importmusicxml.cpp" line="1"/>
-        <location filename="src/importexport/musicxml/internal/import/musicxmlvalidation.cpp" line="1"/>
-        <source>Do you want to try to load this file anyway?</source>
-        <translation type="unfinished">Do you want to try to load this file anyway?</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="src/importexport/musicxml/internal/import/importmusicxml.cpp" line="1"/>
-        <source>%Ln error(s) found, import may be incomplete.</source>
-        <translation type="unfinished">
-            <numerusform>%Ln error(s) found, import may be incomplete.</numerusform>
-            <numerusform>%Ln error(s) found, import may be incomplete.</numerusform>
-        </translation>
-    </message>
-    <message>
         <location filename="src/importexport/musicxml/internal/import/musicxmlvalidation.cpp" line="1"/>
         <source>Debug message:</source>
         <translation type="unfinished">Debug message:</translation>
@@ -22753,11 +22253,6 @@ pickup measure</translation>
         <location filename="src/importexport/musicxml/internal/import/musicxmlvalidation.cpp" line="1"/>
         <source>Unknown error:</source>
         <translation type="unfinished">Unknown error:</translation>
-    </message>
-    <message>
-        <location filename="src/importexport/musicxml/internal/import/musicxmlvalidation.cpp" line="1"/>
-        <source>File “%1” is not a valid MusicXML file.</source>
-        <translation type="unfinished">File “%1” is not a valid MusicXML file.</translation>
     </message>
     <message>
         <location filename="src/importexport/musicxml/internal/shared/musicxmlsupport.cpp" line="1"/>
@@ -22847,9 +22342,29 @@ pickup measure</translation>
         <translation type="unfinished">Remove selected instruments from score</translation>
     </message>
     <message>
-        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="1"/>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreDelegate.qml" line="1"/>
         <source>Soloist:</source>
         <translation type="unfinished">Soloist:</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreDelegate.qml" line="1"/>
+        <source>notation type</source>
+        <translation type="unfinished">notation type</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreDelegate.qml" line="1"/>
+        <source>Notation</source>
+        <translation type="unfinished">Notation</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreDelegate.qml" line="1"/>
+        <source>Tablature</source>
+        <translation type="unfinished">Tablature</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreDelegate.qml" line="1"/>
+        <source>Tab &amp; notation</source>
+        <translation type="unfinished">Tab &amp; notation</translation>
     </message>
     <message>
         <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentsOnScoreView.qml" line="1"/>
@@ -22956,9 +22471,19 @@ pickup measure</translation>
         <translation type="unfinished">System markings (tempo, rehearsal marks, etc.)</translation>
     </message>
     <message>
-        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutPanelItemDelegate.qml" line="1"/>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutPanelSettingsButton.qml" line="1"/>
         <source>Settings</source>
         <translation type="unfinished">Settings</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1"/>
+        <source>Ungroup instruments</source>
+        <translation type="unfinished">Ungroup instruments</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutPanelSharedGroupDelegate.qml" line="1"/>
+        <source>Combine onto shared staves</source>
+        <translation type="unfinished">Combine onto shared staves</translation>
     </message>
     <message>
         <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/SystemObjectsLayerSettingsPopup.qml" line="1"/>
@@ -22967,8 +22492,29 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="1"/>
-        <source>Enable stave sharing</source>
-        <translation type="unfinished">Enable stave sharing</translation>
+        <source>Main score</source>
+        <translation type="unfinished">Main score</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="1"/>
+        <source>Part: %1</source>
+        <extracomment>%1 is the name of a part</extracomment>
+        <translation type="unfinished">Part: %1</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="1"/>
+        <source>Show other instruments</source>
+        <translation type="unfinished">Show other instruments</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="1"/>
+        <source>Automatically hide all empty staves</source>
+        <translation type="unfinished">Automatically hide all empty staves</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutControlPanel.qml" line="1"/>
+        <source>Combine instruments onto shared staves</source>
+        <translation type="unfinished">Combine instruments onto shared staves</translation>
     </message>
     <message>
         <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="1"/>
@@ -22996,6 +22542,37 @@ pickup measure</translation>
         <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpanelcontextmenumodel.cpp" line="1"/>
         <source>Collapse all instruments</source>
         <translation type="unfinished">Collapse all instruments</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1"/>
+        <source>Remove instrument(s)</source>
+        <translation type="unfinished">
+            <numerusform>Remove instrument(s)</numerusform>
+            <numerusform>Remove instrument(s)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1"/>
+        <source>Remove system markings</source>
+        <translation type="unfinished">Remove system markings</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1"/>
+        <source>Remove selected</source>
+        <translation type="unfinished">Remove selected</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1"/>
+        <source>New group with instrument(s)</source>
+        <translation type="unfinished">
+            <numerusform>New group with instrument(s)</numerusform>
+            <numerusform>New group with instrument(s)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1"/>
+        <source>Move to shared stave group</source>
+        <translation type="unfinished">Move to shared stave group</translation>
     </message>
     <message numerus="yes">
         <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1"/>
@@ -23029,12 +22606,6 @@ pickup measure</translation>
         <translation type="unfinished">Add staff</translation>
     </message>
     <message>
-        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/stafftreeitem.cpp" line="1"/>
-        <source>[LINK] %1</source>
-        <extracomment>Prefix for the display name for a linked staff. Preferably, keep this short.</extracomment>
-        <translation type="unfinished">[LINK] %1</translation>
-    </message>
-    <message>
         <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/systemobjectslayertreeitem.cpp" line="1"/>
         <source>System markings</source>
         <translation type="unfinished">System markings</translation>
@@ -23055,6 +22626,28 @@ pickup measure</translation>
         <source>%1 &amp; %2</source>
         <extracomment>%1 is the system markings list, %2 is the last system marking name to add to list</extracomment>
         <translation type="unfinished">%1 &amp; %2</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/SystemObjectsLayerHelpPopup.qml" line="1"/>
+        <source>System markings let you choose which staves show elements like tempo markings, rehearsal marks, system text, voltas, and jumps. Add one or more of these elements in the score to configure their visibility here.</source>
+        <translation type="unfinished">System markings let you choose which staves show elements like tempo markings, rehearsal marks, system text, voltas, and jumps. Add one or more of these elements in the score to configure their visibility here.</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/LayoutPanelStaffControls.qml" line="1"/>
+        <source>Linked staff</source>
+        <translation type="unfinished">Linked staff</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/stafftreeitem.cpp" line="1"/>
+        <source>Linked to %1</source>
+        <extracomment>Tooltip of a linked staff&apos;s link icon, e.g. &quot;Linked to Tablature (1)&quot;</extracomment>
+        <translation type="unfinished">Linked to %1</translation>
+    </message>
+    <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/stafftreeitem.cpp" line="1"/>
+        <source>%1. Linked to %2</source>
+        <extracomment>Screen reader name of a linked staff: its title, then the staves it&apos;s linked to, e.g. &quot;Tablature (1). Linked to Tablature (2)&quot;</extracomment>
+        <translation type="unfinished">%1. Linked to %2</translation>
     </message>
 </context>
 <context>
@@ -23191,47 +22784,85 @@ pickup measure</translation>
         <translation type="unfinished">Sorry, we are unable to load these sounds right now</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="2"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
+        <source>Troubleshoot</source>
+        <translation type="unfinished">Troubleshoot</translation>
+    </message>
+    <message>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
+        <source>Open MuseSounds Manager</source>
+        <translation type="unfinished">Open MuseSounds Manager</translation>
+    </message>
+    <message>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
+        <source>To load MuseSounds, open MuseSounds Manager and check that you’re running the latest version. Update if needed and restart your machine.
+
+If the issue persists, follow the steps at the troubleshooting link below.</source>
+        <translation type="unfinished">To load MuseSounds, open MuseSounds Manager and check that you’re running the latest version. Update if needed and restart your machine.
+
+If the issue persists, follow the steps at the troubleshooting link below.</translation>
+    </message>
+    <message>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
+        <source>Open MuseHub</source>
+        <translation type="unfinished">Open MuseHub</translation>
+    </message>
+    <message>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
+        <source>To load MuseSounds, open MuseHub and check that you’re running the latest version. Update if needed and restart your machine.
+
+If the issue persists, follow the steps at the troubleshooting link below.</source>
+        <translation type="unfinished">To load MuseSounds, open MuseHub and check that you’re running the latest version. Update if needed and restart your machine.
+
+If the issue persists, follow the steps at the troubleshooting link below.</translation>
+    </message>
+    <message>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
+        <source>MuseSounds could not be loaded</source>
+        <translation type="unfinished">MuseSounds could not be loaded</translation>
+    </message>
+    <message>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="2"/>
         <source>Not now</source>
         <translation type="unfinished">Not now</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="2"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="2"/>
         <source>Quit &amp; launch MuseSounds Manager</source>
         <translation type="unfinished">Quit &amp; launch MuseSounds Manager</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="1"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
         <source>To apply this update, MuseScore Studio will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</source>
         <translation type="unfinished">To apply this update, MuseScore Studio will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="2"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="2"/>
         <source>Quit &amp; launch MuseHub</source>
         <translation type="unfinished">Quit &amp; launch MuseHub</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="1"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
         <source>To apply this update, MuseScore Studio will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</source>
         <translation type="unfinished">To apply this update, MuseScore Studio will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="1"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
         <source>MuseSounds needs an update</source>
         <translation type="unfinished">MuseSounds needs an update</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="1"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
         <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart MuseScore Studio when the update is complete.</source>
         <translation type="unfinished">To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart MuseScore Studio when the update is complete.</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="1"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
         <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch MuseScore Studio when it’s ready.</source>
         <translation type="unfinished">To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch MuseScore Studio when it’s ready.</translation>
     </message>
     <message>
-        <location filename="src/musesounds/internal/musesamplercheckupdatescenario.cpp" line="1"/>
+        <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
         <source>An update for MuseSounds is available</source>
         <translation type="unfinished">An update for MuseSounds is available</translation>
     </message>
@@ -24217,289 +23848,284 @@ pickup measure</translation>
         <translation type="unfinished">Zoom menu</translation>
     </message>
     <message>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
-        <source>Insert &amp;after selection…</source>
-        <translation type="unfinished">Insert &amp;after selection…</translation>
-    </message>
-    <message>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
-        <source>Insert &amp;before selection…</source>
-        <translation type="unfinished">Insert &amp;before selection…</translation>
-    </message>
-    <message>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
-        <source>Insert at &amp;start of score…</source>
-        <translation type="unfinished">Insert at &amp;start of score…</translation>
-    </message>
-    <message>
-        <location filename="src/web/appshell/view/appmenumodel.cpp" line="1"/>
-        <source>Insert at &amp;end of score…</source>
-        <translation type="unfinished">Insert at &amp;end of score…</translation>
-    </message>
-    <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/noteinputbarmodel.cpp" line="1"/>
+        <location filename="src/web/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="1"/>
         <source>Insert at end of score</source>
         <translation type="unfinished">Insert at end of score</translation>
     </message>
     <message>
-        <location filename="src/appshell/qml/MuseScore/AppShell/notationstatusbarmodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/notationstatusbarmodel.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationstatusbarmodel.cpp" line="1"/>
         <source>Continuous view</source>
         <translation type="unfinished">Continuous view</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No note selected</source>
         <translation type="unfinished">No note selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select a note and retry</source>
         <translation type="unfinished">Please select a note and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No chord/rest selected</source>
         <translation type="unfinished">No chord/rest selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select a chord or rest and retry</source>
         <translation type="unfinished">Please select a chord or rest and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No note or lyrics selected</source>
         <translation type="unfinished">No note or lyrics selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select a note or lyrics and retry</source>
         <translation type="unfinished">Please select a note or lyrics and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No note or rest selected</source>
         <translation type="unfinished">No note or rest selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="2"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="2"/>
         <source>Please select a note or rest and retry</source>
         <translation type="unfinished">Please select a note or rest and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No flippable element selected</source>
         <translation type="unfinished">No flippable element selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select an element that can be flipped and retry</source>
         <translation type="unfinished">Please select an element that can be flipped and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No staff selected</source>
         <translation type="unfinished">No staff selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select one or more staves and retry</source>
         <translation type="unfinished">Please select one or more staves and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No note or figured bass selected</source>
         <translation type="unfinished">No note or figured bass selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select a note or figured bass and retry</source>
         <translation type="unfinished">Please select a note or figured bass and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot insert chord/rest in tuplet</source>
         <translation type="unfinished">Cannot insert chord/rest in tuplet</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="2"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="2"/>
         <source>Cannot split tuplet</source>
         <translation type="unfinished">Cannot split tuplet</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot split measure at the first beat</source>
         <translation type="unfinished">Cannot split measure at the first beat</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot split measure here</source>
         <translation type="unfinished">Cannot split measure here</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot create measure repeat here</source>
         <translation type="unfinished">Cannot create measure repeat here</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Insufficient or unequal measures</source>
         <translation type="unfinished">Insufficient or unequal measures</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot split measure repeat</source>
         <translation type="unfinished">Cannot split measure repeat</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>This measure is too short to be split</source>
         <translation type="unfinished">This measure is too short to be split</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot remove time from tuplet</source>
         <translation type="unfinished">Cannot remove time from tuplet</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select the complete tuplet and retry</source>
         <translation type="unfinished">Please select the complete tuplet and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot remove time from measure repeat</source>
         <translation type="unfinished">Cannot remove time from measure repeat</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select the complete measure repeat and retry</source>
         <translation type="unfinished">Please select the complete measure repeat and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No destination to paste</source>
         <translation type="unfinished">No destination to paste</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="2"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="2"/>
         <source>This selection cannot be copied</source>
         <translation type="unfinished">This selection cannot be copied</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select all notes that are part of this tuplet and try again.</source>
         <translation type="unfinished">Please select all notes that are part of this tuplet and try again.</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot paste into tuplet</source>
         <translation type="unfinished">Cannot paste into tuplet</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Tuplet cannot cross barlines</source>
         <translation type="unfinished">Tuplet cannot cross barlines</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot paste between different local time signatures</source>
         <translation type="unfinished">Cannot paste between different local time signatures</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Can’t explode or implode</source>
         <translation type="unfinished">Can’t explode or implode</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot explode or implode between different local time signatures</source>
         <translation type="unfinished">Cannot explode or implode between different local time signatures</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="2"/>
+        <source>This ratio cannot be used for a tuplet of this duration.</source>
+        <translation type="unfinished">This ratio cannot be used for a tuplet of this duration.</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
+        <source>Cannot create tuplet: not enough space</source>
+        <translation type="unfinished">Cannot create tuplet: not enough space</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select all notes that are part of this tremolo and try again.</source>
         <translation type="unfinished">Please select all notes that are part of this tremolo and try again.</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select a measure and retry</source>
         <translation type="unfinished">Please select a measure and retry</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
+        <source>Cannot create tuplet: note value is too short</source>
+        <translation type="unfinished">Cannot create tuplet: note value is too short</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot paste in tremolo</source>
         <translation type="unfinished">Cannot paste in tremolo</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Nothing to paste</source>
         <translation type="unfinished">Nothing to paste</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Destination is not a chord or rest</source>
         <translation type="unfinished">Destination is not a chord or rest</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="2"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="2"/>
         <source>Cannot change local time signature</source>
         <translation type="unfinished">Cannot change local time signature</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Measure is not empty</source>
         <translation type="unfinished">Measure is not empty</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>This score already has part scores. Changing local time signatures while part scores are present is not yet supported.</source>
         <translation type="unfinished">This score already has part scores. Changing local time signatures while part scores are present is not yet supported.</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Cannot change time signature in front of a corrupted measure</source>
         <translation type="unfinished">Cannot change time signature in front of a corrupted measure</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>This key signature cannot be deleted</source>
         <translation type="unfinished">This key signature cannot be deleted</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please replace it with a key signature from the palettes instead.</source>
         <translation type="unfinished">Please replace it with a key signature from the palettes instead.</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>These measures cannot be joined</source>
         <translation type="unfinished">These measures cannot be joined</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please remove the staff type change and retry.</source>
         <translation type="unfinished">Please remove the staff type change and retry.</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Can’t repeat this selection</source>
         <translation type="unfinished">Can’t repeat this selection</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Make a list selection of notes or rests on the same beat or any range selection and retry.</source>
         <translation type="unfinished">Make a list selection of notes or rests on the same beat or any range selection and retry.</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Some fretboard diagrams could not be transposed</source>
         <translation type="unfinished">Some fretboard diagrams could not be transposed</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Fretboard diagrams that could not be transposed have been left blank. You can undo this action if required.</source>
         <translation type="unfinished">Fretboard diagrams that could not be transposed have been left blank. You can undo this action if required.</translation>
     </message>
@@ -24519,47 +24145,52 @@ pickup measure</translation>
         <translation type="unfinished">Staff %1</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="3"/>
         <source>Cannot create tuplet</source>
         <translation type="unfinished">Cannot create tuplet</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
+        <source>There isn’t enough space for the tuplet before the end of the measure (or of the tuplet it would be nested in).</source>
+        <translation type="unfinished">There isn’t enough space for the tuplet before the end of the measure (or of the tuplet it would be nested in).</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Note value is too short</source>
         <translation type="unfinished">Note value is too short</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>All Supported Files</source>
         <translation type="unfinished">All Supported Files</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Scalable Vector Graphics</source>
         <translation type="unfinished">Scalable Vector Graphics</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>JPEG</source>
         <translation type="unfinished">JPEG</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>PNG Bitmap Graphic</source>
         <translation type="unfinished">PNG Bitmap Graphic</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Bitmap</source>
         <translation type="unfinished">Bitmap</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>TIFF</source>
         <translation type="unfinished">TIFF</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/selectionfilter/elementsselectionfiltermodel.cpp" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/selectionfilter/notesinchordselectionfiltermodel.cpp" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/selectionfilter/voicesselectionfiltermodel.cpp" line="1"/>
@@ -24567,58 +24198,58 @@ pickup measure</translation>
         <translation type="unfinished">All</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Insert Image</source>
         <translation type="unfinished">Insert Image</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>MuseScore style files</source>
         <translation type="unfinished">MuseScore style files</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>MuseScore style file</source>
         <translation type="unfinished">MuseScore style file</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/chordsymbolspagemodel.cpp" line="1"/>
         <source>Load style</source>
         <translation type="unfinished">Load style</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Save style</source>
         <translation type="unfinished">Save style</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>The style file could not be loaded.</source>
         <translation type="unfinished">The style file could not be loaded.</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</source>
         <translation type="unfinished">Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Click OK to load anyway.</source>
         <translation type="unfinished">Click OK to load anyway.</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>The style file could not be saved.</source>
         <translation type="unfinished">The style file could not be saved.</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>An error occurred.</source>
         <translation type="unfinished">An error occurred.</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/notationconfiguration.cpp" line="1"/>
+        <location filename="src/notationscene/internal/notationviewconfiguration.cpp" line="1"/>
         <source>Note input preview note color</source>
         <translation type="unfinished">Note input preview note color</translation>
     </message>
@@ -24626,11 +24257,6 @@ pickup measure</translation>
         <location filename="src/notationscene/internal/notationsceneconfiguration.cpp" line="1"/>
         <source>Smooth panning</source>
         <translation type="unfinished">Smooth panning</translation>
-    </message>
-    <message>
-        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
-        <source>Sorry, instrument change on the web is not supported at this time.</source>
-        <translation type="unfinished">Sorry, instrument change on the web is not supported at this time.</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
@@ -24662,24 +24288,19 @@ pickup measure</translation>
         <translation type="unfinished">Unknown error</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No measure selected</source>
         <translation type="unfinished">No measure selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>No note or rest or chord symbol selected</source>
         <translation type="unfinished">No note or rest or chord symbol selected</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/mscoreerrorscontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/editerrorscontroller.cpp" line="1"/>
         <source>Please select a note or rest or chord symbol and retry</source>
         <translation type="unfinished">Please select a note or rest or chord symbol and retry</translation>
-    </message>
-    <message>
-        <location filename="src/notation/notationerrors.h" line="1"/>
-        <source>Please select the complete tuplet or tremolo and retry</source>
-        <translation type="unfinished">Please select the complete tuplet or tremolo and retry</translation>
     </message>
     <message>
         <location filename="src/notation/notationerrors.h" line="1"/>
@@ -24766,6 +24387,7 @@ pickup measure</translation>
         <translation type="unfinished">Below</translation>
     </message>
     <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="1"/>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/stringtuningssettingsmodel.cpp" line="1"/>
         <source>Custom</source>
         <translation type="unfinished">Custom</translation>
@@ -24795,8 +24417,72 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
-        <source>Move measures</source>
-        <translation type="unfinished">Move measures</translation>
+        <source>System &amp;&amp; page layout</source>
+        <translation type="unfinished">System &amp;&amp; page layout</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Unlock selected system(s)</source>
+        <translation type="unfinished">
+            <numerusform>Unlock selected system(s)</numerusform>
+            <numerusform>Unlock selected system(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Lock selected system(s)</source>
+        <translation type="unfinished">
+            <numerusform>Lock selected system(s)</numerusform>
+            <numerusform>Lock selected system(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Move measure(s) to previous system</source>
+        <translation type="unfinished">
+            <numerusform>Move measure(s) to previous system</numerusform>
+            <numerusform>Move measure(s) to previous system</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Move measure(s) to next system</source>
+        <translation type="unfinished">
+            <numerusform>Move measure(s) to next system</numerusform>
+            <numerusform>Move measure(s) to next system</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Unlock selected page(s)</source>
+        <translation type="unfinished">
+            <numerusform>Unlock selected page(s)</numerusform>
+            <numerusform>Unlock selected page(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Lock selected page(s)</source>
+        <translation type="unfinished">
+            <numerusform>Lock selected page(s)</numerusform>
+            <numerusform>Lock selected page(s)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Move system(s) to previous page</source>
+        <translation type="unfinished">
+            <numerusform>Move system(s) to previous page</numerusform>
+            <numerusform>Move system(s) to previous page</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Move system(s) to next page</source>
+        <translation type="unfinished">
+            <numerusform>Move system(s) to next page</numerusform>
+            <numerusform>Move system(s) to next page</numerusform>
+        </translation>
     </message>
     <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
@@ -24812,36 +24498,6 @@ pickup measure</translation>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="3"/>
         <source>Select</source>
         <translation type="unfinished">Select</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
-        <source>After selection…</source>
-        <translation type="unfinished">After selection…</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
-        <source>Before selection…</source>
-        <translation type="unfinished">Before selection…</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
-        <source>At start of score…</source>
-        <translation type="unfinished">At start of score…</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
-        <source>At end of score…</source>
-        <translation type="unfinished">At end of score…</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
-        <source>To previous system</source>
-        <translation type="unfinished">To previous system</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
-        <source>To next system</source>
-        <translation type="unfinished">To next system</translation>
     </message>
     <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="2"/>
@@ -25126,6 +24782,82 @@ pickup measure</translation>
         <extracomment>For instrument transposition, e.g. Horn in F</extracomment>
         <translation type="unfinished">in</translation>
     </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="2"/>
+        <source>Stave sharing change</source>
+        <translation type="unfinished">Stave sharing change</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="1"/>
+        <source>This stave configuration is invalid</source>
+        <translation type="unfinished">This stave configuration is invalid</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="1"/>
+        <source>Default</source>
+        <translation type="unfinished">Default</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="1"/>
+        <source>Allocate instruments to staves and voices automatically following the rules in Style &gt; Stave sharing until the next stave sharing change.</source>
+        <translation type="unfinished">Allocate instruments to staves and voices automatically following the rules in Style &gt; Stave sharing until the next stave sharing change.</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="1"/>
+        <source>Choose how instruments are allocated onto staves and voices manually until the next stave sharing change.</source>
+        <translation type="unfinished">Choose how instruments are allocated onto staves and voices manually until the next stave sharing change.</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="1"/>
+        <source>Instrument</source>
+        <translation type="unfinished">Instrument</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="1"/>
+        <source>Staff</source>
+        <translation type="unfinished">Staff</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaveSharingChangePopup.qml" line="1"/>
+        <source>Voice</source>
+        <translation type="unfinished">Voice</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationnoteinput.cpp" line="1"/>
+        <source>%1 waiting for a duration</source>
+        <extracomment>%1 is a tuplet type, e.g. &quot;Triplet&quot;</extracomment>
+        <translation type="unfinished">%1 waiting for a duration</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationnoteinput.cpp" line="1"/>
+        <source>%1 in a %2</source>
+        <extracomment>%1 is a tuplet type, e.g. &quot;Triplet&quot;; %2 is the tuplet it is nested in, in lower case, e.g. &quot;triplet&quot;</extracomment>
+        <translation type="unfinished">%1 in a %2</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationnoteinput.cpp" line="1"/>
+        <source>%1 waiting for a note, doesn’t fit</source>
+        <extracomment>%1 is a tuplet type, e.g. &quot;Triplet&quot;</extracomment>
+        <translation type="unfinished">%1 waiting for a note, doesn’t fit</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationnoteinput.cpp" line="1"/>
+        <source>%1 waiting for a note</source>
+        <extracomment>%1 is a tuplet type, e.g. &quot;Triplet&quot;</extracomment>
+        <translation type="unfinished">%1 waiting for a note</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationnoteinput.cpp" line="2"/>
+        <source>%1 cancelled</source>
+        <extracomment>%1 is a tuplet type, e.g. &quot;Triplet&quot;</extracomment>
+        <translation type="unfinished">%1 cancelled</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationnoteinput.cpp" line="1"/>
+        <source>Nested %1 cancelled</source>
+        <extracomment>%1 is a tuplet type in lower case, e.g. &quot;triplet&quot;</extracomment>
+        <translation type="unfinished">Nested %1 cancelled</translation>
+    </message>
 </context>
 <context>
     <name>notation/add-remove-system-breaks</name>
@@ -25134,6 +24866,164 @@ pickup measure</translation>
         <source>Lock layout with %1 measure(s) per system</source>
         <extracomment>`%1` will be replaced with a number input field. Text before it will appear before that number field, text after will appear after the field.</extracomment>
         <translation type="unfinished">Lock layout with %1 measure(s) per system</translation>
+    </message>
+</context>
+<context>
+    <name>notation/automation</name>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Automation type</source>
+        <translation type="unfinished">Automation type</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Delete node</source>
+        <translation type="unfinished">Delete node</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationutils.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Dynamics</source>
+        <translation type="unfinished">Dynamics</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationutils.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Volume</source>
+        <translation type="unfinished">Volume</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationutils.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Pan</source>
+        <translation type="unfinished">Pan</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationutils.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Master volume</source>
+        <translation type="unfinished">Master volume</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationutils.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Master pan</source>
+        <translation type="unfinished">Master pan</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationutils.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp" line="1"/>
+        <source>Tempo</source>
+        <translation type="unfinished">Tempo</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>Measure %1</source>
+        <extracomment>%1 will be replaced by the measure number.</extracomment>
+        <translation type="unfinished">Measure %1</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>Displayed measure %1</source>
+        <extracomment>%1 will be replaced by the measure number as displayed in the score (e.g. when the numbering is offset).</extracomment>
+        <translation type="unfinished">Displayed measure %1</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>Beat %1</source>
+        <extracomment>%1 will be replaced by the beat number within the measure, which can be fractional (e.g. 2.5).</extracomment>
+        <translation type="unfinished">Beat %1</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>%1 node</source>
+        <translation type="unfinished">%1 node</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>Incoming %1</source>
+        <extracomment>The value of the incoming side of an automation node. %1 will be replaced by the value (e.g. &quot;50%&quot;, &quot;-6 dB&quot;).</extracomment>
+        <translation type="unfinished">Incoming %1</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>Outgoing %1</source>
+        <extracomment>The value of the outgoing side of an automation node. %1 will be replaced by the value (e.g. &quot;50%&quot;, &quot;-6 dB&quot;).</extracomment>
+        <translation type="unfinished">Outgoing %1</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>No node selected</source>
+        <translation type="unfinished">No node selected</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>Can’t move node</source>
+        <translation type="unfinished">Can’t move node</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>Node deleted</source>
+        <translation type="unfinished">Node deleted</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>Can’t delete node</source>
+        <translation type="unfinished">Can’t delete node</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>No nodes</source>
+        <translation type="unfinished">No nodes</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>No previous node</source>
+        <translation type="unfinished">No previous node</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>No next node</source>
+        <translation type="unfinished">No next node</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>No node above</source>
+        <translation type="unfinished">No node above</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationaccessibility.cpp" line="1"/>
+        <source>No node below</source>
+        <translation type="unfinished">No node below</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationdisplaymapping.cpp" line="1"/>
+        <source>%1 dB</source>
+        <extracomment>%1 will be replaced by a volume in decibels.</extracomment>
+        <translation type="unfinished">%1 dB</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationdisplaymapping.cpp" line="1"/>
+        <source>%1 BPM</source>
+        <extracomment>%1 will be replaced by a tempo in beats per minute.</extracomment>
+        <translation type="unfinished">%1 BPM</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationdisplaymapping.cpp" line="1"/>
+        <source>Center</source>
+        <translation type="unfinished">Center</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationdisplaymapping.cpp" line="1"/>
+        <source>Left %1</source>
+        <extracomment>%1 will be replaced by how far the pan is to the left, as a number from 1 to 100.</extracomment>
+        <translation type="unfinished">Left %1</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/automation/notationautomationdisplaymapping.cpp" line="1"/>
+        <source>Right %1</source>
+        <extracomment>%1 will be replaced by how far the pan is to the right, as a number from 1 to 100.</extracomment>
+        <translation type="unfinished">Right %1</translation>
     </message>
 </context>
 <context>
@@ -26094,8 +25984,8 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/StaveSharingPage.qml" line="1"/>
-        <source>Restate with parenthesis</source>
-        <translation type="unfinished">Restate with parenthesis</translation>
+        <source>Restate with parentheses</source>
+        <translation type="unfinished">Restate with parentheses</translation>
     </message>
     <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/StaveSharingPage.qml" line="1"/>
@@ -26189,6 +26079,11 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/SlursSection.qml" line="1"/>
+        <source>Mask slurs over measure numbers</source>
+        <translation type="unfinished">Mask slurs over measure numbers</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/SlursSection.qml" line="1"/>
         <source>Partial slurs across repeats and breaks:</source>
         <translation type="unfinished">Partial slurs across repeats and breaks:</translation>
     </message>
@@ -26221,6 +26116,11 @@ pickup measure</translation>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/TiesSection.qml" line="1"/>
         <source>Mask ties over clefs, key and time signatures</source>
         <translation type="unfinished">Mask ties over clefs, key and time signatures</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/TiesSection.qml" line="1"/>
+        <source>Mask ties over measure numbers</source>
+        <translation type="unfinished">Mask ties over measure numbers</translation>
     </message>
 </context>
 <context>
@@ -26622,6 +26522,11 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="1"/>
+        <source>Avoid collisions by:</source>
+        <translation type="unfinished">Avoid collisions by:</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="1"/>
         <source>Measure number range at multimeasure rests</source>
         <translation type="unfinished">Measure number range at multimeasure rests</translation>
     </message>
@@ -26714,6 +26619,16 @@ pickup measure</translation>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="1"/>
         <source>To left side of barlines</source>
         <translation type="unfinished">To left side of barlines</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/measurenumberspagemodel.cpp" line="1"/>
+        <source>Moving outside other notation</source>
+        <translation type="unfinished">Moving outside other notation</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/styledialog/measurenumberspagemodel.cpp" line="1"/>
+        <source>Fitting into gaps where possible</source>
+        <translation type="unfinished">Fitting into gaps where possible</translation>
     </message>
 </context>
 <context>
@@ -27071,6 +26986,11 @@ pickup measure</translation>
     <name>noteInputMethod</name>
     <message>
         <location filename="src/notation/internal/notationnoteinput.cpp" line="1"/>
+        <source>Input by default mode</source>
+        <translation type="unfinished">Input by default mode</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationnoteinput.cpp" line="1"/>
         <source>Input by note name mode</source>
         <translation type="unfinished">Input by note name mode</translation>
     </message>
@@ -27207,7 +27127,7 @@ pickup measure</translation>
     </message>
     <message>
         <location filename="src/palette/qml/MuseScore/Palette/internal/PalettesPanelHeader.qml" line="1"/>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Search palettes</source>
         <translation type="unfinished">Search palettes</translation>
     </message>
@@ -27406,6 +27326,12 @@ failed.</translation>
     <message>
         <location filename="src/palette/internal/palettecompat.cpp" line="1"/>
         <location filename="src/palette/internal/palettecreator.cpp" line="1"/>
+        <source>Box (staff-attached)</source>
+        <translation type="unfinished">Box (staff-attached)</translation>
+    </message>
+    <message>
+        <location filename="src/palette/internal/palettecompat.cpp" line="1"/>
+        <location filename="src/palette/internal/palettecreator.cpp" line="1"/>
         <source>Blank</source>
         <translation type="unfinished">Blank</translation>
     </message>
@@ -27554,6 +27480,7 @@ failed.</translation>
         <translation type="unfinished">Line</translation>
     </message>
     <message>
+        <location filename="src/palette/internal/palettecompat.cpp" line="1"/>
         <location filename="src/palette/internal/palettecreator.cpp" line="1"/>
         <source>Group bracket</source>
         <translation type="unfinished">Group bracket</translation>
@@ -28190,92 +28117,92 @@ failed.</translation>
         <translation type="unfinished">Save palette</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>&amp;Master palette…</source>
         <translation type="unfinished">&amp;Master palette…</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Open master palette</source>
         <translation type="unfinished">Open master palette</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
-        <source>&amp;Special characters…</source>
-        <translation type="unfinished">&amp;Special characters…</translation>
+        <location filename="src/palette/palettecommands.h" line="1"/>
+        <source>Insert special characters…</source>
+        <translation type="unfinished">Insert special characters…</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
-        <source>Open special characters</source>
-        <translation type="unfinished">Open special characters</translation>
+        <location filename="src/palette/palettecommands.h" line="1"/>
+        <source>Insert special characters</source>
+        <translation type="unfinished">Insert special characters</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>&amp;Time signature properties…</source>
         <translation type="unfinished">&amp;Time signature properties…</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Open time signature properties</source>
         <translation type="unfinished">Open time signature properties</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>&amp;Customize kit…</source>
         <translation type="unfinished">&amp;Customize kit…</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Open customize kit</source>
         <translation type="unfinished">Open customize kit</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Palette search</source>
         <translation type="unfinished">Palette search</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="2"/>
+        <location filename="src/palette/palettecommands.h" line="2"/>
         <source>Apply current palette element</source>
         <translation type="unfinished">Apply current palette element</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Single-click to open a palette</source>
         <translation type="unfinished">Single-click to open a palette</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Toggle single click to open a palette</source>
         <translation type="unfinished">Toggle single click to open a palette</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Open only one palette at a time</source>
         <translation type="unfinished">Open only one palette at a time</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Toggle open only one palette at a time</source>
         <translation type="unfinished">Toggle open only one palette at a time</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Allow reordering palettes</source>
         <translation type="unfinished">Allow reordering palettes</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="1"/>
+        <location filename="src/palette/palettecommands.h" line="1"/>
         <source>Toggle allow reordering palettes by dragging</source>
         <translation type="unfinished">Toggle allow reordering palettes by dragging</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="2"/>
+        <location filename="src/palette/palettecommands.h" line="2"/>
         <source>Expand all palettes</source>
         <translation type="unfinished">Expand all palettes</translation>
     </message>
     <message>
-        <location filename="src/palette/internal/palettecommandsregister.cpp" line="2"/>
+        <location filename="src/palette/palettecommands.h" line="2"/>
         <source>Collapse all palettes</source>
         <translation type="unfinished">Collapse all palettes</translation>
     </message>
@@ -29995,7 +29922,7 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/playback/qml/MuseScore/Playback/OnlineSoundsStatusView.qml" line="1"/>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="2"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Process online sounds</source>
         <translation type="unfinished">Process online sounds</translation>
     </message>
@@ -30021,7 +29948,7 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/playback/qml/MuseScore/Playback/SoundProfilesDialog.qml" line="1"/>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Playback setup</source>
         <translation type="unfinished">Playback setup</translation>
     </message>
@@ -30099,12 +30026,13 @@ failed.</translation>
         <translation type="unfinished">Aux %1</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationplayback.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Metronome</source>
         <translation type="unfinished">Metronome</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationplayback.cpp" line="1"/>
         <source>Chords</source>
         <translation type="unfinished">Chords</translation>
     </message>
@@ -30229,6 +30157,16 @@ failed.</translation>
         <translation type="unfinished">View</translation>
     </message>
     <message>
+        <location filename="src/playback/qml/MuseScore/Playback/mixerpanelcontextmenumodel.cpp" line="1"/>
+        <source>Aux send %1</source>
+        <translation type="unfinished">Aux send %1</translation>
+    </message>
+    <message>
+        <location filename="src/playback/qml/MuseScore/Playback/mixerpanelcontextmenumodel.cpp" line="1"/>
+        <source>Aux channel %1</source>
+        <translation type="unfinished">Aux channel %1</translation>
+    </message>
+    <message>
         <location filename="src/playback/qml/MuseScore/Playback/mixerpanelmodel.cpp" line="1"/>
         <source>Master</source>
         <translation type="unfinished">Master</translation>
@@ -30249,216 +30187,197 @@ failed.</translation>
         <translation type="unfinished">Sound flags may be reset, but staff text will remain. This action can’t be undone.</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Play toggle</source>
-        <translation type="unfinished">Play toggle</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Toggle playback of current score</source>
-        <translation type="unfinished">Toggle playback of current score</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="3"/>
         <source>Play</source>
         <translation type="unfinished">Play</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Play the current score</source>
         <translation type="unfinished">Play the current score</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="2"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Play from selection</source>
         <translation type="unfinished">Play from selection</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Pause</source>
         <translation type="unfinished">Pause</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Pause playback</source>
         <translation type="unfinished">Pause playback</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Pause and select</source>
         <translation type="unfinished">Pause and select</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Pause and select playback position</source>
         <translation type="unfinished">Pause and select playback position</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Stop</source>
         <translation type="unfinished">Stop</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Stop playback</source>
         <translation type="unfinished">Stop playback</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="2"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Rewind</source>
         <translation type="unfinished">Rewind</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Loop toggle</source>
-        <translation type="unfinished">Loop toggle</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Toggle loop playback</source>
-        <translation type="unfinished">Toggle loop playback</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Loop in</source>
-        <translation type="unfinished">Loop in</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Set loop marker left</source>
         <translation type="unfinished">Set loop marker left</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Loop out</source>
-        <translation type="unfinished">Loop out</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Set loop marker right</source>
         <translation type="unfinished">Set loop marker right</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Metronome toggle</source>
-        <translation type="unfinished">Metronome toggle</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Toggle metronome playback</source>
         <translation type="unfinished">Toggle metronome playback</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Show playback setup</source>
         <translation type="unfinished">Show playback setup</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>MIDI toggle</source>
-        <translation type="unfinished">MIDI toggle</translation>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
+        <source>Loop playback</source>
+        <translation type="unfinished">Loop playback</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
+        <source>Toggle ‘Loop playback’</source>
+        <translation type="unfinished">Toggle ‘Loop playback’</translation>
+    </message>
+    <message>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
+        <source>Set loop boundary</source>
+        <translation type="unfinished">Set loop boundary</translation>
+    </message>
+    <message>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
+        <source>Enable MIDI input</source>
+        <translation type="unfinished">Enable MIDI input</translation>
+    </message>
+    <message>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Toggle MIDI input</source>
         <translation type="unfinished">Toggle MIDI input</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
+        <source>Set MIDI input pitch</source>
+        <translation type="unfinished">Set MIDI input pitch</translation>
+    </message>
+    <message>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Written pitch</source>
         <translation type="unfinished">Written pitch</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Input written pitch</source>
         <translation type="unfinished">Input written pitch</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Sounding pitch</source>
         <translation type="unfinished">Sounding pitch</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Input sounding pitch</source>
         <translation type="unfinished">Input sounding pitch</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Play repeats</source>
         <translation type="unfinished">Play repeats</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Toggle play repeats</source>
         <translation type="unfinished">Toggle play repeats</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Play chord symbols</source>
         <translation type="unfinished">Play chord symbols</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Toggle play chord symbols</source>
         <translation type="unfinished">Toggle play chord symbols</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Hear playback when editing</source>
         <translation type="unfinished">Hear playback when editing</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Toggle hear playback when editing</source>
         <translation type="unfinished">Toggle hear playback when editing</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Pan score automatically</source>
         <translation type="unfinished">Pan score automatically</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <source>Toggle pan score automatically during playback</source>
         <translation type="unfinished">Toggle pan score automatically during playback</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Count-in when playing</source>
-        <translation type="unfinished">Count-in when playing</translation>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
+        <source>Enable count-in when playing</source>
+        <translation type="unfinished">Enable count-in when playing</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="1"/>
-        <source>Toggle count-in when playing</source>
-        <translation type="unfinished">Toggle count-in when playing</translation>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
+        <source>Clear online sounds cache for this score</source>
+        <translation type="unfinished">Clear online sounds cache for this score</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="2"/>
-        <source>Clear online sounds cache</source>
-        <translation type="unfinished">Clear online sounds cache</translation>
-    </message>
-    <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="2"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Reload playback cache</source>
         <translation type="unfinished">Reload playback cache</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="2"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Toggle mixer section</source>
         <translation type="unfinished">Toggle mixer section</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="2"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Toggle aux send</source>
         <translation type="unfinished">Toggle aux send</translation>
     </message>
     <message>
-        <location filename="src/playback/internal/playbackcommandsregister.cpp" line="2"/>
+        <location filename="src/playback/playbackcommands.h" line="2"/>
         <source>Toggle aux channel</source>
         <translation type="unfinished">Toggle aux channel</translation>
     </message>
     <message>
+        <location filename="src/playback/playbackcommands.h" line="1"/>
         <location filename="src/playback/qml/MuseScore/Playback/playbacktoolbarmodel.cpp" line="1"/>
         <source>MIDI input pitch</source>
         <translation type="unfinished">MIDI input pitch</translation>
@@ -30853,6 +30772,11 @@ failed.</translation>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="1"/>
         <source>To previous note entered</source>
         <translation type="unfinished">To previous note entered</translation>
+    </message>
+    <message>
+        <location filename="src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="1"/>
+        <source>For tuplet entry, use selected duration as</source>
+        <translation type="unfinished">For tuplet entry, use selected duration as</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="1"/>
@@ -31415,18 +31339,28 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="1"/>
-        <source>Check automatically for updates to MuseScore Studio is available</source>
-        <translation type="unfinished">Check automatically for updates to MuseScore Studio is available</translation>
+        <source>Check automatically for updates to MuseScore Studio</source>
+        <translation type="unfinished">Check automatically for updates to MuseScore Studio</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="1"/>
-        <source>Download updates in the background</source>
-        <translation type="unfinished">Download updates in the background</translation>
+        <source>Download and install updates automatically</source>
+        <translation type="unfinished">Download and install updates automatically</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="1"/>
         <source>Checking for updates requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
         <translation type="unfinished">Checking for updates requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</translation>
+    </message>
+    <message>
+        <location filename="src/preferences/qml/MuseScore/Preferences/noteinputpreferencesmodel.cpp" line="1"/>
+        <source>Subdivision</source>
+        <translation type="unfinished">Subdivision</translation>
+    </message>
+    <message>
+        <location filename="src/preferences/qml/MuseScore/Preferences/noteinputpreferencesmodel.cpp" line="1"/>
+        <source>Tuplet length</source>
+        <translation type="unfinished">Tuplet length</translation>
     </message>
 </context>
 <context>
@@ -31506,6 +31440,8 @@ failed.</translation>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="1"/>
         <location filename="src/project/internal/notationproject.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
         <source>Untitled score</source>
         <translation type="unfinished">Untitled score</translation>
     </message>
@@ -31684,6 +31620,11 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/ScoresPage.qml" line="1"/>
+        <source>Convert…</source>
+        <translation type="unfinished">Convert…</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ScoresPage.qml" line="1"/>
         <source>Open other…</source>
         <translation type="unfinished">Open other…</translation>
     </message>
@@ -31693,23 +31634,23 @@ failed.</translation>
         <translation type="unfinished">Saving online…</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>File “%1” seems not corrupted</source>
         <translation type="unfinished">File “%1” seems not corrupted</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>This file does not seem to contain errors.</source>
         <translation type="unfinished">This file does not seem to contain errors.</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
         <source>File “%1” is corrupted</source>
         <translation type="unfinished">File “%1” is corrupted</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
         <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</translation>
     </message>
@@ -31856,11 +31797,18 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>This file is damaged or is not in a supported format.</source>
+        <translation type="unfinished">This file is damaged or is not in a supported format.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
         <source>An error occurred while reading this file.</source>
         <translation type="unfinished">An error occurred while reading this file.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
         <source>All supported files</source>
         <translation type="unfinished">All supported files</translation>
     </message>
@@ -31921,6 +31869,66 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>Downloading from %1…</source>
+        <translation type="unfinished">Downloading from %1…</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>Couldn’t open the file</source>
+        <translation type="unfinished">Couldn’t open the file</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>the website</source>
+        <translation type="unfinished">the website</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>The link is invalid.</source>
+        <translation type="unfinished">The link is invalid.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>MuseScore Studio can’t open files from %1.</source>
+        <translation type="unfinished">MuseScore Studio can’t open files from %1.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>The format of this file is not supported.</source>
+        <translation type="unfinished">The format of this file is not supported.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>The file is too large.</source>
+        <translation type="unfinished">The file is too large.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>This link is no longer valid, or the file is no longer available. Go back to %1 and try again.</source>
+        <translation type="unfinished">This link is no longer valid, or the file is no longer available. Go back to %1 and try again.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>This link has expired. Go back to %1 and try again.</source>
+        <translation type="unfinished">This link has expired. Go back to %1 and try again.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>Too many requests. Please wait a few minutes and try again.</source>
+        <translation type="unfinished">Too many requests. Please wait a few minutes and try again.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>Could not download the file from %1. Please check your internet connection or try again later.</source>
+        <translation type="unfinished">Could not download the file from %1. Please check your internet connection or try again later.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
+        <source>Please try again later.</source>
+        <translation type="unfinished">Please try again later.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
         <source>Capella files</source>
         <translation type="unfinished">Capella files</translation>
     </message>
@@ -31946,6 +31954,21 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="1"/>
+        <source>Show in Explorer</source>
+        <translation type="unfinished">Show in Explorer</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="1"/>
+        <source>Show in Finder</source>
+        <translation type="unfinished">Show in Finder</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="1"/>
+        <source>Show in File Manager</source>
+        <translation type="unfinished">Show in File Manager</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="1"/>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
         <source>Open</source>
         <translation type="unfinished">Open</translation>
@@ -31957,13 +31980,13 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="1"/>
-        <source>Reveal in file browser</source>
-        <translation type="unfinished">Reveal in file browser</translation>
+        <source>Remove from recent files list</source>
+        <translation type="unfinished">Remove from recent files list</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="1"/>
-        <source>Remove from recent files list</source>
-        <translation type="unfinished">Remove from recent files list</translation>
+        <source>Delete score</source>
+        <translation type="unfinished">Delete score</translation>
     </message>
     <message>
         <location filename="src/project/internal/projectconfiguration.cpp" line="1"/>
@@ -32031,184 +32054,177 @@ failed.</translation>
         <translation type="unfinished">Audio.com URL</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>&amp;New…</source>
         <translation type="unfinished">&amp;New…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Create a new project</source>
         <translation type="unfinished">Create a new project</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>&amp;Open…</source>
         <translation type="unfinished">&amp;Open…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Open a project</source>
         <translation type="unfinished">Open a project</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>&amp;Close</source>
         <translation type="unfinished">&amp;Close</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Close the project</source>
         <translation type="unfinished">Close the project</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>&amp;Save</source>
         <translation type="unfinished">&amp;Save</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save the project</source>
         <translation type="unfinished">Save the project</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save &amp;as…</source>
         <translation type="unfinished">Save &amp;as…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save the project as</source>
         <translation type="unfinished">Save the project as</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save a &amp;copy…</source>
         <translation type="unfinished">Save a &amp;copy…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save a copy of the project</source>
         <translation type="unfinished">Save a copy of the project</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save &amp;selection…</source>
         <translation type="unfinished">Save &amp;selection…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save the selection of the project</source>
         <translation type="unfinished">Save the selection of the project</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save to clo&amp;ud…</source>
         <translation type="unfinished">Save to clo&amp;ud…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Save the project to cloud</source>
         <translation type="unfinished">Save the project to cloud</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
-        <source>Save at…</source>
-        <translation type="unfinished">Save at…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
-        <source>Save the project at</source>
-        <translation type="unfinished">Save the project at</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Publish to &amp;MuseScore.com…</source>
         <translation type="unfinished">Publish to &amp;MuseScore.com…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Publish the project to MuseScore.com</source>
         <translation type="unfinished">Publish the project to MuseScore.com</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Share on &amp;Audio.com…</source>
         <translation type="unfinished">Share on &amp;Audio.com…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Share the project on Audio.com</source>
         <translation type="unfinished">Share the project on Audio.com</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>&amp;Export…</source>
         <translation type="unfinished">&amp;Export…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Export the project</source>
         <translation type="unfinished">Export the project</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
-        <source>Import P&amp;DF…</source>
-        <translation type="unfinished">Import P&amp;DF…</translation>
+        <location filename="src/project/projectcommands.h" line="1"/>
+        <source>Convert &amp;file…</source>
+        <translation type="unfinished">Convert &amp;file…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
-        <source>Import the PDF file</source>
-        <translation type="unfinished">Import the PDF file</translation>
+        <location filename="src/project/projectcommands.h" line="1"/>
+        <source>Convert a file to a score</source>
+        <translation type="unfinished">Convert a file to a score</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
-        <source>Import A&amp;udio to Score…</source>
-        <translation type="unfinished">Import A&amp;udio to Score…</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
-        <source>Import the audio file to the score</source>
-        <translation type="unfinished">Import the audio file to the score</translation>
-    </message>
-    <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Project propert&amp;ies…</source>
         <translation type="unfinished">Project propert&amp;ies…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Project properties</source>
         <translation type="unfinished">Project properties</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>&amp;Print…</source>
         <translation type="unfinished">&amp;Print…</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Print the project</source>
         <translation type="unfinished">Print the project</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>&amp;Clear list of recent files</source>
         <translation type="unfinished">&amp;Clear list of recent files</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Clear list of recent files</source>
         <translation type="unfinished">Clear list of recent files</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Continue last session</source>
         <translation type="unfinished">Continue last session</translation>
     </message>
     <message>
-        <location filename="src/project/internal/projectcommandsregister.cpp" line="1"/>
+        <location filename="src/project/projectcommands.h" line="1"/>
         <source>Continue the last session</source>
         <translation type="unfinished">Continue the last session</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreGridItem.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreListItem.qml" line="1"/>
+        <source>Processing %1</source>
+        <extracomment>%1 is the name of the score being converted</extracomment>
+        <translation type="unfinished">Processing %1</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>All</source>
+        <translation type="unfinished">All</translation>
     </message>
 </context>
 <context>
@@ -32302,6 +32318,636 @@ failed.</translation>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
         <source>Please try again later.</source>
         <translation type="unfinished">Please try again later.</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/DeleteCloudScoreDialog.qml" line="1"/>
+        <source>Are you sure you want to delete “%1”?</source>
+        <extracomment>%1 is the name of the score that is about to be deleted</extracomment>
+        <translation type="unfinished">Are you sure you want to delete “%1”?</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/DeleteCloudScoreDialog.qml" line="1"/>
+        <source>Are you sure you want to delete this score?</source>
+        <translation type="unfinished">Are you sure you want to delete this score?</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/DeleteCloudScoreDialog.qml" line="1"/>
+        <source>I understand that deleting is permanent and can’t be undone.</source>
+        <translation type="unfinished">I understand that deleting is permanent and can’t be undone.</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/DeleteCloudScoreDialog.qml" line="1"/>
+        <source>Delete score</source>
+        <translation type="unfinished">Delete score</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/deletecloudscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/deletecloudscorescenario_tests.cpp" line="1"/>
+        <source>Unable to delete the score</source>
+        <translation type="unfinished">Unable to delete the score</translation>
+    </message>
+</context>
+<context>
+    <name>project/convert</name>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="1"/>
+        <source>Home &gt; Scores &gt; My online scores</source>
+        <translation type="unfinished">Home &gt; Scores &gt; My online scores</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="1"/>
+        <source>We’ll notify you once the score is ready to open. You can check the status of the score in %1.</source>
+        <translation type="unfinished">We’ll notify you once the score is ready to open. You can check the status of the score in %1.</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="1"/>
+        <source>Your score is being processed</source>
+        <translation type="unfinished">Your score is being processed</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="1"/>
+        <source>Convert more</source>
+        <translation type="unfinished">Convert more</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="1"/>
+        <source>Go to scores</source>
+        <translation type="unfinished">Go to scores</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="1"/>
+        <source>Convert file to score</source>
+        <translation type="unfinished">Convert file to score</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="2"/>
+        <source>Convert audio to score (beta)</source>
+        <translation type="unfinished">Convert audio to score (beta)</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="1"/>
+        <source>Convert PDF to score</source>
+        <translation type="unfinished">Convert PDF to score</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="1"/>
+        <source>Convert images to score</source>
+        <translation type="unfinished">Convert images to score</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="1"/>
+        <source>Convert a file to score</source>
+        <translation type="unfinished">Convert a file to score</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ConvertButtonBox.qml" line="1"/>
+        <source>Convert</source>
+        <translation type="unfinished">Convert</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ConvertFromLinkPanel.qml" line="1"/>
+        <source>Convert from link</source>
+        <translation type="unfinished">Convert from link</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/FileRequirements.qml" line="2"/>
+        <source>File requirements</source>
+        <translation type="unfinished">File requirements</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/LinkEntryPage.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/LinkPastePanel.qml" line="1"/>
+        <source>Link</source>
+        <translation type="unfinished">Link</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/LinkEntryPage.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>Recommended for solo arrangements only</source>
+        <translation type="unfinished">Recommended for solo arrangements only</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="1"/>
+        <source>Selected files</source>
+        <translation type="unfinished">Selected files</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="1"/>
+        <source>%1/%n file(s) max.</source>
+        <extracomment>%1 is the number of files currently selected, %n is the maximum allowed, e.g. &quot;3/5 max files&quot;</extracomment>
+        <translation type="unfinished">
+            <numerusform>%1/%n file(s) max.</numerusform>
+            <numerusform>%1/%n file(s) max.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/SaveAsField.qml" line="1"/>
+        <source>Save as</source>
+        <translation type="unfinished">Save as</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="2"/>
+        <source>Help us improve score processing with your thoughts on what went wrong</source>
+        <translation type="unfinished">Help us improve score processing with your thoughts on what went wrong</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="1"/>
+        <source>Tell us how your score could look better</source>
+        <translation type="unfinished">Tell us how your score could look better</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="1"/>
+        <source>Feedback</source>
+        <translation type="unfinished">Feedback</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="1"/>
+        <source>%1/%2 characters</source>
+        <extracomment>%1 is the current number of characters typed, %2 is the maximum allowed</extracomment>
+        <translation type="unfinished">%1/%2 characters</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="1"/>
+        <source>Submit feedback</source>
+        <translation type="unfinished">Submit feedback</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityRatingPanel.qml" line="2"/>
+        <source>How does your score look?</source>
+        <translation type="unfinished">How does your score look?</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityRatingPanel.qml" line="2"/>
+        <source>We’re always improving our score conversion accuracy. Let us know how we did with this one.</source>
+        <translation type="unfinished">We’re always improving our score conversion accuracy. Let us know how we did with this one.</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityRatingPanel.qml" line="1"/>
+        <source>Good</source>
+        <extracomment>Button to rate the quality of a converted score as good</extracomment>
+        <translation type="unfinished">Good</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityRatingPanel.qml" line="1"/>
+        <source>Bad</source>
+        <extracomment>Button to rate the quality of a converted score as bad</extracomment>
+        <translation type="unfinished">Bad</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/SelectFilePage.qml" line="1"/>
+        <source>Drag your file here</source>
+        <translation type="unfinished">Drag your file here</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/SelectFilePage.qml" line="1"/>
+        <source>Use a PDF, images, or an audio file (beta)</source>
+        <translation type="unfinished">Use a PDF, images, or an audio file (beta)</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/SelectFilePage.qml" line="2"/>
+        <source>Uploading guidelines</source>
+        <translation type="unfinished">Uploading guidelines</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreGridItem.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreListItem.qml" line="1"/>
+        <source>Processing failed: %1</source>
+        <extracomment>%1 is the name of the score whose conversion failed</extracomment>
+        <translation type="unfinished">Processing failed: %1</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreListItem.qml" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreProcessingPlaceholder.qml" line="1"/>
+        <source>Processing failed</source>
+        <extracomment>Status label shown on a score&apos;s thumbnail when its conversion failed</extracomment>
+        <translation type="unfinished">Processing failed</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <source>Continue converting</source>
+        <translation type="unfinished">Continue converting</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <source>Yes, cancel</source>
+        <translation type="unfinished">Yes, cancel</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="2"/>
+        <source>Are you sure you want to cancel this file conversion?</source>
+        <translation type="unfinished">Are you sure you want to cancel this file conversion?</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="2"/>
+        <source>Processing will be canceled and this score will be removed from your scores.</source>
+        <translation type="unfinished">Processing will be canceled and this score will be removed from your scores.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Log in or create a free account on MuseScore.com to convert a file.</source>
+        <translation type="unfinished">Log in or create a free account on MuseScore.com to convert a file.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="3"/>
+        <source>Would you like to convert this file to a score?</source>
+        <translation type="unfinished">Would you like to convert this file to a score?</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="3"/>
+        <source>This file needs to be converted online before it can be edited. Would you like to proceed?</source>
+        <translation type="unfinished">This file needs to be converted online before it can be edited. Would you like to proceed?</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="2"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="3"/>
+        <source>Unable to connect to MuseScore.com</source>
+        <translation type="unfinished">Unable to connect to MuseScore.com</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="2"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="3"/>
+        <source>An internet connection is required for file conversion. Please check your internet connection or try again later.</source>
+        <translation type="unfinished">An internet connection is required for file conversion. Please check your internet connection or try again later.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="2"/>
+        <source>Something went wrong</source>
+        <translation type="unfinished">Something went wrong</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="2"/>
+        <source>Check your internet connection and try again.</source>
+        <translation type="unfinished">Check your internet connection and try again.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>One or more files could not be read</source>
+        <translation type="unfinished">One or more files could not be read</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Make sure the files still exist and that you have permission to open them.</source>
+        <translation type="unfinished">Make sure the files still exist and that you have permission to open them.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>This file could not be read</source>
+        <translation type="unfinished">This file could not be read</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Make sure the file still exists and that you have permission to open it.</source>
+        <translation type="unfinished">Make sure the file still exists and that you have permission to open it.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="2"/>
+        <source>The maximum file size is %1. Reduce the size of your file and try again.</source>
+        <translation type="unfinished">The maximum file size is %1. Reduce the size of your file and try again.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="2"/>
+        <source>This file is too large</source>
+        <translation type="unfinished">This file is too large</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>The maximum combined file size for all images is %1. Choose a smaller file or remove some images to continue.</source>
+        <translation type="unfinished">The maximum combined file size for all images is %1. Choose a smaller file or remove some images to continue.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Maximum file size exceeded</source>
+        <translation type="unfinished">Maximum file size exceeded</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>This file type is not compatible</source>
+        <translation type="unfinished">This file type is not compatible</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Make sure you’re importing a suitable PDF, image or audio file.</source>
+        <translation type="unfinished">Make sure you’re importing a suitable PDF, image or audio file.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Make sure you’re using a valid link from YouTube or Audio.com.</source>
+        <translation type="unfinished">Make sure you’re using a valid link from YouTube or Audio.com.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Make sure you’re using a valid link from YouTube.</source>
+        <translation type="unfinished">Make sure you’re using a valid link from YouTube.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Make sure you’re using a valid link from Audio.com.</source>
+        <translation type="unfinished">Make sure you’re using a valid link from Audio.com.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="4"/>
+        <source>Please use a compatible URL</source>
+        <translation type="unfinished">Please use a compatible URL</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Please select files of the same type</source>
+        <translation type="unfinished">Please select files of the same type</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Per conversion, you may select either one audio file, one PDF file, or multiple image files.</source>
+        <translation type="unfinished">Per conversion, you may select either one audio file, one PDF file, or multiple image files.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Please select a single PDF file</source>
+        <translation type="unfinished">Please select a single PDF file</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Only one PDF file can be converted at a time.</source>
+        <translation type="unfinished">Only one PDF file can be converted at a time.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>You can convert up to %n audio file(s) at a time. Remove some files and try again.</source>
+        <translation type="unfinished">
+            <numerusform>You can convert up to %n audio file(s) at a time. Remove some files and try again.</numerusform>
+            <numerusform>You can convert up to %n audio file(s) at a time. Remove some files and try again.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Too many files selected</source>
+        <translation type="unfinished">Too many files selected</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>You can convert up to %n image(s) at a time. Remove some images and try again.</source>
+        <translation type="unfinished">
+            <numerusform>You can convert up to %n image(s) at a time. Remove some images and try again.</numerusform>
+            <numerusform>You can convert up to %n image(s) at a time. Remove some images and try again.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Too many images selected</source>
+        <translation type="unfinished">Too many images selected</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Upload limit reached</source>
+        <translation type="unfinished">Upload limit reached</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>You’ve reached the limit for file conversions. Please try again later.</source>
+        <translation type="unfinished">You’ve reached the limit for file conversions. Please try again later.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>‘%1’ has finished processing and is ready to open.</source>
+        <translation type="unfinished">‘%1’ has finished processing and is ready to open.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Your score is ready!</source>
+        <translation type="unfinished">Your score is ready!</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <source>Open score</source>
+        <translation type="unfinished">Open score</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>We weren’t able to convert ‘%1’. Please try again with a better quality file.</source>
+        <translation type="unfinished">We weren’t able to convert ‘%1’. Please try again with a better quality file.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Error processing score</source>
+        <translation type="unfinished">Error processing score</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <source>Try another file</source>
+        <translation type="unfinished">Try another file</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>We weren’t able to upload ‘%1’. Check your internet connection and try again.</source>
+        <translation type="unfinished">We weren’t able to upload ‘%1’. Check your internet connection and try again.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>Error uploading score</source>
+        <translation type="unfinished">Error uploading score</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>We’re having trouble connecting to MuseScore.com.</source>
+        <translation type="unfinished">We’re having trouble connecting to MuseScore.com.</translation>
+    </message>
+    <message>
+        <location filename="src/project/internal/convertfiletoscorescenario.cpp" line="1"/>
+        <location filename="src/project/tests/convertfiletoscorescenario_tests.cpp" line="1"/>
+        <source>We’ll keep trying intermittently.</source>
+        <translation type="unfinished">We’ll keep trying intermittently.</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="2"/>
+        <source>%1 max</source>
+        <extracomment>%1 is a pre-formatted file size including units, e.g. &quot;20 MB max&quot;; shown as a short label/badge</extracomment>
+        <translation type="unfinished">%1 max</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>%1 max combined</source>
+        <extracomment>%1 is a pre-formatted file size including units, e.g. &quot;20 MB max combined&quot;; shown as a short label/badge</extracomment>
+        <translation type="unfinished">%1 max combined</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="2"/>
+        <source>Paste a link from %1 or %2 (beta)</source>
+        <extracomment>%1 and %2 are source names, e.g. &quot;YouTube&quot;; may include HTML markup (bold/link) depending on where this text is shown</extracomment>
+        <translation type="unfinished">Paste a link from %1 or %2 (beta)</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="4"/>
+        <source>Paste a link from %1 (beta)</source>
+        <extracomment>%1 is a source name, e.g. &quot;YouTube&quot;; may include HTML markup (bold/link) depending on where this text is shown</extracomment>
+        <translation type="unfinished">Paste a link from %1 (beta)</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>%n page(s) max.</source>
+        <extracomment>%n is the maximum number of pages; shown as a short label/badge, e.g. &quot;20 pages max&quot;</extracomment>
+        <translation type="unfinished">
+            <numerusform>%n page(s) max.</numerusform>
+            <numerusform>%n page(s) max.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="2"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="2"/>
+        <source>%n file(s) per conversion</source>
+        <translation type="unfinished">
+            <numerusform>%n file(s) per conversion</numerusform>
+            <numerusform>%n file(s) per conversion</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="3"/>
+        <source>PDF</source>
+        <translation type="unfinished">PDF</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>Max. %n image(s)</source>
+        <translation type="unfinished">
+            <numerusform>Max. %n image(s)</numerusform>
+            <numerusform>Max. %n image(s)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="2"/>
+        <source>Images</source>
+        <translation type="unfinished">Images</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>%1 format</source>
+        <extracomment>%1 is one or more file format names, e.g. &quot;MP3 format&quot; or &quot;MP3, WAV format&quot;</extracomment>
+        <translation type="unfinished">%1 format</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="2"/>
+        <source>Audio</source>
+        <translation type="unfinished">Audio</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>Or paste a link from %1 or %2 (beta)</source>
+        <extracomment>%1 and %2 are source names, e.g. &quot;YouTube&quot;, with HTML markup (bold/link)</extracomment>
+        <translation type="unfinished">Or paste a link from %1 or %2 (beta)</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="2"/>
+        <source>Or paste a link from %1 (beta)</source>
+        <extracomment>%1 is a source name, e.g. &quot;YouTube&quot;, with HTML markup (bold/link)</extracomment>
+        <translation type="unfinished">Or paste a link from %1 (beta)</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>“%1” cannot be used as a file name. Please choose a different name.</source>
+        <translation type="unfinished">“%1” cannot be used as a file name. Please choose a different name.</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="2"/>
+        <source>No, stay here</source>
+        <translation type="unfinished">No, stay here</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="2"/>
+        <source>Are you sure you want to cancel?</source>
+        <translation type="unfinished">Are you sure you want to cancel?</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="2"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>Your current selection will be lost.</source>
+        <translation type="unfinished">Your current selection will be lost.</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <source>Yes, go back</source>
+        <translation type="unfinished">Yes, go back</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="2"/>
+        <source>Are you sure you want to go back?</source>
+        <translation type="unfinished">Are you sure you want to go back?</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/filelistmodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/filelistmodel_tests.cpp" line="1"/>
+        <source>Images will be combined into one score in the order shown here</source>
+        <translation type="unfinished">Images will be combined into one score in the order shown here</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/filelistmodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/filelistmodel_tests.cpp" line="1"/>
+        <source>%1/%2 used</source>
+        <extracomment>%1 and %2 are pre-formatted file sizes including units, e.g. &quot;15 MB/20 MB used&quot;</extracomment>
+        <translation type="unfinished">%1/%2 used</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/TermsOfUseCheckBox.qml" line="1"/>
+        <source>Terms of Use</source>
+        <translation type="unfinished">Terms of Use</translation>
+    </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/TermsOfUseCheckBox.qml" line="1"/>
+        <source>I agree to the %1 and confirm my use doesn’t infringe anyone’s copyright or other rights.</source>
+        <extracomment>%1 is the &quot;Terms of Use&quot; link</extracomment>
+        <translation type="unfinished">I agree to the %1 and confirm my use doesn’t infringe anyone’s copyright or other rights.</translation>
     </message>
 </context>
 <context>
@@ -33066,7 +33712,7 @@ failed.</translation>
         <translation type="unfinished">A♯ minor</translation>
     </message>
     <message>
-        <location filename="src/project/qml/MuseScore/Project/internal/NewScore/additionalinfomodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/internal/NewScore/additionalinfomodel.cpp" line="2"/>
         <source>Open/Atonal</source>
         <translation type="unfinished">Open/Atonal</translation>
     </message>
@@ -33604,20 +34250,21 @@ failed.</translation>
         <translation type="unfinished">Direction</translation>
     </message>
     <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/CenterBetweenStavesSection.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/DirectionSection.qml" line="2"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/VoicesAndPositionSection.qml" line="2"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/VoicesAndPositionSection.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/ambituses/AmbitusSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/articulations/ArticulationSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/beams/BeamTypeSelector.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/bends/BendSettings.qml" line="3"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/chordsymbols/ChordSymbolSettings.qml" line="1"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/clefs/ClefSettings.qml" line="1"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="3"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/notes/internal/NoteheadTypeSelector.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/clefs/ClefSettings.qml" line="2"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="5"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/notes/internal/NoteheadTypeSelector.qml" line="2"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/notes/noteheads/HeadSettings.qml" line="2"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/ornaments/OrnamentSettings.qml" line="2"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/playcounttext/PlayCountSettings.qml" line="1"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/stafftype/StaffTypeSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/stafftype/StaffTypeSettings.qml" line="2"/>
         <source>Auto</source>
         <translation type="unfinished">Auto</translation>
     </message>
@@ -33659,7 +34306,7 @@ failed.</translation>
         <translation type="unfinished">Frame</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/FrameSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/FrameSettings.qml" line="2"/>
         <source>None</source>
         <comment>text frame type</comment>
         <translation type="unfinished">None</translation>
@@ -33729,8 +34376,10 @@ failed.</translation>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/PlacementSection.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/VoicesAndPositionSection.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/BoxLineSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/GradualTempoChangeSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/HairpinLineSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/internal/LineWithHooksCommonStyleSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/parts/PartsSettings.qml" line="1"/>
         <source>Position</source>
         <translation type="unfinished">Position</translation>
@@ -33741,7 +34390,9 @@ failed.</translation>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/articulations/ArticulationSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/bends/BendSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/frames/internal/VerticalGapsSection.qml" line="2"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/BoxLineSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/ChordBracketSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/internal/LineWithHooksCommonStyleSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/ornaments/OrnamentSettings.qml" line="1"/>
         <source>Above</source>
@@ -33753,7 +34404,9 @@ failed.</translation>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/articulations/ArticulationSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/bends/BendSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/frames/internal/VerticalGapsSection.qml" line="2"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/BoxLineSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/ChordBracketSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/internal/LineWithHooksCommonStyleSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/ornaments/OrnamentSettings.qml" line="1"/>
         <source>Below</source>
@@ -33832,21 +34485,21 @@ failed.</translation>
         <translation type="unfinished">Voice 4</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/VoicesAndPositionSection.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/CenterBetweenStavesSection.qml" line="1"/>
         <source>Center between staves</source>
         <translation type="unfinished">Center between staves</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/VoicesAndPositionSection.qml" line="1"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/CenterBetweenStavesSection.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="2"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/notes/noteheads/HeadSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/ornaments/OrnamentSettings.qml" line="1"/>
         <source>On</source>
         <translation type="unfinished">On</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/VoicesAndPositionSection.qml" line="1"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/common/CenterBetweenStavesSection.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="2"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/notes/noteheads/HeadSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/ornaments/OrnamentSettings.qml" line="1"/>
         <source>Off</source>
@@ -33866,6 +34519,16 @@ failed.</translation>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/emptystaves/EmptyStavesSection.qml" line="1"/>
         <source>Show empty staves</source>
         <translation type="unfinished">Show empty staves</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/general/appearance/internal/AppearanceOffsetSection.qml" line="2"/>
+        <source>Freeze current placement</source>
+        <translation type="unfinished">Freeze current placement</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/general/appearance/internal/AppearanceOffsetSection.qml" line="1"/>
+        <source>Turn off auto-place and freeze the selection’s current drawn position relative to the item’s anchor point.</source>
+        <translation type="unfinished">Turn off auto-place and freeze the selection’s current drawn position relative to the item’s anchor point.</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/general/appearance/internal/AppearanceOffsetSection.qml" line="1"/>
@@ -34067,6 +34730,16 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>System and page layout options are available in page view.</source>
+        <translation type="unfinished">System and page layout options are available in page view.</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Switch to page view</source>
+        <translation type="unfinished">Switch to page view</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
         <source>System</source>
         <translation type="unfinished">System</translation>
     </message>
@@ -34092,9 +34765,34 @@ failed.</translation>
         </translation>
     </message>
     <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="2"/>
+        <source>Move to</source>
+        <translation type="unfinished">Move to</translation>
+    </message>
+    <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
         <source>Move measures across systems</source>
         <translation type="unfinished">Move measures across systems</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Previous system</source>
+        <translation type="unfinished">Previous system</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Next system</source>
+        <translation type="unfinished">Next system</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Move to previous system</source>
+        <translation type="unfinished">Move to previous system</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Move to next system</source>
+        <translation type="unfinished">Move to next system</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
@@ -34139,8 +34837,28 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Previous page</source>
+        <translation type="unfinished">Previous page</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Next page</source>
+        <translation type="unfinished">Next page</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Move to previous page</source>
+        <translation type="unfinished">Move to previous page</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
         <source>Move system(s) to previous page</source>
         <translation type="unfinished">Move system(s) to previous page</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
+        <source>Move to next page</source>
+        <translation type="unfinished">Move to next page</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/systemlayout/SystemPageLayoutSection.qml" line="1"/>
@@ -34437,6 +35155,7 @@ failed.</translation>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/bends/BendSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/playcounttext/PlayCountSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/stafftype/StaffTypeSettings.qml" line="1"/>
         <source>Hide</source>
         <translation type="unfinished">Hide</translation>
     </message>
@@ -34657,12 +35376,12 @@ failed.</translation>
         <translation type="unfinished">Position relative to barline</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/clefs/ClefSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/clefs/ClefSettings.qml" line="2"/>
         <source>Before</source>
         <translation type="unfinished">Before</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/clefs/ClefSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/clefs/ClefSettings.qml" line="2"/>
         <source>After</source>
         <translation type="unfinished">After</translation>
     </message>
@@ -34876,6 +35595,7 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/frames/VerticalFrameSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/BoxLineSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/internal/HairpinStyleSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/spacers/SpacerSettings.qml" line="1"/>
         <source>Height</source>
@@ -35057,25 +35777,25 @@ failed.</translation>
         <translation type="unfinished">Minor</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="2"/>
         <source>Dorian</source>
         <comment>key signature mode</comment>
         <translation type="unfinished">Dorian</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="2"/>
         <source>Phrygian</source>
         <comment>key signature mode</comment>
         <translation type="unfinished">Phrygian</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="2"/>
         <source>Lydian</source>
         <comment>key signature mode</comment>
         <translation type="unfinished">Lydian</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="2"/>
         <source>Mixolydian</source>
         <comment>key signature mode</comment>
         <translation type="unfinished">Mixolydian</translation>
@@ -35093,10 +35813,45 @@ failed.</translation>
         <translation type="unfinished">Ionian</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="2"/>
         <source>Locrian</source>
         <comment>key signature mode</comment>
         <translation type="unfinished">Locrian</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <source>Jianpu numbering</source>
+        <translation type="unfinished">Jianpu numbering</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <source>Follow score key</source>
+        <translation type="unfinished">Follow score key</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <source>Jianpu tonal center</source>
+        <translation type="unfinished">Jianpu tonal center</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <source>Jianpu scale mode</source>
+        <extracomment>Musical mode (major, minor, dorian, phrygian, lydian, etc.)</extracomment>
+        <translation type="unfinished">Jianpu scale mode</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <source>Major (Ionian)</source>
+        <comment>key signature mode</comment>
+        <extracomment>mode of a key signature, not an interval; Ionian is an alternative name for this mode</extracomment>
+        <translation type="unfinished">Major (Ionian)</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
+        <source>Minor (Aeolian)</source>
+        <comment>key signature mode</comment>
+        <extracomment>mode of a key signature, not an interval; Aeolian is an alternative name for this mode</extracomment>
+        <translation type="unfinished">Minor (Aeolian)</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/ChordBracketSettings.qml" line="1"/>
@@ -35288,6 +36043,11 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="1"/>
+        <source>Mask over measure numbers</source>
+        <translation type="unfinished">Mask over measure numbers</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/SlurAndTieSettings.qml" line="1"/>
         <source>Minimum length</source>
         <translation type="unfinished">Minimum length</translation>
     </message>
@@ -35307,16 +36067,12 @@ failed.</translation>
         <translation type="unfinished">Align symbol with barline</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/measurerepeats/MeasureRepeatSettings.qml" line="1"/>
-        <source>Number position</source>
-        <translation type="unfinished">Number position</translation>
-    </message>
-    <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/mmrests/MMRestSettings.qml" line="1"/>
         <source>Show number</source>
         <translation type="unfinished">Show number</translation>
     </message>
     <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/measurerepeats/MeasureRepeatSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/mmrests/MMRestSettings.qml" line="1"/>
         <source>Number offset</source>
         <translation type="unfinished">Number offset</translation>
@@ -35333,7 +36089,7 @@ failed.</translation>
         <translation type="unfinished">Feathered beams</translation>
     </message>
     <message>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/notes/beams/BeamSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/notes/beams/BeamSettings.qml" line="2"/>
         <source>None</source>
         <comment>beam feathering type</comment>
         <translation type="unfinished">None</translation>
@@ -35669,6 +36425,7 @@ failed.</translation>
         <translation type="unfinished">Play count text</translation>
     </message>
     <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/keysignatures/KeySignatureSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/playcounttext/PlayCountSettings.qml" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/tremolobars/TremoloBarSettings.qml" line="1"/>
         <source>Custom</source>
@@ -35788,6 +36545,21 @@ failed.</translation>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/stafftype/StaffTypeSettings.qml" line="1"/>
         <source>7-shape (Walker)</source>
         <translation type="unfinished">7-shape (Walker)</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/stafftype/StaffTypeSettings.qml" line="1"/>
+        <source>Instrument label visibility</source>
+        <translation type="unfinished">Instrument label visibility</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/stafftype/StaffTypeSettings.qml" line="1"/>
+        <source>Long</source>
+        <translation type="unfinished">Long</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/stafftype/StaffTypeSettings.qml" line="1"/>
+        <source>Short</source>
+        <translation type="unfinished">Short</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/stafftype/StaffTypeSettings.qml" line="1"/>
@@ -36911,6 +37683,17 @@ failed.</translation>
         <source>System &amp; page layout</source>
         <translation type="unfinished">System &amp; page layout</translation>
     </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/BoxLineSettings.qml" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/internal/LineWithHooksCommonStyleSettings.qml" line="1"/>
+        <source>Center</source>
+        <translation type="unfinished">Center</translation>
+    </message>
+    <message>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/lines/boxlinesettingsmodel.cpp" line="1"/>
+        <source>Box</source>
+        <translation type="unfinished">Box</translation>
+    </message>
 </context>
 <context>
     <name>propertiespanel </name>
@@ -36975,23 +37758,151 @@ failed.</translation>
         <source>Define keyboard shortcut…</source>
         <translation type="unfinished">Define keyboard shortcut…</translation>
     </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NAVIGATION</source>
+        <translation type="unfinished">NAVIGATION</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>PLAYBACK</source>
+        <translation type="unfinished">PLAYBACK</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION PAGE</source>
+        <translation type="unfinished">NOTATION PAGE</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION</source>
+        <translation type="unfinished">NOTATION</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION: TAB</source>
+        <translation type="unfinished">NOTATION: TAB</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION: SELECTION</source>
+        <translation type="unfinished">NOTATION: SELECTION</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION: SINGLE SELECTION</source>
+        <translation type="unfinished">NOTATION: SINGLE SELECTION</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION: RANGE SELECTION</source>
+        <translation type="unfinished">NOTATION: RANGE SELECTION</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION: NOTE INPUT</source>
+        <translation type="unfinished">NOTATION: NOTE INPUT</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION: TEXT EDITING</source>
+        <translation type="unfinished">NOTATION: TEXT EDITING</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>NOTATION: AUTOMATION</source>
+        <translation type="unfinished">NOTATION: AUTOMATION</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>PROJECT</source>
+        <translation type="unfinished">PROJECT</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>APP</source>
+        <translation type="unfinished">APP</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>PALETTE</source>
+        <translation type="unfinished">PALETTE</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>INSTRUMENTS</source>
+        <translation type="unfinished">INSTRUMENTS</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>EXTENSIONS</source>
+        <translation type="unfinished">EXTENSIONS</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>AUDIO</source>
+        <translation type="unfinished">AUDIO</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>DOCK</source>
+        <translation type="unfinished">DOCK</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>WORKSPACE</source>
+        <translation type="unfinished">WORKSPACE</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>UPDATE</source>
+        <translation type="unfinished">UPDATE</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <location filename="src/web/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>DIAGNOSTICS</source>
+        <translation type="unfinished">DIAGNOSTICS</translation>
+    </message>
+    <message>
+        <location filename="src/appshell/internal/appshortcutsscopes.cpp" line="1"/>
+        <source>TESTFLOW</source>
+        <translation type="unfinished">TESTFLOW</translation>
+    </message>
 </context>
 <context>
     <name>staveSharingTest</name>
     <message>
-        <location filename="src/engraving/tests/stavesharing_tests.cpp" line="4"/>
+        <location filename="src/engraving/tests/stavesharing_tests.cpp" line="1"/>
         <source>Enable stave sharing</source>
         <translation type="unfinished">Enable stave sharing</translation>
     </message>
     <message>
         <location filename="src/engraving/tests/stavesharing_tests.cpp" line="1"/>
-        <source>Remove shared part</source>
-        <translation type="unfinished">Remove shared part</translation>
+        <source>Insert note</source>
+        <translation type="unfinished">Insert note</translation>
     </message>
     <message>
-        <location filename="src/engraving/tests/stavesharing_tests.cpp" line="2"/>
-        <source>Remove origin part</source>
-        <translation type="unfinished">Remove origin part</translation>
+        <location filename="src/engraving/tests/stavesharing_tests.cpp" line="1"/>
+        <source>Remove time</source>
+        <translation type="unfinished">Remove time</translation>
     </message>
 </context>
 <context>
@@ -37036,6 +37947,12 @@ failed.</translation>
         <source>Menu</source>
         <translation type="unfinished">Menu</translation>
     </message>
+    <message>
+        <location filename="src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="1"/>
+        <location filename="src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="1"/>
+        <source>Choose file</source>
+        <translation type="unfinished">Choose file</translation>
+    </message>
 </context>
 <context>
     <name>undoableAction</name>
@@ -37047,7 +37964,7 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/braille/internal/notationbraille.cpp" line="1"/>
-        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
+        <location filename="src/notation/internal/notationinteraction.cpp" line="2"/>
         <source>Add slur</source>
         <translation type="unfinished">Add slur</translation>
     </message>
@@ -37097,7 +38014,7 @@ failed.</translation>
         <translation type="unfinished">Toggle laissez vibrer</translation>
     </message>
     <message>
-        <location filename="src/engraving/editing/edit.cpp" line="1"/>
+        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
         <source>Enter rest</source>
         <translation type="unfinished">Enter rest</translation>
     </message>
@@ -37118,7 +38035,6 @@ failed.</translation>
         <translation type="unfinished">Corrupt score</translation>
     </message>
     <message>
-        <location filename="src/engraving/tests/voiceswitching_tests.cpp" line="1"/>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/modelwithvoiceandpositionoptions.cpp" line="1"/>
         <source>Change voice</source>
@@ -37127,14 +38043,14 @@ failed.</translation>
     <message>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/abstractelementpopupmodel.cpp" line="2"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/frames/verticalframesettingsmodel.cpp" line="1"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/propertiespanelabstractmodel.cpp" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/propertiespanelabstractmodel.cpp" line="2"/>
         <source>Edit %1</source>
         <translation type="unfinished">Edit %1</translation>
     </message>
     <message>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/frames/verticalframesettingsmodel.cpp" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="1"/>
-        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/propertiespanelabstractmodel.cpp" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/propertiespanelabstractmodel.cpp" line="2"/>
         <source>Reset %1</source>
         <translation type="unfinished">Reset %1</translation>
     </message>
@@ -37145,6 +38061,7 @@ failed.</translation>
         <translation type="unfinished">Edit style</translation>
     </message>
     <message>
+        <location filename="src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1"/>
         <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/emptystaves/emptystavesvisiblitysettingsmodel.cpp" line="1"/>
         <source>Hide empty staves</source>
         <translation type="unfinished">Hide empty staves</translation>
@@ -37268,89 +38185,62 @@ failed.</translation>
         <translation type="unfinished">Reset part</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Add/remove instruments</source>
         <translation type="unfinished">Add/remove instruments</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Remove instruments</source>
         <translation type="unfinished">Remove instruments</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Remove staves</source>
         <translation type="unfinished">Remove staves</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
-        <location filename="src/notation/internal/notationparts.cpp" line="2"/>
+        <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Add staff</source>
         <translation type="unfinished">Add staff</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Add linked staff</source>
         <translation type="unfinished">Add linked staff</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Replace instrument</source>
         <translation type="unfinished">Replace instrument</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Edit drumset</source>
         <translation type="unfinished">Edit drumset</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Add system markings</source>
         <translation type="unfinished">Add system markings</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Remove system markings</source>
         <translation type="unfinished">Remove system markings</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
-        <location filename="src/notation/internal/notationparts.cpp" line="1"/>
-        <source>Move system markings</source>
-        <translation type="unfinished">Move system markings</translation>
-    </message>
-    <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
-        <location filename="src/notation/internal/notationparts.cpp" line="1"/>
-        <source>Add system object layer below the bottom staff</source>
-        <translation type="unfinished">Add system object layer below the bottom staff</translation>
-    </message>
-    <message>
-        <location filename="src/notation/internal/masternotationparts.cpp" line="1"/>
-        <location filename="src/notation/internal/notationparts.cpp" line="1"/>
-        <source>Remove system object layer below the bottom staff</source>
-        <translation type="unfinished">Remove system object layer below the bottom staff</translation>
-    </message>
-    <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Toggle multimeasure rests</source>
         <translation type="unfinished">Toggle multimeasure rests</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Toggle empty staves</source>
         <translation type="unfinished">Toggle empty staves</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Enter full measure rest</source>
         <translation type="unfinished">Enter full measure rest</translation>
     </message>
@@ -37360,12 +38250,12 @@ failed.</translation>
         <translation type="unfinished">Mirror notehead</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Display concert pitch</source>
         <translation type="unfinished">Display concert pitch</translation>
     </message>
     <message>
-        <location filename="src/notationscene/internal/notationactioncontroller.cpp" line="1"/>
+        <location filename="src/notation/internal/notationcommandcontroller.cpp" line="1"/>
         <source>Display transposed</source>
         <translation type="unfinished">Display transposed</translation>
     </message>
@@ -37439,18 +38329,13 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
-        <source>Move lyrics</source>
-        <translation type="unfinished">Move lyrics</translation>
+        <source>Change leading space</source>
+        <translation type="unfinished">Change leading space</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
-        <source>Nudge element</source>
-        <translation type="unfinished">Nudge element</translation>
-    </message>
-    <message>
-        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
-        <source>Nudge</source>
-        <translation type="unfinished">Nudge</translation>
+        <source>Move items</source>
+        <translation type="unfinished">Move items</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
@@ -37513,11 +38398,6 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
-        <source>Paste</source>
-        <translation type="unfinished">Paste</translation>
-    </message>
-    <message>
-        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
@@ -37541,6 +38421,11 @@ failed.</translation>
         <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/dynamicpopupmodel.cpp" line="1"/>
         <source>Add hairpin</source>
         <translation type="unfinished">Add hairpin</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
+        <source>Add box</source>
+        <translation type="unfinished">Add box</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
@@ -37579,7 +38464,7 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
-        <location filename="src/notation/internal/notationnoteinput.cpp" line="1"/>
+        <location filename="src/notation/internal/notationnoteinput.cpp" line="2"/>
         <source>Add tuplet</source>
         <translation type="unfinished">Add tuplet</translation>
     </message>
@@ -37684,6 +38569,21 @@ failed.</translation>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
         <source>Apply page lock to selection</source>
         <translation type="unfinished">Apply page lock to selection</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
+        <source>Lock/unlock all pages</source>
+        <translation type="unfinished">Lock/unlock all pages</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
+        <source>Lock all systems and pages</source>
+        <translation type="unfinished">Lock all systems and pages</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
+        <source>Remove all layout breaks and locks</source>
+        <translation type="unfinished">Remove all layout breaks and locks</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
@@ -37850,6 +38750,12 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
+        <location filename="src/propertiespanel/qml/MuseScore/PropertiesPanel/general/appearance/appearancesettingsmodel.cpp" line="1"/>
+        <source>Freeze current placement</source>
+        <translation type="unfinished">Freeze current placement</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
         <source>Reset to default layout</source>
         <translation type="unfinished">Reset to default layout</translation>
     </message>
@@ -37864,14 +38770,9 @@ failed.</translation>
         <translation type="unfinished">Navigate to lyrics</translation>
     </message>
     <message>
-        <location filename="src/notation/internal/notationinteraction.cpp" line="2"/>
+        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
         <source>Navigate to next syllable</source>
         <translation type="unfinished">Navigate to next syllable</translation>
-    </message>
-    <message>
-        <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
-        <source>Add partial lyrics dash</source>
-        <translation type="unfinished">Add partial lyrics dash</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
@@ -37897,11 +38798,6 @@ failed.</translation>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
         <source>Navigate to figured bass</source>
         <translation type="unfinished">Navigate to figured bass</translation>
-    </message>
-    <message>
-        <location filename="src/notation/internal/notationinteraction.cpp" line="4"/>
-        <source>Enter lyrics extension line</source>
-        <translation type="unfinished">Enter lyrics extension line</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationinteraction.cpp" line="1"/>
@@ -38083,6 +38979,21 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationparts.cpp" line="1"/>
+        <source>Create shared staves</source>
+        <translation type="unfinished">Create shared staves</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationparts.cpp" line="1"/>
+        <source>Add to shared staves</source>
+        <translation type="unfinished">Add to shared staves</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationparts.cpp" line="1"/>
+        <source>Ungroup shared staves</source>
+        <translation type="unfinished">Ungroup shared staves</translation>
+    </message>
+    <message>
+        <location filename="src/notation/internal/notationparts.cpp" line="1"/>
         <source>Show voice %1</source>
         <translation type="unfinished">Show voice %1</translation>
     </message>
@@ -38251,12 +39162,21 @@ failed.</translation>
         <source>Transpose harmony</source>
         <translation type="unfinished">Transpose harmony</translation>
     </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/stavesharingchangepopupmodel.cpp" line="1"/>
+        <source>Reset stave sharing change</source>
+        <translation type="unfinished">Reset stave sharing change</translation>
+    </message>
+    <message>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/elementpopups/stavesharingchangepopupmodel.cpp" line="1"/>
+        <source>Change stave sharing mapping</source>
+        <translation type="unfinished">Change stave sharing mapping</translation>
+    </message>
 </context>
 <context>
     <name>workspace</name>
     <message>
-        <location filename="src/appshell/qml/MuseScore/AppShell/notationstatusbarmodel.cpp" line="1"/>
-        <location filename="src/web/appshell/view/notationstatusbarmodel.cpp" line="1"/>
+        <location filename="src/notationscene/qml/MuseScore/NotationScene/notationstatusbarmodel.cpp" line="1"/>
         <source>Workspace:</source>
         <translation type="unfinished">Workspace:</translation>
     </message>
