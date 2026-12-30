@@ -20,54 +20,139 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#ifndef MU_APPSHELL_APPSHELLTYPES_H
-#define MU_APPSHELL_APPSHELLTYPES_H
+#include "appshellmodule.h"
 
-#include <QString>
+#include <QTimer>
 
-#include "global/types/uri.h"
+#include "qml/MuseScore/AppShell/androidupdater.h"
 
-namespace mu::appshell {
-using DockName = QString;
+#include <QQmlEngine>
+#include <string>
 
-inline const muse::Uri HOME_URI("musescore://home");
-inline const muse::Uri NOTATION_URI("musescore://notation");
+#include "modularity/ioc.h"
 
-// Panels:
-static const DockName PALETTES_PANEL_NAME("palettesPanel");
-static const DockName LAYOUT_PANEL_NAME("instrumentsPanel"); // old name for backwards compatibility
-static const DockName INSPECTOR_PANEL_NAME("inspectorPanel");
-static const DockName SELECTION_FILTERS_PANEL_NAME("selectionFiltersPanel");
-static const DockName UNDO_HISTORY_PANEL_NAME("undoHistoryPanel");
+#include "ui/iuiactionsregister.h"
+#include "ui/iinteractiveuriregister.h"
 
-static const DockName NOTATION_NAVIGATOR_PANEL_NAME("notationNavigatorPanel");
-static const DockName NOTATION_BRAILLE_PANEL_NAME("notationBraillePanel");
+#include "internal/applicationuiactions.h"
+#include "internal/applicationactioncontroller.h"
+#include "internal/appshellconfiguration.h"
+#include "internal/startupscenario.h"
+#include "internal/applicationactioncontroller.h"
+#include "internal/sessionsmanager.h"
 
-static const DockName MIXER_PANEL_NAME("mixerPanel");
-static const DockName PIANO_KEYBOARD_PANEL_NAME("pianoKeyboardPanel");
-static const DockName TIMELINE_PANEL_NAME("timelinePanel");
-static const DockName DRUMSET_PANEL_NAME("drumsetPanel");
-static const DockName PERCUSSION_PANEL_NAME("percussionPanel");
-static const DockName AUDIO_PANEL_NAME("audioPanel");
+#ifdef Q_OS_MAC
+#include "internal/platform/macos/macosappmenumodelhook.h"
+#else
+#include "internal/iappmenumodelhook.h"
+#endif
 
-// Toolbars:
-static const DockName NOTATION_TOOLBAR_NAME("notationToolBar");
-static const DockName UNDO_REDO_TOOLBAR_NAME("undoRedoToolBar");
-static const DockName NOTE_INPUT_BAR_NAME("noteInputBar");
-static const DockName PLAYBACK_TOOLBAR_NAME("playbackToolBar");
-static const DockName EXTENSIONS_TOOLBAR_NAME("extensionsToolBar");
+using namespace mu::appshell;
+using namespace muse;
+using namespace muse::modularity;
+using namespace muse::ui;
+using namespace muse::dock;
 
-// Other:
-static const DockName NOTATION_STATUSBAR_NAME("notationStatusBar");
+static const std::string mname("appshell");
 
-enum class StartupModeType
+std::string AppShellModule::moduleName() const
 {
-    StartEmpty,
-    ContinueLastSession,
-    StartWithNewScore,
-    StartWithScore,
-    Recovery
-};
+    return mname;
 }
 
-#endif // MU_APPSHELL_APPSHELLTYPES_H
+void AppShellModule::registerExports()
+{
+    m_appShellConfiguration = std::make_shared<AppShellConfiguration>(iocContext());
+    m_sessionsManager = std::make_shared<SessionsManager>(iocContext());
+
+    ioc()->registerExport<IAppShellConfiguration>(moduleName(), m_appShellConfiguration);
+    ioc()->registerExport<IStartupScenario>(moduleName(), new StartupScenario(iocContext()));
+    ioc()->registerExport<ISessionsManager>(moduleName(), m_sessionsManager);
+
+#ifdef Q_OS_MAC
+    ioc()->registerExport<IAppMenuModelHook>(moduleName(), std::make_shared<MacOSAppMenuModelHook>());
+#else
+    ioc()->registerExport<IAppMenuModelHook>(moduleName(), std::make_shared<AppMenuModelHookStub>());
+#endif
+}
+
+void AppShellModule::resolveImports()
+{
+    auto ir = ioc()->resolve<IInteractiveUriRegister>(moduleName());
+    if (ir) {
+        ir->registerPageUri(Uri("musescore://home"));
+        ir->registerPageUri(Uri("musescore://notation"));
+        ir->registerPageUri(Uri("musescore://notation/review"));
+        ir->registerPageUri(Uri("musescore://sequencer"));
+        ir->registerPageUri(Uri("musescore://publish"));
+        ir->registerPageUri(Uri("musescore://devtools"));
+
+        ir->registerQmlUri(Uri("musescore://about/musescore"), "MuseScore.AppShell", "AboutDialog");
+        ir->registerQmlUri(Uri("musescore://about/musicxml"), "MuseScore.AppShell", "AboutMusicXMLDialog");
+        ir->registerQmlUri(Uri("musescore://help/local"), "MuseScore.AppShell", "HelpDialog");
+        ir->registerQmlUri(Uri("musescore://welcomedialog"), "MuseScore.AppShell", "WelcomeDialog");
+        ir->registerQmlUri(Uri("musescore://firstLaunchSetup"), "MuseScore.AppShell", "FirstLaunchSetupDialog");
+    }
+}
+
+void AppShellModule::onPreInit(const IApplication::RunMode&)
+{
+}
+
+void AppShellModule::onInit(const IApplication::RunMode&)
+{
+    m_appShellConfiguration->init();
+    m_sessionsManager->init();
+
+#ifdef Q_OS_ANDROID
+    QTimer::singleShot(2500, qApp, []() {
+        AndroidUpdater::instance()->checkForUpdateSilent();
+    });
+#endif
+}
+
+void AppShellModule::onAllInited(const IApplication::RunMode&)
+{
+    //! NOTE: process QEvent::FileOpen as early as possible if it was postponed
+#ifdef Q_OS_MACOS
+    qApp->processEvents();
+#endif
+}
+
+void AppShellModule::onDeinit()
+{
+    m_sessionsManager->deinit();
+}
+
+// Session
+muse::modularity::IContextSetup* AppShellModule::newContext(const muse::modularity::ContextPtr& ctx) const
+{
+    return new AppShellContext(ctx);
+}
+
+void AppShellContext::registerExports()
+{
+    m_applicationActionController = std::make_shared<ApplicationActionController>(iocContext());
+    m_applicationUiActions = std::make_shared<ApplicationUiActions>(m_applicationActionController, iocContext());
+}
+
+void AppShellContext::resolveImports()
+{
+    auto ar = ioc()->resolve<muse::ui::IUiActionsRegister>(mname);
+    if (ar) {
+        ar->reg(m_applicationUiActions);
+    }
+}
+
+void AppShellContext::onPreInit(const muse::IApplication::RunMode&)
+{
+    m_applicationActionController->preInit();
+}
+
+void AppShellContext::onInit(const muse::IApplication::RunMode& mode)
+{
+    if (mode == IApplication::RunMode::GuiApp) {
+        m_applicationUiActions->init();
+        m_applicationActionController->init();
+    }
+}
