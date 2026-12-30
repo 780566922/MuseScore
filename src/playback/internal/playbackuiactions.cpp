@@ -174,6 +174,20 @@ const UiActionList PlaybackUiActions::s_settingsActions = {
              IconCode::Code::COUNT_IN,
              Checkable::Yes
              ),
+    UiAction("attach-audio-clip",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "添加音频文件…"),
+             TranslatableString("action", "为当前乐谱添加伴奏音频并随乐谱播放"),
+             IconCode::Code::AUDIO
+             ),
+    UiAction("detach-audio-clip",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "移除音频文件"),
+             TranslatableString("action", "移除随乐谱播放的音频文件"),
+             IconCode::Code::NONE
+             ),
 };
 
 const UiActionList PlaybackUiActions::s_loopBoundaryActions = {

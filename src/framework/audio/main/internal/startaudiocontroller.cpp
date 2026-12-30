@@ -242,6 +242,13 @@ void StartAudioController::startAudioProcessing(const IApplication::RunMode& mod
                 once = true;
             }
 
+            //! NOTE Promise bodies (e.g. SequencePlayer::prepareToPlay) are queued
+            //! to the thread that created them (this engine thread) and are only
+            //! executed by async::processMessages. Without this call playback
+            //! stays stuck in Preparing forever (same reason the worker loops
+            //! below call processMessages on every iteration).
+            async::processMessages();
+
             m_rpcChannel->process();
             m_engineController->process(procDest, (unsigned)procSamplesPerChannel);
         }

@@ -42,8 +42,10 @@ ApplicationWindow {
     width: 1150
     height: 800
 
-    minimumWidth: 1050
-    minimumHeight: 500
+    // Desktop has a fixed minimum layout width; on Android the window fills the
+    // screen, including small phones, so keep only a sane touch minimum.
+    minimumWidth: Qt.platform.os === "android" ? 320 : 1050
+    minimumHeight: Qt.platform.os === "android" ? 400 : 500
 
     visible: false
 
@@ -56,6 +58,10 @@ ApplicationWindow {
 
     MainWindowTitleProvider {
         id: titleProvider
+    }
+
+    AboutModel {
+        notifyOnSilentUpdate: true
     }
 
     MainWindowBridge {

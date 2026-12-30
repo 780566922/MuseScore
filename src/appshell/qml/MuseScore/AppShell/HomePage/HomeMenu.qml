@@ -62,9 +62,11 @@ Item {
         spacing: 0
 
         AccountInfoButton {
+            // The Android build is offline: account / cloud features are disabled.
+            visible: Qt.platform.os !== "android"
             Layout.fillWidth: true
-            Layout.preferredHeight: 60
-            Layout.topMargin: 20
+            Layout.preferredHeight: visible ? 60 : 0
+            Layout.topMargin: visible ? 20 : 0
 
             navigation.name: "AccountInfo"
             navigation.panel: navPanel
@@ -87,12 +89,14 @@ Item {
             orientation: ListView.Vertical
             spacing: 0
 
-            model: [
-                { "name": "scores", "title": qsTrc("appshell", "Scores"), "iconCode": IconCode.MUSIC_NOTES },
-                { "name": "extensions", "title": qsTrc("appshell", "Plugins"), "iconCode":  IconCode.PLUGIN },
-                { "name": "musesounds", "title": qsTrc("appshell", "MuseSounds"), "iconCode": IconCode.PLAY },
-                { "name": "learn", "title": qsTrc("appshell", "Learn"), "iconCode":  IconCode.MORTAR_BOARD }
-            ]
+            model: Qt.platform.os === "android"
+                ? [ { "name": "scores", "title": qsTrc("appshell", "Scores"), "iconCode": IconCode.MUSIC_NOTES } ]
+                : [
+                    { "name": "scores", "title": qsTrc("appshell", "Scores"), "iconCode": IconCode.MUSIC_NOTES },
+                    { "name": "extensions", "title": qsTrc("appshell", "Plugins"), "iconCode":  IconCode.PLUGIN },
+                    { "name": "musesounds", "title": qsTrc("appshell", "MuseSounds"), "iconCode": IconCode.PLAY },
+                    { "name": "learn", "title": qsTrc("appshell", "Learn"), "iconCode":  IconCode.MORTAR_BOARD }
+                ]
 
             currentIndex: 0
 

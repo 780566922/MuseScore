@@ -27,6 +27,7 @@
 #include "modularity/imodulesetup.h"
 
 namespace mu::playback {
+class AudioClipResolver;
 class PlaybackConfiguration;
 class PlaybackController;
 class PlaybackUiActions;
@@ -41,6 +42,7 @@ public:
     void onInit(const muse::IApplication::RunMode& mode) override;
 
 private:
+    std::shared_ptr<AudioClipResolver> m_audioClipResolver;
     std::shared_ptr<PlaybackConfiguration> m_configuration;
     std::shared_ptr<PlaybackController> m_playbackController;
     std::shared_ptr<PlaybackUiActions> m_playbackUiActions;

@@ -31,8 +31,15 @@ StyledDialogView {
 
     title: qsTrc("appshell/gettingstarted", "Getting started")
 
-    contentWidth: 576
-    contentHeight: 384
+    // InteractiveProvider may inject this initial property when opening dialogs.
+    property bool floating: false
+
+    contentWidth: Qt.platform.os === "android"
+        ? Math.min(576, Math.max(280, (ui.rootItem ? ui.rootItem.width : 576) - 24))
+        : 576
+    contentHeight: Qt.platform.os === "android"
+        ? Math.min(384, Math.max(320, (ui.rootItem ? ui.rootItem.height : 384) - 24))
+        : 384
 
     margins: 20
 

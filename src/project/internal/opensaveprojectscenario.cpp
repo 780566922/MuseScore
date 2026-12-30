@@ -140,6 +140,10 @@ RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(INotationProjectP
 
 RetVal<SaveLocationType> OpenSaveProjectScenario::saveLocationType() const
 {
+#ifdef Q_OS_ANDROID
+    // No cloud module on Android; always save locally via the SAF picker.
+    return RetVal<SaveLocationType>::make_ok(SaveLocationType::Local);
+#else
     bool shouldAsk = configuration()->shouldAskSaveLocationType();
     SaveLocationType lastUsed = configuration()->lastUsedSaveLocationType();
     if (!shouldAsk && lastUsed != SaveLocationType::Undefined) {
@@ -147,6 +151,7 @@ RetVal<SaveLocationType> OpenSaveProjectScenario::saveLocationType() const
     }
 
     return askSaveLocationType();
+#endif
 }
 
 RetVal<SaveLocationType> OpenSaveProjectScenario::askSaveLocationType() const

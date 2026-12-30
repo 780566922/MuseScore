@@ -337,6 +337,13 @@ bool StateDragging::handleMouseButtonRelease(QPoint globalPos, int modifiers)
 {
     qCDebug(state) << "StateDragging: handleMouseButtonRelease";
 
+    if (!q->m_windowBeingDragged) {
+        // Reentrant event while onEntry() is still setting the drag up
+        // (e.g. touch events processed synchronously by the windowing system
+        // while the floating window is created/shown). Nothing to do yet.
+        return true;
+    }
+
     FloatingWindow *floatingWindow = q->m_windowBeingDragged->floatingWindow();
     if (!floatingWindow) {
         // It was deleted externally
@@ -367,6 +374,14 @@ bool StateDragging::handleMouseButtonRelease(QPoint globalPos, int modifiers)
 
 bool StateDragging::handleMouseMove(QPoint globalPos, int modifiers)
 {
+    if (!q->m_windowBeingDragged) {
+        // Reentrant event while onEntry() is still setting the drag up:
+        // on some platforms (Android) showing the floating window processes
+        // pending touch events synchronously, which can re-enter the drag
+        // state machine before m_windowBeingDragged is assigned.
+        return true;
+    }
+
     FloatingWindow *fw = q->m_windowBeingDragged->floatingWindow();
     if (!fw) {
         qCDebug(state) << "Canceling drag, window was deleted";

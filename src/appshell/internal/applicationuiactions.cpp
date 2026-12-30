@@ -81,6 +81,12 @@ const UiActionList ApplicationUiActions::m_actions = {
              TranslatableString("action", "Online &handbook"),
              TranslatableString("action", "Open online handbook")
              ),
+    UiAction("android-check-update",
+             mu::context::UiCtxAny,
+             mu::context::CTX_ANY,
+             TranslatableString("action", "Check for &updates"),
+             TranslatableString("action", "Check for application updates")
+             ),
     UiAction("ask-help",
              mu::context::UiCtxAny,
              mu::context::CTX_ANY,
@@ -292,25 +298,37 @@ ApplicationUiActions::ApplicationUiActions(std::shared_ptr<ApplicationActionCont
 
 void ApplicationUiActions::init()
 {
-    mainWindow()->isFullScreenChanged().onNotify(this, [this]() {
-        m_actionCheckedChanged.send({ FULL_SCREEN_CODE });
-    });
+    // Some of these services are not registered on platforms where the corresponding
+    // desktop modules (dock window, braille, multi-window) are disabled.
+    if (auto mw = mainWindow()) {
+        mw->isFullScreenChanged().onNotify(this, [this]() {
+            m_actionCheckedChanged.send({ FULL_SCREEN_CODE });
+        });
+    }
 
-    configuration()->isNotationNavigatorVisibleChanged().onNotify(this, [this]() {
-        m_actionCheckedChanged.send({ TOGGLE_NAVIGATOR_ACTION_CODE });
-    });
+    if (auto cfg = configuration()) {
+        cfg->isNotationNavigatorVisibleChanged().onNotify(this, [this]() {
+            m_actionCheckedChanged.send({ TOGGLE_NAVIGATOR_ACTION_CODE });
+        });
+    }
 
-    brailleConfiguration()->braillePanelEnabledChanged().onNotify(this, [this]() {
-        m_actionCheckedChanged.send({ TOGGLE_BRAILLE_ACTION_CODE });
-    });
+    if (auto brailleCfg = brailleConfiguration()) {
+        brailleCfg->braillePanelEnabledChanged().onNotify(this, [this]() {
+            m_actionCheckedChanged.send({ TOGGLE_BRAILLE_ACTION_CODE });
+        });
+    }
 
-    dockWindowProvider()->windowChanged().onNotify(this, [this]() {
-        listenOpenedDocksChanged(dockWindowProvider()->window());
-    });
+    if (auto dockProvider = dockWindowProvider()) {
+        dockProvider->windowChanged().onNotify(this, [this]() {
+            listenOpenedDocksChanged(dockWindowProvider() ? dockWindowProvider()->window() : nullptr);
+        });
+    }
 
-    notationSceneConfiguration()->useNewPercussionPanelChanged().onNotify(this, [this]() {
-        m_actionEnabledChanged.send({ TOGGLE_PERCUSSION_PANEL_ACTION_CODE });
-    });
+    if (auto sceneCfg = notationSceneConfiguration()) {
+        sceneCfg->useNewPercussionPanelChanged().onNotify(this, [this]() {
+            m_actionEnabledChanged.send({ TOGGLE_PERCUSSION_PANEL_ACTION_CODE });
+        });
+    }
 }
 
 void ApplicationUiActions::listenOpenedDocksChanged(IDockWindow* window)

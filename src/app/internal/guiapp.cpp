@@ -363,6 +363,8 @@ muse::modularity::ContextPtr GuiApp::setupNewContext()
     QString platform = "mac";
 #elif defined(Q_OS_WIN)
     QString platform = "win";
+#elif defined(Q_OS_ANDROID)
+    QString platform = "android";
 #else
     QString platform = "linux";
 #endif

@@ -42,7 +42,10 @@ DockWindow {
 
     onPageLoaded: {
         interactiveProvider.onPageOpened()
-        window.opacity = 1.0
+        // The Android QPA plugin does not support setting window opacity.
+        if (Qt.platform.os !== "android") {
+            window.opacity = 1.0
+        }
     }
 
     InteractiveProvider {

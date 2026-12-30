@@ -54,6 +54,7 @@ private:
     static void errorCallback(AAudioStream* stream, void* userData, aaudio_result_t error);
 
     AAudioStream* m_stream = nullptr;
+    Spec m_callbackSpec; // must outlive the AAudio data callback
     Spec m_activeSpec;
     async::Channel<Spec> m_activeSpecChanged;
     async::Notification m_availableOutputDevicesChanged;

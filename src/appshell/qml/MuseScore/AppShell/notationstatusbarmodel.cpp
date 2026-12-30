@@ -90,7 +90,12 @@ void NotationStatusBarModel::init()
     TRACEFUNC;
 
     m_concertPitchItem = makeMenuItem(TOGGLE_CONCERT_PITCH_CODE);
+#ifdef MUSE_MODULE_WORKSPACE
     m_currentWorkspaceItem = makeMenuItem(SELECT_WORKSPACE_CODE);
+#else
+    // No workspace actions are registered when the workspace module is disabled.
+    m_currentWorkspaceItem = new muse::uicomponents::MenuItem(this);
+#endif
 
     setNotation(context()->currentNotation());
 

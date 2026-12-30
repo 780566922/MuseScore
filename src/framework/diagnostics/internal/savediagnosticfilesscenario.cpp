@@ -23,6 +23,7 @@
 #include "savediagnosticfilesscenario.h"
 
 #include <QCursor>
+#include <QFile>
 #include <QGuiApplication>
 
 #include "diagnosticfileswriter.h"
@@ -68,6 +69,14 @@ Ret SaveDiagnosticFilesScenario::saveDiagnosticFiles()
     if (!ret) {
         return ret;
     }
+
+#ifdef Q_OS_ANDROID
+    // SAF save: copy the staged zip back to the picked document before revealing it.
+    if (!interactive()->commitAndroidSafSave(path)) {
+        return make_ret(Ret::Code::UnknownError);
+    }
+    QFile::remove(path.toQString());
+#endif
 
     interactive()->revealInFileBrowser(path);
 

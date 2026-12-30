@@ -262,6 +262,16 @@ Ret ProjectActionsController::openProject(const muse::io::path_t& givenPath, con
         return make_ret(Ret::Code::Ok);
     }
 
+    #ifdef Q_OS_ANDROID
+    //! Android has a single window and no multi-window support: replace the
+    //! currently open score instead of asking a stub provider for a new window
+    //! (which silently drops the request).
+    if (globalContext()->currentProject()) {
+        if (!closeOpenedProject()) {
+            return make_ret(Ret::Code::Cancel);
+        }
+    }
+#else
     //! Step 4. Check, if a any project is already open in the current window,
     //! then create a new instance
     if (globalContext()->currentProject()) {
@@ -275,6 +285,7 @@ Ret ProjectActionsController::openProject(const muse::io::path_t& givenPath, con
         multiwindowsProvider()->openNewWindow(args);
         return make_ret(Ret::Code::Ok);
     }
+#endif
 
     //! Step 5. If it's a cloud project, download the latest version
     if (configuration()->isCloudProject(actualPath) && !configuration()->isLegacyCloudProject(actualPath)) {
@@ -693,6 +704,13 @@ void ProjectActionsController::newProject()
     };
 
     if (globalContext()->currentProject()) {
+#ifdef Q_OS_ANDROID
+        // Single-window build: close the current score (asking to save if dirty)
+        // and create the new one in this window.
+        if (!closeOpenedProject()) {
+            return;
+        }
+#else
         if (multiwindowsProvider()->isHasWindowWithoutProject()) {
             multiwindowsProvider()->activateWindowWithoutProject({ "file-new" });
             return;
@@ -701,6 +719,7 @@ void ProjectActionsController::newProject()
         args << "--session-type" << "start-with-new";
         multiwindowsProvider()->openNewWindow(args);
         return;
+#endif
     }
 
     auto promise = interactive()->open(NEW_SCORE_URI);
@@ -1026,6 +1045,22 @@ bool ProjectActionsController::saveProjectLocally(const muse::io::path_t& filePa
         }
         return false;
     }
+
+#ifdef Q_OS_ANDROID
+    // SAF file dialogs return content:// URIs; the actual save happens in an
+    // app-private staging file, then the finished bytes are written to the URI.
+    // For a plain Save the filePath argument is empty and project->save() has
+    // written to the project's current (staged) path instead.
+    if (ret) {
+        const io::path_t savedPath = filePath.empty() ? project->path() : filePath;
+        ret = interactive()->commitAndroidSafSave(savedPath);
+        if (!ret) {
+            LOGE() << ret.toString();
+            warnScoreCouldnotBeSaved(ret);
+            return false;
+        }
+    }
+#endif
 
     if (saveMode == SaveMode::Save) {
         ret = extensionsProvider()->performPoint(EXEC_ONPOST_PROJECT_SAVED);
@@ -1911,6 +1946,13 @@ void ProjectActionsController::printScore()
 {
     INotationPtr notation = globalContext()->currentNotation();
     if (!notation) {
+        return;
+    }
+
+    // Without the print module the provider is not registered at all.
+    if (!printProvider()) {
+        interactive()->warning(muse::trc("project", "Printing is not available"),
+                               muse::trc("project", "This build does not include printing support. Export the score to PDF instead."));
         return;
     }
 

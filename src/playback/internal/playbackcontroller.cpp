@@ -29,6 +29,9 @@
 #include "playbacktypes.h"
 
 #include "engraving/dom/masterscore.h"
+#include "engraving/dom/measure.h"
+#include "notation/iaudioclipwaveprovider.h"
+#include "notation/inotationelements.h"
 #include "engraving/dom/stafftext.h"
 #include "engraving/dom/utils.h"
 #include "engraving/dom/factory.h"
@@ -70,6 +73,9 @@ static const ActionCode REPEAT_CODE("repeat");
 static const ActionCode PLAY_CHORD_SYMBOLS_CODE("play-chord-symbols");
 static const ActionCode PLAYBACK_SETUP("playback-setup");
 static const ActionCode TOGGLE_HEAR_PLAYBACK_WHEN_EDITING_CODE("toggle-hear-playback-when-editing");
+static const ActionCode ATTACH_AUDIO_CLIP_CODE("attach-audio-clip");
+static const ActionCode DETACH_AUDIO_CLIP_CODE("detach-audio-clip");
+static const ActionCode MOVE_AUDIO_CLIP_CODE("move-audio-clip");
 
 static AudioOutputParams makeReverbOutputParams()
 {
@@ -128,6 +134,22 @@ void PlaybackController::init()
     dispatcher()->reg(this, PLAYBACK_SETUP, this, &PlaybackController::openPlaybackSetupDialog);
     dispatcher()->reg(this, TOGGLE_HEAR_PLAYBACK_WHEN_EDITING_CODE, this, &PlaybackController::toggleHearPlaybackWhenEditing);
     dispatcher()->reg(this, "playback-reload-cache", this, &PlaybackController::reloadPlaybackCache);
+    dispatcher()->reg(this, ATTACH_AUDIO_CLIP_CODE, [this](const ActionData& args) {
+        io::path_t path = args.count() > 0 ? args.arg<io::path_t>(0) : io::path_t();
+        if (path.empty()) {
+            std::vector<std::string> filters = { "*.wav", "*.wave", "*.ogg", "*.oga", "*.flac", "*.m4a", "*.mp3" };
+            path = interactive()->selectOpeningFileSync(muse::trc("playback", "Attach an audio file"), "", filters);
+        }
+        if (!path.empty()) {
+            attachAudioClip(path);
+        }
+    });
+    dispatcher()->reg(this, DETACH_AUDIO_CLIP_CODE, this, &PlaybackController::detachAudioClip);
+    dispatcher()->reg(this, MOVE_AUDIO_CLIP_CODE, [this](const ActionData& args) {
+        if (args.count() > 0) {
+            moveAudioClip(args.arg<int>(0));
+        }
+    });
 
     m_onlineSoundsController->regActions();
 
@@ -1331,9 +1353,188 @@ void PlaybackController::setupNewCurrentSequence(const TrackSequenceId sequenceI
 
     subscribeOnAudioParamsChanges();
     setupSequenceTracks();
+    setupAudioClipTrack();
     setupSequencePlayer();
 
     m_currentSequenceIdChanged.notify();
+}
+
+void PlaybackController::setupAudioClipTrack()
+{
+    if (!audioClipResolver() || !audioSettings()) {
+        return;
+    }
+
+    const project::AudioClipInfo& clip = audioSettings()->audioClip();
+    const ByteArray data = audioSettings()->audioClipData();
+
+    if (!clip.isValid() || data.empty()) {
+        return;
+    }
+
+    const AudioResourceId resourceId = clip.fileName.toStdString();
+    audioClipResolver()->setClipData(resourceId, data, audioClipStartSec(clip.startTick), clip.inOffset, clip.outOffset);
+
+    AudioResourceMeta meta;
+    meta.id = resourceId;
+    meta.vendor = "MuseScore";
+    meta.type = AudioResourceType::AudioFile;
+
+    mpe::PlaybackData playbackData;
+    playbackData.setupData.id = u"audio_file";
+    playbackData.setupData.category = mpe::SoundCategory::Percussions;
+
+    AudioInputParams inParams;
+    inParams.resourceMeta = meta;
+    AudioOutputParams outParams = audioSettings()->audioClipOutputParams();
+
+    playback()->addTrack(m_currentSequenceId, muse::trc("playback", "Audio"), std::move(playbackData),
+                         AudioParams { std::move(inParams), std::move(outParams) })
+    .onResolve(this, [this](const TrackId trackId, const AudioParams&) {
+        m_audioClipTrackId = trackId;
+        m_trackAdded.send(trackId);
+    })
+    .onReject(this, [](int code, const std::string& msg) {
+        LOGE() << "can't add the audio clip track, code: [" << code << "] " << msg;
+    });
+
+    m_clipWaveChanged.notify();
+}
+
+muse::audio::secs_t PlaybackController::audioClipStartSec(int startTick) const
+{
+    const mu::notation::INotationPlaybackPtr playback = notationPlayback();
+    if (!playback) {
+        return 0.0;
+    }
+
+    const muse::RetVal<muse::midi::tick_t> playedTick = playback->playPositionTickByRawTick(startTick);
+    const muse::midi::tick_t tick = playedTick.ret ? playedTick.val : startTick;
+
+    return playedTickToSecs(int(tick));
+}
+
+muse::Ret PlaybackController::attachAudioClip(const muse::io::path_t& path)
+{
+    if (!audioSettings() || !audioClipResolver() || !fileSystem()) {
+        return muse::make_ret(muse::Ret::Code::UnknownError);
+    }
+
+    muse::RetVal<ByteArray> data = fileSystem()->readFile(path);
+    if (!data.ret) {
+        LOGE() << "unable to read the audio file: " << path;
+        return data.ret;
+    }
+
+    if (!audioClipResolver()->isDecodable(data.val)) {
+        LOGE() << "unable to decode the audio file: " << path;
+        return muse::make_ret(muse::Ret::Code::UnknownError);
+    }
+
+    project::AudioClipInfo clip = audioSettings()->audioClip();
+    const muse::String previousName = clip.fileName;
+    clip.fileName = muse::io::filename(path).toString();
+
+    audioSettings()->setAudioClip(clip);
+    audioSettings()->setAudioClipData(data.val);
+
+    if (!previousName.isEmpty() && previousName != clip.fileName) {
+        audioClipResolver()->clearClipData(previousName.toStdString());
+    }
+
+    return muse::make_ok();
+}
+
+void PlaybackController::detachAudioClip()
+{
+    if (!audioSettings()) {
+        return;
+    }
+
+    const project::AudioClipInfo clip = audioSettings()->audioClip();
+    if (!clip.isValid()) {
+        return;
+    }
+
+    audioSettings()->setAudioClip(project::AudioClipInfo());
+    audioSettings()->setAudioClipData(ByteArray());
+    if (audioClipResolver()) {
+        audioClipResolver()->clearClipData(clip.fileName.toStdString());
+    }
+}
+
+bool PlaybackController::hasAudioClip() const
+{
+    return audioSettings() && audioSettings()->audioClip().isValid();
+}
+
+void PlaybackController::moveAudioClip(int startTick)
+{
+    if (!audioSettings()) {
+        return;
+    }
+
+    mu::project::AudioClipInfo clip = audioSettings()->audioClip();
+    if (!clip.isValid() || clip.startTick == startTick) {
+        return;
+    }
+
+    clip.startTick = startTick;
+    audioSettings()->setAudioClip(clip);
+}
+
+mu::notation::AudioClipWave PlaybackController::clipWave(size_t bucketCount) const
+{
+    mu::notation::AudioClipWave wave;
+
+    mu::project::IProjectAudioSettingsPtr settings = audioSettings();
+    if (!settings || !audioClipResolver() || !notationPlayback() || bucketCount == 0) {
+        return wave;
+    }
+
+    const mu::project::AudioClipInfo& clip = settings->audioClip();
+    if (!clip.isValid()) {
+        return wave;
+    }
+
+    AudioClipEnvelope envelope;
+    if (!audioClipResolver()->clipEnvelope(clip.fileName.toStdString(), clip.inOffset, clip.outOffset,
+                                           bucketCount, envelope)) {
+        return wave;
+    }
+
+    const double startSec = audioClipStartSec(clip.startTick);
+    const double endSec = startSec + (envelope.toSec - envelope.fromSec);
+
+    const mu::notation::INotationPlaybackPtr playback = notationPlayback();
+    wave.startTick = clip.startTick;
+    wave.endTick = clip.startTick + int(playback->secToTick(endSec) - playback->secToTick(startSec));
+    wave.peaks = std::move(envelope.peaks);
+    wave.troughs = std::move(envelope.troughs);
+    wave.rmses = std::move(envelope.rmses);
+
+    return wave;
+}
+
+muse::async::Notification PlaybackController::clipWaveChanged() const
+{
+    return m_clipWaveChanged;
+}
+
+void PlaybackController::removeAudioClipTrack()
+{
+    if (m_audioClipTrackId == 0 || !playback()) {
+        return;
+    }
+
+    playback()->removeTrack(m_currentSequenceId, m_audioClipTrackId);
+    m_trackRemoved.send(m_audioClipTrackId);
+    m_audioClipTrackId = 0;
+}
+
+muse::audio::TrackId PlaybackController::audioClipTrackId() const
+{
+    return m_audioClipTrackId;
 }
 
 void PlaybackController::subscribeOnAudioParamsChanges()
@@ -1395,6 +1596,17 @@ void PlaybackController::subscribeOnAudioParamsChanges()
             }
         }
     });
+    audioSettings()->audioClipChanged().onNotify(this, [this]() {
+        removeAudioClipTrack();
+        setupAudioClipTrack();
+        m_clipWaveChanged.notify();
+    });
+
+    notationConfiguration()->isPlayRepeatsChanged().onNotify(this, [this]() {
+        removeAudioClipTrack();
+        setupAudioClipTrack();
+    });
+
 }
 
 void PlaybackController::setupSequenceTracks()

@@ -825,6 +825,15 @@ void InteractiveProvider::onClose(const QString& objectId, const QVariant& jsrv)
         }
     }
 
+    if (!obj.objectId.isValid()) {
+        //! NOTE The object was never registered or was already closed. This can
+        //! happen on Android: an orientation change may hide/recreate the dialog
+        //! window, and the platform can deliver extra Hide events. Calling the
+        //! (empty) resolve/reject of an unregistered object would crash.
+        LOGW() << "onClose: object not registered, objectId: " << objectId;
+        return;
+    }
+
     DO_ASSERT(obj.objectId.isValid());
 
     if (rv.ret) {

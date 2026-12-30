@@ -100,6 +100,9 @@ private:
     void updateGeometry() override;
     QRect viewGeometry() const override;
 
+    void repositionWindowIfNeed() override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
     QString m_objectId;
     QString m_title;
     bool m_modal = true;

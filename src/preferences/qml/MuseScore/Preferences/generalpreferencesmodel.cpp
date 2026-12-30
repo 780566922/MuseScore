@@ -65,6 +65,10 @@ void GeneralPreferencesModel::load()
 
 void GeneralPreferencesModel::checkUpdateForCurrentLanguage()
 {
+#ifdef Q_OS_ANDROID
+    // Language packs are downloaded over the network, which this build does not include.
+    return;
+#else
     QString languageCode = currentLanguageCode();
 
     m_languageUpdateProgress = languagesService()->update(languageCode);
@@ -80,6 +84,7 @@ void GeneralPreferencesModel::checkUpdateForCurrentLanguage()
             interactive()->info(msg.toStdString(), std::string());
         }
     });
+#endif
 }
 
 QVariantList GeneralPreferencesModel::languages() const

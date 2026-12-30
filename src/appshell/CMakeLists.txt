@@ -77,6 +77,7 @@ target_link_libraries(appshell PRIVATE
     muse::ui
     muse::uicomponents
     Qt::Quick
+    Qt::Network
     Qt::Svg
     Qt::Widgets
 )

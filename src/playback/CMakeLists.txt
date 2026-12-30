@@ -27,6 +27,9 @@ target_sources(playback PRIVATE
     iplaybackconfiguration.h
     isoundprofilesrepository.h
     playbacktypes.h
+    iaudioclipresolver.h
+    internal/audioclipresolver.cpp
+    internal/audioclipresolver.h
 
     internal/playbackcontroller.cpp
     internal/playbackcontroller.h

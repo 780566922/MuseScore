@@ -25,21 +25,120 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QDesktopServices>
+#include <QTimer>
 #include <QUrl>
+
+#include "androidupdater.h"
 
 using namespace mu::appshell;
 
 AboutModel::AboutModel(QObject* parent)
     : QObject(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
 {
+    AndroidUpdater* updater = AndroidUpdater::instance();
+    connect(updater, &AndroidUpdater::stateChanged, this, &AboutModel::updateChanged);
+    connect(updater, &AndroidUpdater::progressChanged, this, &AboutModel::updateChanged);
+    connect(updater, &AndroidUpdater::updateInfoChanged, this, &AboutModel::updateChanged);
+    connect(updater, &AndroidUpdater::silentUpdateFound, this, [this]() {
+        if (m_notifyOnSilentUpdate && actionsDispatcher()) {
+            actionsDispatcher()->dispatch("about-musescore");
+        }
+    });
+
+    // Check for updates quietly once after startup. If a newer build exists,
+    // the window-level AboutModel opens the About dialog so the user sees it.
+    QTimer::singleShot(3000, this, [this]() {
+        if (m_notifyOnSilentUpdate) {
+            AndroidUpdater::instance()->checkForUpdateSilent();
+        }
+    });
 }
 
 QString AboutModel::museScoreVersion() const
 {
-    QString version = QString::fromStdString(configuration()->museScoreVersion());
-    return application()->unstable()
-           ? muse::qtrc("appshell/about", "Unstable prerelease for %1").arg(version)
-           : version;
+    return application()->fullVersion().toString();
+}
+
+QString AboutModel::authorName() const
+{
+    return QStringLiteral("b站大伟鼓谱");
+}
+
+void AboutModel::openAuthorPage() const
+{
+    QDesktopServices::openUrl(QUrl(QStringLiteral("https://space.bilibili.com/65320474")));
+}
+
+void AboutModel::onAboutOpened()
+{
+    AndroidUpdater* updater = AndroidUpdater::instance();
+    const QString state = updater->state();
+    if (state != QStringLiteral("checking") && state != QStringLiteral("downloading")
+        && state != QStringLiteral("installing")) {
+        updater->checkForUpdate();
+    }
+}
+
+void AboutModel::checkForUpdate()
+{
+    AndroidUpdater::instance()->checkForUpdate();
+}
+
+void AboutModel::downloadAndInstall()
+{
+    AndroidUpdater::instance()->downloadAndInstall();
+}
+
+void AboutModel::ignoreUpdate()
+{
+    AndroidUpdater::instance()->ignoreThisVersion();
+}
+
+QString AboutModel::updateState() const
+{
+    return AndroidUpdater::instance()->state();
+}
+
+QString AboutModel::updateStatusText() const
+{
+    return AndroidUpdater::instance()->statusText();
+}
+
+QString AboutModel::updateLatestVersion() const
+{
+    return AndroidUpdater::instance()->latestVersion();
+}
+
+QString AboutModel::updateReleaseNotes() const
+{
+    return AndroidUpdater::instance()->releaseNotes();
+}
+
+double AboutModel::updateProgress() const
+{
+    return AndroidUpdater::instance()->progress();
+}
+
+bool AboutModel::hasUpdate() const
+{
+    return AndroidUpdater::instance()->hasUpdate();
+}
+
+bool AboutModel::updateBusy() const
+{
+    return AndroidUpdater::instance()->busy();
+}
+
+bool AboutModel::updateInstalling() const
+{
+    return AndroidUpdater::instance()->state() == QStringLiteral("installing");
+}
+
+bool AboutModel::updateDownloadFailed() const
+{
+    const QString s = AndroidUpdater::instance()->state();
+    return s == QStringLiteral("download_failed") || s == QStringLiteral("install_failed");
 }
 
 QString AboutModel::museScoreRevision() const
@@ -92,7 +191,7 @@ void AboutModel::copyRevisionToClipboard() const
                 ? " or later" : ""))
         .arg(QSysInfo::currentCpuArchitecture())
         .arg(QSysInfo::WordSize)
-        .arg(application()->version().toString())
+        .arg(QString(application()->fullVersion().toString()))
         .arg(application()->build())
         .arg(application()->revision()));
 }

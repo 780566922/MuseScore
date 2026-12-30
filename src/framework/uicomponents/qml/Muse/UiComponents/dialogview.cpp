@@ -44,6 +44,10 @@ DialogView::DialogView(QQuickItem* parent)
 {
     setObjectName("DialogView");
     setRetCode(Ret::Code::Ok);
+
+    // Reposition open dialogs when the main window changes (e.g. device
+    // rotation on Android: the screen and the main window resize).
+    qApp->installEventFilter(this);
 }
 
 void DialogView::initView()
@@ -172,6 +176,37 @@ void DialogView::updateGeometry()
 QRect DialogView::viewGeometry() const
 {
     return QRect(m_globalPos.toPoint(), QSize(contentWidth(), contentHeight()));
+}
+
+void DialogView::repositionWindowIfNeed()
+{
+    if (!isOpened() || !m_view) {
+        return;
+    }
+
+    m_globalPos = QPointF(); // invalidate, so viewGeometry() uses the current content size
+
+    updateGeometry();
+
+    m_view->setGeometry(viewGeometry());
+    m_view->requestActivate();
+
+    m_globalPos = QPointF(); // invalidate
+}
+
+bool DialogView::eventFilter(QObject* watched, QEvent* event)
+{
+    if (isOpened() && m_view) {
+        const QWindow* mainWindowWindow = mainWindow()->qWindow();
+        if (watched == mainWindowWindow
+            && (event->type() == QEvent::Resize
+                || event->type() == QEvent::Move
+                || event->type() == QEvent::ScreenChangeInternal)) {
+            repositionWindowIfNeed();
+        }
+    }
+
+    return WindowView::eventFilter(watched, event);
 }
 
 QString DialogView::title() const

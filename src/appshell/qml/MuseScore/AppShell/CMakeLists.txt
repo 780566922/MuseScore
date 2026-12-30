@@ -54,6 +54,8 @@ qt_add_qml_module(appshell_qml
     SOURCES
         aboutmodel.cpp
         aboutmodel.h
+        androidupdater.cpp
+        androidupdater.h
         appmenumodel.cpp
         appmenumodel.h
         DevTools/Settings/settingslistmodel.cpp
@@ -74,11 +76,14 @@ qt_add_qml_module(appshell_qml
         notationstatusbarmodel.h
         PublishPage/publishtoolbarmodel.cpp
         PublishPage/publishtoolbarmodel.h
+        touchnoteinputmodel.cpp
+        touchnoteinputmodel.h
         welcomedialogmodel.cpp
         welcomedialogmodel.h
     QML_FILES
         AboutDialog.qml
         AboutMusicXMLDialog.qml
+        HelpDialog.qml
         AppWindow.qml
         DevTools/CorruptScore/CorruptScoreDevTools.qml
         DevTools/CrashHandler/CrashHandlerDevTools.qml
@@ -141,6 +146,7 @@ elseif(OS_IS_ANDROID)
     qt_target_qml_sources(appshell_qml
         QML_FILES
             platform/android/Main.qml
+            platform/android/TouchNotePad.qml
     )
 else()
     message(FATAL_ERROR "Unsupported OS")

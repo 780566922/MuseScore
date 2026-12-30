@@ -33,8 +33,12 @@ StyledDialogView {
 
     title: qsTrc("project", "New score")
 
-    contentHeight: 600
-    contentWidth: 1024
+    contentHeight: Qt.platform.os === "android"
+        ? Math.min(600, Math.max(320, (ui.rootItem ? ui.rootItem.height : 600) - 24))
+        : 600
+    contentWidth: Qt.platform.os === "android"
+        ? Math.min(1024, Math.max(280, (ui.rootItem ? ui.rootItem.width : 1024) - 24))
+        : 1024
     resizable: true
 
     objectName: "NewScoreDialog"

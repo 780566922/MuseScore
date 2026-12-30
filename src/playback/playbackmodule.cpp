@@ -27,6 +27,9 @@
 #include "ui/iuiactionsregister.h"
 #include "ui/iinteractiveuriregister.h"
 
+#include "notation/iaudioclipwaveprovider.h"
+
+#include "internal/audioclipresolver.h"
 #include "internal/playbackcontroller.h"
 #include "internal/playbackuiactions.h"
 #include "internal/playbackconfiguration.h"
@@ -46,11 +49,14 @@ std::string PlaybackModule::moduleName() const
 void PlaybackModule::registerExports()
 {
     m_configuration = std::make_shared<PlaybackConfiguration>(iocContext());
+    m_audioClipResolver = std::make_shared<AudioClipResolver>(iocContext());
     m_playbackController = std::make_shared<PlaybackController>(iocContext());
     m_playbackUiActions = std::make_shared<PlaybackUiActions>(m_playbackController, iocContext());
     m_soundProfileRepo = std::make_shared<SoundProfilesRepository>(iocContext());
 
     ioc()->registerExport<IPlaybackController>(moduleName(), m_playbackController);
+    ioc()->registerExport<IAudioClipResolver>(moduleName(), m_audioClipResolver);
+    ioc()->registerExport<notation::IAudioClipWaveProvider>(moduleName(), m_playbackController);
     ioc()->registerExport<IPlaybackConfiguration>(moduleName(), m_configuration);
     ioc()->registerExport<ISoundProfilesRepository>(moduleName(), m_soundProfileRepo);
 }

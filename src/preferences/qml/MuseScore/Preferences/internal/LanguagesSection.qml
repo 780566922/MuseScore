@@ -76,6 +76,9 @@ BaseSection {
 
             anchors.verticalCenter: parent.verticalCenter
 
+            // Language packs are downloaded over the network; this build has no network module.
+            visible: Qt.platform.os !== "android"
+
             text: qsTrc("preferences", "Check for language updates")
 
             navigationName: "CheckForUpdate"

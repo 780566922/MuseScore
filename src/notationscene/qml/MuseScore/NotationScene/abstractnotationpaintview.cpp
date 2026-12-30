@@ -22,6 +22,8 @@
 #include "abstractnotationpaintview.h"
 
 #include <QCursor>
+#include <QFileInfo>
+#include <QUrl>
 #include <QPainter>
 #include <QMimeData>
 
@@ -39,6 +41,27 @@ using namespace muse::draw;
 using namespace muse::actions;
 
 static constexpr qreal SCROLL_LIMIT_OFF_OVERSCROLL_FACTOR = 0.75;
+
+static const QStringList AUDIO_CLIP_SUFFIXES = { "wav", "wave", "ogg", "oga", "flac", "m4a", "mp3" };
+
+static bool isAudioClipFile(const QUrl& url)
+{
+    if (!url.isLocalFile()) {
+        return false;
+    }
+    const QFileInfo info(url.toLocalFile());
+    return info.isFile() && AUDIO_CLIP_SUFFIXES.contains(info.suffix().toLower());
+}
+
+static muse::io::path_t audioClipFileAmong(const QList<QUrl>& urls)
+{
+    for (const QUrl& url : urls) {
+        if (isAudioClipFile(url)) {
+            return muse::io::path_t(url.toLocalFile());
+        }
+    }
+    return muse::io::path_t();
+}
 
 static void compensateFloatPart(RectF& rect)
 {
@@ -1375,6 +1398,11 @@ QVariant AbstractNotationPaintView::inputMethodQuery(Qt::InputMethodQuery query)
 
 void AbstractNotationPaintView::dragEnterEvent(QDragEnterEvent* event)
 {
+    if (event->mimeData() && !audioClipFileAmong(event->mimeData()->urls()).empty()) {
+        event->setDropAction(Qt::CopyAction);
+        event->accept();
+        return;
+    }
     if (isInited()) {
         m_inputController->dragEnterEvent(event);
     }
@@ -1389,6 +1417,11 @@ void AbstractNotationPaintView::dragLeaveEvent(QDragLeaveEvent* event)
 
 void AbstractNotationPaintView::dragMoveEvent(QDragMoveEvent* event)
 {
+    if (event->mimeData() && !audioClipFileAmong(event->mimeData()->urls()).empty()) {
+        event->setDropAction(Qt::CopyAction);
+        event->accept();
+        return;
+    }
     if (isInited()) {
         m_inputController->dragMoveEvent(event);
     }
@@ -1396,6 +1429,12 @@ void AbstractNotationPaintView::dragMoveEvent(QDragMoveEvent* event)
 
 void AbstractNotationPaintView::dropEvent(QDropEvent* event)
 {
+    const muse::io::path_t audioFile = event->mimeData() ? audioClipFileAmong(event->mimeData()->urls()) : muse::io::path_t();
+    if (!audioFile.empty()) {
+        dispatcher()->dispatch("attach-audio-clip", muse::actions::ActionData::make_arg1<muse::io::path_t>(audioFile));
+        event->acceptProposedAction();
+        return;
+    }
     if (isInited()) {
         m_inputController->dropEvent(event);
     }

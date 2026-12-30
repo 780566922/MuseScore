@@ -58,11 +58,14 @@ Item {
     RowLayout {
         id: statusBarRow
 
-        //! TODO: hiding of controls is disabled because there is a bug
+        //! TODO: hiding of controls is disabled on desktop because there is a bug
         // Determination of the size of the window content works incorrectly
         readonly property int eps: 100
-        //property int remainingSpace: Window.window ? Window.window.width - (viewModeControl.width + zoomControl.width + eps) : 0
-        property int remainingSpace: 999999
+        // On narrow (Android/phone) screens, use the status bar's own width so
+        // optional controls collapse into the overflow menu instead of clipping.
+        property int remainingSpace: root.width < 700
+            ? root.width - (viewModeControl.implicitWidth + zoomControl.implicitWidth + eps)
+            : 999999
 
         anchors.left: parent.left
         anchors.leftMargin: 12

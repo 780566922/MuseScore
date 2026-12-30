@@ -29,11 +29,13 @@ import MuseScore.AppShell
 
 Page {
     title: qsTrc("appshell/gettingstarted", "Playback")
-    explanation: qsTrc("appshell/gettingstarted", "Discover new sound libraries in MuseHub and enjoy realistic score playback")
+    explanation: Qt.platform.os === "android"
+                 ? "本应用已内置基础音色库，可直接播放乐谱与伴奏音频。"
+                 : qsTrc("appshell/gettingstarted", "Discover new sound libraries in MuseHub and enjoy realistic score playback")
 
     titleContentSpacing: 12
 
-    extraButtonTitle: qsTrc("appshell/gettingstarted", "Watch video")
+    extraButtonTitle: Qt.platform.os === "android" ? "" : qsTrc("appshell/gettingstarted", "Watch video")
 
     onExtraButtonClicked: {
         Qt.openUrlExternally("https://youtu.be/L8OdWHOjL8c")

@@ -196,7 +196,7 @@ Column {
         width: parent.width
         text: qsTrc("project/export", "Open destination folder on export")
 
-        visible: root.isExportAvailable
+        visible: root.isExportAvailable && Qt.platform.os !== "android"
 
         navigation.name: "OpenDestinationFolderOnExportCheckbox"
         navigation.panel: navPanel

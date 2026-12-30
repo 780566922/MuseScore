@@ -82,7 +82,7 @@ DockPage {
             readonly property int maxFixedWidth: 260
             readonly property int minFixedWidth: 76
             readonly property bool iconsOnly: root.window
-                                                ? root.window.width < (root.window.minimumWidth + maxFixedWidth - minFixedWidth)
+                                                ? root.window.width < 700
                                                 : false
             readonly property int currentFixedWidth: iconsOnly ? minFixedWidth : maxFixedWidth
 

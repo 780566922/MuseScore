@@ -439,6 +439,48 @@ elseif(OS_IS_WASM)
 
 elseif(OS_IS_ANDROID)
     # APK packaging is handled by Qt's androiddeployqt via qt_add_executable.
+    # Bundle the default SoundFont so offline playback works on Android.
+    set_source_files_properties("${PROJECT_SOURCE_DIR}/share/sound/MS Basic.sf3"
+        PROPERTIES QT_RESOURCE_ALIAS "MS Basic.sf3")
+    qt_add_resources(MuseScoreStudio android_soundfont
+        PREFIX "/android_soundfont"
+        FILES "${PROJECT_SOURCE_DIR}/share/sound/MS Basic.sf3"
+    )
+
+    # Bundle Chinese translations (the UI follows the system language by
+    # default; other languages can be added here if needed). They are
+    # extracted to the app data dir at first launch and loaded by the
+    # languages module.
+    find_program(LRELEASE_EXECUTABLE lrelease)
+    set(_android_locale_dir "${CMAKE_CURRENT_BINARY_DIR}/android_locale")
+    file(MAKE_DIRECTORY "${_android_locale_dir}")
+    set(_android_locale_files "${PROJECT_SOURCE_DIR}/share/locale/languages.json")
+    foreach(_lang IN ITEMS zh_CN zh_HK zh_TW)
+        foreach(_res IN ITEMS musescore instruments)
+            set(_ts "${PROJECT_SOURCE_DIR}/share/locale/${_res}_${_lang}.ts")
+            set(_qm "${_android_locale_dir}/${_res}_${_lang}.qm")
+            if(EXISTS "${_ts}")
+                message(STATUS "Compiling Android translation ${_res}_${_lang}")
+                execute_process(
+                    COMMAND "${LRELEASE_EXECUTABLE}" -silent "${_ts}" -qm "${_qm}"
+                    RESULT_VARIABLE _lrelease_ret
+                )
+                if(NOT _lrelease_ret EQUAL 0)
+                    message(WARNING "lrelease failed for ${_res}_${_lang}")
+                else()
+                    set_source_files_properties("${_qm}"
+                        PROPERTIES QT_RESOURCE_ALIAS "${_res}_${_lang}.qm")
+                    list(APPEND _android_locale_files "${_qm}")
+                endif()
+            endif()
+        endforeach()
+    endforeach()
+    set_source_files_properties("${PROJECT_SOURCE_DIR}/share/locale/languages.json"
+        PROPERTIES QT_RESOURCE_ALIAS "languages.json")
+    qt_add_resources(MuseScoreStudio android_locale
+        PREFIX "/android_locale"
+        FILES ${_android_locale_files}
+    )
 
 else()
     message(FATAL_ERROR "Unsupported Platform: ${CMAKE_HOST_SYSTEM_NAME}")

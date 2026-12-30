@@ -27,10 +27,14 @@
 #include "actions/iactionsdispatcher.h"
 #include "actions/actionable.h"
 #include "context/iglobalcontext.h"
+#include "io/ifilesystem.h"
+#include "io/path.h"
 #include "notation/notationtypes.h"
 #include "engraving/types/types.h"
 #include "notation/inotationconfiguration.h"
 #include "notation/inotationplayback.h"
+#include "notation/iaudioclipwaveprovider.h"
+#include "project/iprojectaudiosettings.h"
 #include "audio/main/iplayer.h"
 #include "audio/main/iplayback.h"
 #include "audio/common/audiotypes.h"
@@ -39,16 +43,19 @@
 
 #include "drumsetloader.h"
 
+#include "../iaudioclipresolver.h"
 #include "../iplaybackcontroller.h"
 #include "../iplaybackconfiguration.h"
 #include "../isoundprofilesrepository.h"
 
 namespace mu::playback {
 class OnlineSoundsController;
-class PlaybackController : public IPlaybackController, public muse::actions::Actionable, public muse::async::Asyncable,
+class PlaybackController : public IPlaybackController, public notation::IAudioClipWaveProvider, public muse::actions::Actionable, public muse::async::Asyncable,
     public muse::Contextable
 {
     muse::GlobalInject<IPlaybackConfiguration> configuration;
+    muse::GlobalInject<IAudioClipResolver> audioClipResolver;
+    muse::GlobalInject<muse::io::IFileSystem> fileSystem;
     muse::GlobalInject<notation::INotationConfiguration> notationConfiguration;
     muse::ContextInject<muse::actions::IActionsDispatcher> dispatcher = { this };
     muse::ContextInject<context::IGlobalContext> globalContext = { this };
@@ -132,6 +139,15 @@ public:
     muse::async::Notification onlineSoundsChanged() const override;
     muse::Progress onlineSoundsProcessingProgress() const override;
 
+    muse::Ret attachAudioClip(const muse::io::path_t& path) override;
+    void detachAudioClip() override;
+    void moveAudioClip(int startTick) override;
+    muse::audio::TrackId audioClipTrackId() const override;
+    bool hasAudioClip() const override;
+
+    notation::AudioClipWave clipWave(size_t bucketCount) const override;
+    muse::async::Notification clipWaveChanged() const override;
+
 private:
     muse::audio::IPlayerPtr currentPlayer() const;
 
@@ -208,6 +224,9 @@ private:
 
     void resetCurrentSequence();
     void setupNewCurrentSequence(const muse::audio::TrackSequenceId sequenceId);
+    void setupAudioClipTrack();
+    void removeAudioClipTrack();
+    muse::audio::secs_t audioClipStartSec(int startTick) const;
     void subscribeOnAudioParamsChanges();
     void setupSequenceTracks();
     void setupSequencePlayer();
@@ -254,6 +273,9 @@ private:
     muse::async::Channel<muse::audio::aux_channel_idx_t, std::string> m_auxChannelNameChanged;
 
     muse::async::Asyncable m_seqAsyncReceiver; //! HACK - see PlaybackController::setupSequenceTracks
+
+    muse::audio::TrackId m_audioClipTrackId = 0;
+    muse::async::Notification m_clipWaveChanged;
 
     InstrumentTrackIdMap m_instrumentTrackIdMap;
     AuxTrackIdMap m_auxTrackIdMap;

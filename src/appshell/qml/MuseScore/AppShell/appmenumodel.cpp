@@ -72,16 +72,24 @@ void AppMenuModel::load()
         makeViewMenu(),
         makeAddMenu(),
         makeFormatMenu(),
-        makeToolsMenu(),
-        makePluginsMenu()
+        makeToolsMenu()
+#ifndef Q_OS_ANDROID
+        , makePluginsMenu()
+#endif
     };
 
+#ifdef Q_OS_ANDROID
+    // Android ships without diagnostics/developer tooling in the user UI;
+    // keep only the regular Help menu (no diagnostics submenu).
+    items << makeHelpMenu(false);
+#else
     if (globalConfiguration()->devModeEnabled()) {
         items << makeHelpMenu(false);
         items << makeDiagnosticsMenu();
     } else {
         items << makeHelpMenu(true);
     }
+#endif
 
     setItems(items);
 
@@ -123,6 +131,7 @@ void AppMenuModel::setupConnections()
     });
 #endif
 
+#ifndef Q_OS_ANDROID
     extensionsProvider()->manifestListChanged().onNotify(this, [this]() {
         MenuItem& pluginsMenu = findMenu("menu-plugins");
         pluginsMenu.setSubitems(makePluginsMenuSubitems());
@@ -132,6 +141,7 @@ void AppMenuModel::setupConnections()
         MenuItem& pluginsItem = findMenu("menu-plugins");
         pluginsItem.setSubitems(makePluginsMenuSubitems());
     });
+#endif
 
     globalContext()->currentNotationChanged().onNotify(this, [this]() {
         auto stack = undoStack();
@@ -204,17 +214,29 @@ MenuItem* AppMenuModel::makeFileMenu()
         makeSeparator(),
         makeMenuItem("file-save"),
         makeMenuItem("file-save-as"),
+#ifndef Q_OS_ANDROID
         makeMenuItem("file-save-to-cloud"),
+#endif
         makeMenu(TranslatableString("appshell/menu/file", "Save o&ther"), makeSaveOtherSubItems()),
+#ifndef Q_OS_ANDROID
         makeMenu(TranslatableString("appshell/menu/file", "Pu&blish online"), makePublishOnlineSubItems()),
+#endif
         makeSeparator(),
+#ifndef Q_OS_ANDROID
         makeMenuItem("file-convert-to-score"),
+#endif
         makeMenuItem("file-export"),
+        makeSeparator(),
+        makeMenuItem("attach-audio-clip"),
+        makeMenuItem("detach-audio-clip"),
         makeSeparator(),
         makeMenuItem("project-properties"),
         makeMenuItem("parts", TranslatableString("action", "Parts…")),
+#ifndef Q_OS_ANDROID
+        // QPrintSupport / the print module is not part of the Android build.
         makeSeparator(),
         makeMenuItem("print"),
+#endif
         makeSeparator(),
         makeMenuItem("quit", MenuItemRole::QuitRole)
     };
@@ -304,7 +326,9 @@ MenuItem* AppMenuModel::makeViewMenu()
         makeMenuItem("toggle-selection-filter"),
         historyItem,
         makeMenuItem("toggle-navigator"),
+        #ifndef Q_OS_ANDROID
         makeMenuItem("toggle-braille-panel"),
+#endif
         makeMenuItem("toggle-timeline"),
         makeMenuItem("toggle-mixer"),
         makeMenuItem("toggle-piano-keyboard"),
@@ -450,6 +474,20 @@ MenuItemList AppMenuModel::makePluginsMenuSubitems()
 MenuItem* AppMenuModel::makeHelpMenu(bool addDiagnosticsSubMenu)
 {
     MenuItemList helpItems;
+
+#ifdef Q_OS_ANDROID
+    helpItems << makeMenuItem("online-handbook",
+                              TranslatableString("appshell/menu/help", "使用帮助"));
+    helpItems << makeSeparator();
+    helpItems << makeMenuItem("android-check-update",
+                              TranslatableString("appshell/menu/help", "检查更新"));
+    helpItems << makeMenuItem("about-musescore",
+                              TranslatableString("appshell/menu/help", "关于"));
+    helpItems << makeSeparator();
+    helpItems << makeMenuItem("revert-factory",
+                              TranslatableString("appshell/menu/help", "恢复初始设置…"));
+    return makeMenu(TranslatableString("appshell/menu/help", "&Help"), helpItems, "menu-help");
+#endif
 
     if (updateConfiguration()->isAppUpdatable()) {
         helpItems << makeMenuItem("check-update");

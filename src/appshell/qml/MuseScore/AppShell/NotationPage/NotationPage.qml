@@ -90,7 +90,7 @@ DockPage {
         Qt.callLater(pageModel.init)
     }
 
-    readonly property int verticalPanelDefaultWidth: 300
+    readonly property int verticalPanelDefaultWidth: root.width < 700 ? 180 : 300
 
     readonly property int horizontalPanelMinHeight: 100
     readonly property int horizontalPanelMaxHeight: 520
@@ -583,6 +583,36 @@ DockPage {
                         percussionComponent.resizePanelToContentHeight()
                     }
                 }
+            }
+        },
+
+        DockPanel {
+            id: audioPanel
+
+            objectName: root.pageModel.audioPanelName()
+            title: qsTrc("appshell", "Audio")
+
+            height: 160
+            minimumHeight: root.horizontalPanelMinHeight
+            maximumHeight: root.horizontalPanelMaxHeight
+
+            minimumWidth: root.panelMinDimension
+            maximumWidth: root.panelMaxDimension
+
+            groupName: root.horizontalPanelsGroup
+
+            //! NOTE: hidden by default, and opened when a clip is attached
+            visible: false
+
+            location: Location.Bottom
+
+            dropDestinations: root.horizontalPanelDropDestinations
+
+            navigationSection: root.navigationPanelSec(audioPanel.location)
+
+            AudioClipPanel {
+                navigationSection: audioPanel.navigationSection
+                contentNavigationPanelOrderStart: audioPanel.contentNavigationPanelOrderStart
             }
         }
     ]

@@ -27,7 +27,7 @@ import Muse.UiComponents
 Rectangle {
     color: ui.theme.backgroundPrimaryColor
 
-    property NavigationSection section
+    property string section
 
     StyledTextLabel {
         anchors.centerIn: parent

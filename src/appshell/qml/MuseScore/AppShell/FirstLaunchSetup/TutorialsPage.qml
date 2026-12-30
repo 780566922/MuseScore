@@ -29,8 +29,12 @@ import Muse.GraphicalEffects
 import MuseScore.AppShell
 
 Page {
-    title: qsTrc("appshell/gettingstarted", "Video tutorials")
-    explanation: qsTrc("appshell/gettingstarted", "Behind this dialog is the ‘Learn’ section, where you’ll find tutorials to get you started\n(Video tutorials require an internet connection)")
+    title: Qt.platform.os === "android"
+           ? "使用帮助"
+           : qsTrc("appshell/gettingstarted", "Video tutorials")
+    explanation: Qt.platform.os === "android"
+                 ? "日常操作说明可在应用内「帮助 → 使用帮助」中查看。"
+                 : qsTrc("appshell/gettingstarted", "Behind this dialog is the ‘Learn’ section, where you’ll find tutorials to get you started\n(Video tutorials require an internet connection)")
 
     titleContentSpacing: 24
 
@@ -73,8 +77,10 @@ Page {
 
             Layout.fillWidth: true
 
-            text: qsTrc("appshell/gettingstarted", "In order to protect your privacy, MuseScore Studio does not collect any personal information. See our <a href=\"%1\">Privacy Policy</a> for more info.")
-                  .arg(tutorialsModel.museScorePrivacyPolicyUrl())
+            text: Qt.platform.os === "android"
+                  ? "本应用不收集个人信息，乐谱与导出文件均保存在本机。遇到问题可在 B 站「b站大伟鼓谱」私信，或在介绍视频下方留言。"
+                  : qsTrc("appshell/gettingstarted", "In order to protect your privacy, MuseScore Studio does not collect any personal information. See our <a href=\"%1\">Privacy Policy</a> for more info.")
+                    .arg(tutorialsModel.museScorePrivacyPolicyUrl())
 
             wrapMode: Text.WordWrap
         }

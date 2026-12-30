@@ -34,6 +34,7 @@
 #include "translation.h"
 #include "log.h"
 
+#include <QFile>
 #include <QGuiApplication>
 
 using namespace mu;
@@ -575,6 +576,9 @@ void NotationActionController::init()
         });
     }
     dispatcher()->reg(this, "check-for-score-corruptions", [this] { checkForScoreCorruptions(); });
+    registerAction("toggle-audio-clip-visible", [this]() {
+        sceneConfiguration()->setAudioClipVisible(!sceneConfiguration()->isAudioClipVisible());
+    });
 }
 
 bool NotationActionController::canReceiveAction(const ActionCode& code) const
@@ -1882,7 +1886,17 @@ void NotationActionController::saveStyle()
         if (!currentNotationStyle()->saveStyle(path)) {
             interactive()->error(muse::trc("notation", "The style file could not be saved."),
                                  muse::trc("notation", "An error occurred."));
+            return;
         }
+#ifdef Q_OS_ANDROID
+        // SAF save goes to a private staging file first; copy it to the picked document.
+        if (!interactive()->commitAndroidSafSave(path)) {
+            interactive()->error(muse::trc("notation", "The style file could not be saved."),
+                                 muse::trc("notation", "An error occurred."));
+            return;
+        }
+        QFile::remove(path.toQString());
+#endif
     }
 }
 

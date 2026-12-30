@@ -138,25 +138,32 @@ void ConvertFileToScoreService::init()
     m_config.audio2score.link.allowedSources = LinkSource::YouTube | LinkSource::AudioCom;
 
     //! NOTE: prefetch and cache convert config
-    museScoreComService()->convert()->fetchConfig().onResolve(this, [this](const RetVal<ConvertConfig>& config) {
-        if (!config.ret) {
-            LOGE() << "Could not prefetch convert config: " << config.ret.toString();
-        } else {
-            m_config = config.val;
+    //! On platforms without musescore.com / multi-window support these services are not registered.
+    if (auto comService = museScoreComService()) {
+        if (auto convert = comService->convert()) {
+            convert->fetchConfig().onResolve(this, [this](const RetVal<ConvertConfig>& config) {
+                if (!config.ret) {
+                    LOGE() << "Could not prefetch convert config: " << config.ret.toString();
+                } else {
+                    m_config = config.val;
+                }
+            });
         }
-    });
+    }
 
-    multiwindowsProvider()->resourceChanged().onReceive(this, [this](const std::string& resourceName) {
-        if (resourceName == WATCHED_CONVERTS_RESOURCE_NAME && !m_isSaving) {
-            loadWatchedScores();
+    if (auto multiwindows = multiwindowsProvider()) {
+        multiwindows->resourceChanged().onReceive(this, [this](const std::string& resourceName) {
+            if (resourceName == WATCHED_CONVERTS_RESOURCE_NAME && !m_isSaving) {
+                loadWatchedScores();
 
-            if (!m_watchedScores.empty() && !m_timer.isActive()) {
-                m_timer.start();
+                if (!m_watchedScores.empty() && !m_timer.isActive()) {
+                    m_timer.start();
+                }
+
+                m_watchedScoresChanged.notify();
             }
-
-            m_watchedScoresChanged.notify();
-        }
-    });
+        });
+    }
 }
 
 void ConvertFileToScoreService::resumeConvert()

@@ -163,8 +163,10 @@ void PreferencesModel::load(const QString& currentPageId)
         makeItem("canvas", QT_TRANSLATE_NOOP("preferences", "Canvas"), IconCode::Code::NEW_FILE,
                  "Preferences/CanvasPreferencesPage.qml"),
 
+        #ifndef Q_OS_ANDROID
         makeItem("cloud", QT_TRANSLATE_NOOP("preferences", "Save & publish"), IconCode::Code::CLOUD_FILE,
                  "Preferences/SaveAndPublishPreferencesPage.qml"),
+#endif
 
         makeItem("note-input", QT_TRANSLATE_NOOP("preferences", "Note input"), IconCode::Code::EDIT,
                  "Preferences/NoteInputPreferencesPage.qml"),
@@ -180,8 +182,11 @@ void PreferencesModel::load(const QString& currentPageId)
                  "Preferences/MidiDeviceMappingPreferencesPage.qml"),
 #endif
 
+#ifndef Q_OS_ANDROID
+        // FFmpeg-based video export is not built for Android.
         makeItem("video", QT_TRANSLATE_NOOP("preferences", "Video"), IconCode::Code::VIDEO,
                  "Preferences/VideoPreferencesPage.qml"),
+#endif
 
         makeItem("percussion", QT_TRANSLATE_NOOP("preferences", "Percussion"), IconCode::Code::PERCUSSION,
                  "Preferences/PercussionPreferencesPage.qml"),
@@ -192,14 +197,20 @@ void PreferencesModel::load(const QString& currentPageId)
         makeItem("shortcuts", QT_TRANSLATE_NOOP("preferences", "Shortcuts"), IconCode::Code::SHORTCUTS,
                  "Preferences/ShortcutsPreferencesPage.qml"),
 
+#ifndef Q_OS_ANDROID
+        // Desktop filesystem paths and directory pickers have no meaning with
+        // Android's scoped storage / SAF.
         makeItem("general-folders", QT_TRANSLATE_NOOP("preferences", "Folders"), IconCode::Code::OPEN_FILE,
                  "Preferences/FoldersPreferencesPage.qml"),
+#endif
 
         makeItem("advanced", QT_TRANSLATE_NOOP("preferences", "Advanced"), IconCode::Code::CONFIGURE,
-                 "Preferences/AdvancedPreferencesPage.qml"),
+                 "Preferences/AdvancedPreferencesPage.qml")
 
-        makeItem("braille", QT_TRANSLATE_NOOP("preferences", "Braille"), IconCode::Code::BRAILLE,
-                 "Preferences/BraillePreferencesPage.qml")
+#ifndef Q_OS_ANDROID
+        ,makeItem("braille", QT_TRANSLATE_NOOP("preferences", "Braille"), IconCode::Code::BRAILLE,
+                  "Preferences/BraillePreferencesPage.qml")
+#endif
     };
 
     for (PreferencePageItem* item: items) {

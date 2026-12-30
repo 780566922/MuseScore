@@ -46,6 +46,7 @@
 #include "draw/types/geometry.h"
 
 #include <QMessageBox>
+#include <QFile>
 
 using namespace mu::palette;
 using namespace muse::io;
@@ -674,7 +675,19 @@ void CustomizeKitDialog::save()
     if (f.hasError()) {
         QString s = muse::qtrc("palette", "Writing file failed: %1").arg(QString::fromStdString(f.errorString()));
         interactive()->error(muse::trc("palette", "Write drumset"), s.toStdString());
+        f.close();
+        return;
     }
+    f.close();
+#ifdef Q_OS_ANDROID
+    // SAF save: copy the staged drumset file back to the picked document.
+    if (!interactive()->commitAndroidSafSave(fname)) {
+        QString s = muse::qtrc("palette", "Writing file failed: %1").arg(QString::fromStdString(f.errorString()));
+        interactive()->error(muse::trc("palette", "Write drumset"), s.toStdString());
+        return;
+    }
+    QFile::remove(fname.toQString());
+#endif
 }
 
 //---------------------------------------------------------

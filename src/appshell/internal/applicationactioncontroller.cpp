@@ -65,6 +65,9 @@ void ApplicationActionController::init()
     dispatcher()->reg(this, "fullscreen", this, &ApplicationActionController::toggleFullScreen);
 
     dispatcher()->reg(this, "about-musescore", this, &ApplicationActionController::openAboutDialog);
+    dispatcher()->reg(this, "android-check-update", [this]() {
+        interactive()->open("musescore://about/musescore");
+    });
     dispatcher()->reg(this, "about-qt", this, &ApplicationActionController::openAboutQtDialog);
     dispatcher()->reg(this, "about-musicxml", this, &ApplicationActionController::openAboutMusicXMLDialog);
     dispatcher()->reg(this, "online-handbook", this, &ApplicationActionController::openOnlineHandbookPage);
@@ -310,8 +313,12 @@ void ApplicationActionController::openAboutMusicXMLDialog()
 
 void ApplicationActionController::openOnlineHandbookPage()
 {
+#ifdef Q_OS_ANDROID
+    interactive()->open("musescore://help/local");
+#else
     std::string handbookUrl = configuration()->handbookUrl();
     interactive()->openUrl(handbookUrl);
+#endif
 }
 
 void ApplicationActionController::openAskForHelpPage()

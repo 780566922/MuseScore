@@ -181,6 +181,12 @@ bool ExportProjectScenario::exportScores(notation::INotationPtrList notations, c
         { INotationWriter::OptionKey::UNIT_TYPE, Val(unitType) },
     };
 
+#ifdef Q_OS_ANDROID
+    // Android SAF: multi-file exports are written to the app-private staging
+    // folder first and copied into the chosen shared folder afterwards.
+    std::vector<io::path_t> androidMultiFileOutputs;
+#endif
+
     switch (unitType) {
     case INotationWriter::UnitType::PER_PAGE: {
         for (const INotationPtr& notation : notations) {
@@ -203,7 +209,11 @@ bool ExportProjectScenario::exportScores(notation::INotationPtrList notations, c
                 if (ret.code() == static_cast<int>(Ret::Code::Cancel)) {
                     return false;
                 }
-
+#ifdef Q_OS_ANDROID
+                if (!isCreatingOnlyOneFile) {
+                    androidMultiFileOutputs.push_back(definitivePath);
+                }
+#endif
                 ++currentFileNum;
             }
         }
@@ -223,7 +233,11 @@ bool ExportProjectScenario::exportScores(notation::INotationPtrList notations, c
             if (ret.code() == static_cast<int>(Ret::Code::Cancel)) {
                 return false;
             }
-
+#ifdef Q_OS_ANDROID
+            if (!isCreatingOnlyOneFile) {
+                androidMultiFileOutputs.push_back(definitivePath);
+            }
+#endif
             ++currentFileNum;
         }
     } break;
@@ -239,9 +253,33 @@ bool ExportProjectScenario::exportScores(notation::INotationPtrList notations, c
     } break;
     }
 
+#ifdef Q_OS_ANDROID
+    if (isCreatingOnlyOneFile) {
+        Ret safRet = interactive()->commitAndroidSafSave(destinationPath);
+        if (!safRet) {
+            LOGE() << "Android SAF export write-back failed:" << safRet.toString();
+            return false;
+        }
+        // The staging copy was only needed for writing; drop it so large audio
+        // exports do not pile up in app-private storage.
+        fileSystem()->remove(destinationPath);
+    } else if (!androidMultiFileOutputs.empty()) {
+        Ret safRet = interactive()->commitAndroidSafSaveMulti(androidMultiFileOutputs, destinationPath);
+        if (!safRet) {
+            LOGE() << "Android SAF multi-file export write-back failed:" << safRet.toString();
+            return false;
+        }
+        for (const io::path_t& file : androidMultiFileOutputs) {
+            fileSystem()->remove(file);
+        }
+    }
+#endif
+
+#ifndef Q_OS_ANDROID
     if (openDestinationFolderOnExport) {
         openFolder(destinationPath);
     }
+#endif
 
     return true;
 }

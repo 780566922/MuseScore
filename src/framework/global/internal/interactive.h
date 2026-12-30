@@ -88,6 +88,11 @@ public:
     io::path_t selectSavingFileSync(const std::string& title, const io::path_t& path, const std::vector<std::string>& filter,
                                     bool confirmOverwrite = true) override;
 
+#ifdef Q_OS_ANDROID
+    Ret commitAndroidSafSave(const io::path_t& stagedFile) const override;
+    Ret commitAndroidSafSaveMulti(const io::paths_t& stagedFiles, const io::path_t& baseStagedFile) const override;
+#endif
+
     // dirs
     io::path_t selectDirectory(const std::string& title, const io::path_t& dir) override;
     io::paths_t selectMultipleDirectories(const std::string& title, const io::path_t& dir, const io::paths_t& selectedDirectories) override;

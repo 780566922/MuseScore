@@ -151,6 +151,40 @@ void ExportDialogModel::init()
 {
     TRACEFUNC;
 
+    // Some export modules are disabled on platforms such as Android; hide the
+    // formats without a registered writer so the dialog never selects one
+    // with no supported unit types.
+    if (auto w = writers()) {
+        auto hasWriter = [&w](const ExportType& type) {
+            for (const QString& suffix : type.suffixes) {
+                if (w->writer(suffix.toStdString())) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        ExportTypeList supported;
+        for (const ExportType& type : m_exportTypeList) {
+            if (type.hasSubtypes()) {
+                ExportTypeList supportedSubtypes;
+                for (const ExportType& subtype : type.subtypes) {
+                    if (hasWriter(subtype)) {
+                        supportedSubtypes << subtype;
+                    }
+                }
+                if (!supportedSubtypes.isEmpty()) {
+                    ExportType copy = type;
+                    copy.subtypes = supportedSubtypes;
+                    supported << copy;
+                }
+            } else if (hasWriter(type)) {
+                supported << type;
+            }
+        }
+        m_exportTypeList = supported;
+    }
+
     const ExportInfo& info = exportProjectScenario()->exportInfo();
     if (info.id.isEmpty()) {
         setExportType(m_exportTypeList.front());

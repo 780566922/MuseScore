@@ -22,6 +22,8 @@
 
 #include "shortcutsmodel.h"
 
+#include <QFile>
+
 #include "translation.h"
 #include "types/mnemonicstring.h"
 #include "types/translatablestring.h"
@@ -212,7 +214,16 @@ void ShortcutsModel::exportShortcutsToFile()
     Ret ret = shortcutsRegister()->exportToFile(path);
     if (!ret) {
         LOGE() << ret.toString();
+        return;
     }
+#ifdef Q_OS_ANDROID
+    // SAF save: write the staged file back to the picked document.
+    if (!interactive()->commitAndroidSafSave(path)) {
+        LOGE() << "Failed to commit exported shortcuts to the chosen document";
+        return;
+    }
+    QFile::remove(path.toQString());
+#endif
 }
 
 void ShortcutsModel::applySequenceToCurrentShortcut(const QString& newSequence, int conflictShortcutIndex)

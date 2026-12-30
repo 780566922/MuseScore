@@ -53,9 +53,13 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine { visible: midiDevicesSection.visible }
 
         MidiDevicesSection {
+            id: midiDevicesSection
+
+            // The Android build has no MIDI module / MIDI device support.
+            visible: Qt.platform.os !== "android"
             inputDeviceId: audioMidiModel.midiInputDeviceId
             outputDeviceId: audioMidiModel.midiOutputDeviceId
             inputDevices: audioMidiModel.midiInputDevices
@@ -80,7 +84,7 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        SeparatorLine { visible: midiDevicesSection.visible }
 
         PlaybackQualitySection {
             useSoundFontLowPassFilter: audioMidiModel.useSoundFontLowPassFilter

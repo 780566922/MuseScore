@@ -39,7 +39,7 @@ FocusScope {
     QtObject {
         id: prv
 
-        readonly property int sideMargin: 46
+        readonly property int sideMargin: root.width < 700 ? 16 : 46
     }
 
     onSubSectionChanged: applySubSection()
@@ -121,7 +121,7 @@ FocusScope {
         SearchField {
             id: searchField
 
-            Layout.preferredWidth: 220
+            Layout.preferredWidth: root.width < 700 ? 140 : 220
 
             navigation.name: "Scores Search"
             navigation.panel: navSearchPanel
@@ -180,6 +180,7 @@ FocusScope {
             }
 
             StyledTabButton {
+                visible: Qt.platform.os !== "android"
                 text: qsTrc("project", "My online scores")
 
                 navigation.name: "MyOnlineScores"
@@ -368,6 +369,7 @@ FocusScope {
         }
 
         FlatButton {
+            visible: Qt.platform.os !== "android" && root.width >= 700
             anchors.left: parent.left
             anchors.leftMargin: prv.sideMargin
             anchors.verticalCenter: parent.verticalCenter
@@ -384,14 +386,19 @@ FocusScope {
             }
         }
 
-        Row {
-            anchors.right : parent.right
+        RowLayout {
+            readonly property bool compact: root.width < 700
+
+            anchors.right: parent.right
             anchors.rightMargin: prv.sideMargin
+            anchors.left: compact ? parent.left : undefined
+            anchors.leftMargin: compact ? prv.sideMargin : 0
             anchors.verticalCenter: parent.verticalCenter
 
-            spacing: 12
+            spacing: compact ? 6 : 12
 
             FlatButton {
+                Layout.fillWidth: parent.compact
                 navigation.name: "NewScore"
                 navigation.panel: navBottomPanel
                 navigation.column: 2
@@ -405,6 +412,8 @@ FocusScope {
             }
 
             FlatButton {
+                visible: Qt.platform.os !== "android"
+                Layout.fillWidth: parent.compact
                 navigation.name: "ConvertFileToScore"
                 navigation.panel: navBottomPanel
                 navigation.column: 3
@@ -417,6 +426,7 @@ FocusScope {
             }
 
             FlatButton {
+                Layout.fillWidth: parent.compact
                 navigation.name: "Open other Score"
                 navigation.panel: navBottomPanel
                 navigation.column: 4

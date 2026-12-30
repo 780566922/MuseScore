@@ -34,6 +34,7 @@
 #include "context/iglobalcontext.h"
 #include "notation/inotationconfiguration.h"
 #include "notationscene/inotationsceneconfiguration.h"
+#include "notation/iaudioclipwaveprovider.h"
 #include "braille/ibrailleconfiguration.h"
 #include "iappshellconfiguration.h"
 
@@ -55,6 +56,7 @@ class NotationPageModel : public QObject, public muse::Contextable, public muse:
     muse::ContextInject<muse::dock::IDockWindowProvider> dockWindowProvider = { this };
     muse::ContextInject<muse::extensions::IExtensionsProvider> extensionsProvider = { this };
     muse::ContextInject<context::IGlobalContext> globalContext = { this };
+    muse::ContextInject<notation::IAudioClipWaveProvider> audioClipWaveProvider = { this };
 
 public:
     explicit NotationPageModel(QObject* parent = nullptr);
@@ -81,6 +83,7 @@ public:
     Q_INVOKABLE QString timelinePanelName() const;
     Q_INVOKABLE QString drumsetPanelName() const;
     Q_INVOKABLE QString percussionPanelName() const;
+    Q_INVOKABLE QString audioPanelName() const;
 
     Q_INVOKABLE QString statusBarName() const;
 
@@ -99,12 +102,16 @@ private:
     void scheduleUpdatePercussionPanelVisibility();
     void doUpdatePercussionPanelVisibility();
 
+    void scheduleUpdateAudioPanelVisibility();
+    void doUpdateAudioPanelVisibility();
+
     void scheduleUpdateExtensionsToolBarVisibility();
     void doUpdateExtensionsToolBarVisibility();
 
     bool m_inited = false;
     bool m_updateDrumsetPanelVisibilityScheduled = false;
     bool m_updatePercussionPanelVisibilityScheduled = false;
+    bool m_updateAudioPanelVisibilityScheduled = false;
     bool m_updateExtensionsToolBarVisibilityScheduled = false;
 };
 }

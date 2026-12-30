@@ -24,6 +24,8 @@
 #include <QString>
 #include <QStandardPaths>
 #include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <QCoreApplication>
 
 #include "settings.h"
@@ -76,6 +78,104 @@ QString GlobalConfiguration::resolveAppDataPath() const
     return dir.absolutePath() + "/";
 #elif defined(Q_OS_WASM)
     return "/files/share";
+#elif defined(Q_OS_ANDROID)
+    // Android has no system-wide share directory. Use the app's private data
+    // directory and extract the bundled default SoundFont there on first launch.
+    QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+             + "/share/" + QString(MUSE_APP_INSTALL_NAME));
+    if (!dir.exists() && !dir.mkpath(".")) {
+        LOGE() << "Failed to create Android share directory: " << dir.absolutePath();
+        return dir.absolutePath() + "/";
+    }
+
+    const QString sfPath = dir.absoluteFilePath("MS Basic.sf3");
+    if (!QFile::exists(sfPath)) {
+        QFile src(":/android_soundfont/MS Basic.sf3");
+        if (src.open(QIODevice::ReadOnly)) {
+            const QString tmpPath = sfPath + ".tmp";
+            QFile dst(tmpPath);
+            if (dst.open(QIODevice::WriteOnly)) {
+                char buf[256 * 1024];
+                qint64 n = 0;
+                while ((n = src.read(buf, sizeof(buf))) > 0) {
+                    dst.write(buf, n);
+                }
+                dst.close();
+                if (QFile::exists(sfPath)) {
+                    QFile::remove(sfPath);
+                }
+                if (dst.rename(sfPath)) {
+                    LOGI() << "Extracted default SoundFont to " << sfPath;
+                } else {
+                    LOGE() << "Failed to rename extracted SoundFont: " << sfPath;
+                }
+            } else {
+                LOGE() << "Failed to write default SoundFont: " << sfPath;
+            }
+            src.close();
+        } else {
+            LOGE() << "Failed to open bundled default SoundFont resource";
+        }
+    }
+
+    // Android has no preinstalled extension directories. Create empty ones and
+    // empty legacy configs so the extension/session loaders start cleanly.
+    QDir(dir.absoluteFilePath("plugins")).mkpath(".");
+    QDir(dir.absoluteFilePath("extensions")).mkpath(".");
+
+    // Extract the bundled UI translations (appDataPath/locale is where the
+    // languages module looks for *.qm files and languages.json).
+    {
+        const QString localeDirPath = dir.absoluteFilePath("locale");
+        QDir().mkpath(localeDirPath);
+        QDir resDir(":/android_locale");
+        const QFileInfoList entries = resDir.entryInfoList(QDir::Files);
+        for (const QFileInfo& fi : entries) {
+            const QString dstPath = localeDirPath + "/" + fi.fileName();
+            QFile dst(dstPath);
+            if (dst.exists()) {
+                continue;
+            }
+            QFile src(fi.absoluteFilePath());
+            if (src.open(QIODevice::ReadOnly) && dst.open(QIODevice::WriteOnly)) {
+                dst.write(src.readAll());
+                LOGI() << "Extracted translation to " << dstPath;
+            } else {
+                LOGE() << "Failed to extract translation " << fi.fileName();
+            }
+        }
+    }
+
+    const QString userBase = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    const QString userPluginsDir = userBase + "/plugins";
+    QDir().mkpath(userPluginsDir);
+    const QString pluginsConfigPath = userPluginsDir + "/plugins.json";
+    bool validPluginsConfig = false;
+    if (QFile::exists(pluginsConfigPath)) {
+        QFile cfg(pluginsConfigPath);
+        if (cfg.open(QIODevice::ReadOnly)) {
+            const QByteArray head = cfg.read(1);
+            validPluginsConfig = (head == "[");
+            cfg.close();
+        }
+    }
+    if (!validPluginsConfig) {
+        QFile cfg(pluginsConfigPath);
+        if (cfg.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            cfg.write("[]");
+            cfg.close();
+        }
+    }
+    QDir().mkpath(userBase + "/session");
+    const QString sessionPath = userBase + "/session/session.json";
+    if (!QFile::exists(sessionPath)) {
+        QFile session(sessionPath);
+        if (session.open(QIODevice::WriteOnly)) {
+            session.write("[]");
+            session.close();
+        }
+    }
+    return dir.absolutePath() + "/";
 #else
     // Try relative path (needed for portable AppImage and non-standard installations)
     QDir dir(QCoreApplication::applicationDirPath() + QString("/../share/" MUSE_APP_INSTALL_NAME));

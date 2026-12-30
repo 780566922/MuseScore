@@ -145,7 +145,36 @@ else()
         # codecs
         internal/codecs/vorbisdecoder.cpp
         internal/codecs/vorbisdecoder.h
+        internal/codecs/audiodecoder.cpp
+        internal/codecs/audiodecoder.h
+        internal/codecs/wavdecoder.cpp
+        internal/codecs/wavdecoder.h
+        internal/codecs/oggdecoder.cpp
+        internal/codecs/oggdecoder.h
+        internal/codecs/flacdecoder.cpp
+        internal/codecs/flacdecoder.h
+        internal/codecs/mp4reader.cpp
+        internal/codecs/mp4reader.h
+        internal/codecs/aacdecoder.cpp
+        internal/codecs/aacdecoder.h
+        internal/codecs/mp3decoder.cpp
+        internal/codecs/mp3decoder.h
+
+        # audio file source
+        internal/synthesizers/audiofile/audiofilesource.cpp
+        internal/synthesizers/audiofile/audiofilesource.h
+        internal/synthesizers/audiofile/audiofileresolver.cpp
+        internal/synthesizers/audiofile/audiofileresolver.h
     )
+
+    set_source_files_properties(
+        internal/codecs/vorbisdecoder.cpp
+        internal/codecs/oggdecoder.cpp
+        internal/codecs/mp3decoder.cpp
+        PROPERTIES
+        SKIP_UNITY_BUILD_INCLUSION ON
+    )
+
 
     if (OS_IS_WASM)
         target_sources(muse_audio_engine PRIVATE
@@ -227,11 +256,11 @@ if (MUSE_MODULE_AUDIO_EXPORT)
     include(../cmake/SetupOpusEnc.cmake)
     target_link_libraries(muse_audio_engine PRIVATE ${LIBOPUSENC_TARGETS})
 
-    include(../cmake/SetupFlac.cmake)
-    target_link_libraries(muse_audio_engine PRIVATE ${FLAC_TARGETS})
-
     add_subdirectory(../thirdparty/fdk-aac fdk_aac EXCLUDE_FROM_ALL)
     target_link_libraries(muse_audio_engine PRIVATE fdk_aac)
 endif() # MUSE_MODULE_AUDIO_EXPORT
+
+include(../cmake/SetupFlac.cmake)
+target_link_libraries(muse_audio_engine PRIVATE ${FLAC_TARGETS})
 
 target_link_libraries(muse_audio_engine PRIVATE muse_audio_common)

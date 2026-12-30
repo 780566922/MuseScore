@@ -26,7 +26,9 @@
 #include "async/notification.h"
 #include "async/channel.h"
 #include "async/promise.h"
+#include "global/io/path.h"
 #include "global/progress.h"
+#include "global/types/ret.h"
 #include "notation/inotation.h"
 #include "notation/notationtypes.h"
 #include "audio/common/audiotypes.h"
@@ -120,5 +122,11 @@ public:
     virtual const std::map<muse::audio::TrackId, muse::audio::AudioResourceMeta>& onlineSounds() const = 0;
     virtual muse::async::Notification onlineSoundsChanged() const = 0;
     virtual muse::Progress onlineSoundsProcessingProgress() const = 0;
+
+    virtual muse::Ret attachAudioClip(const muse::io::path_t& path) = 0;
+    virtual void detachAudioClip() = 0;
+    virtual void moveAudioClip(int startTick) = 0;
+    virtual muse::audio::TrackId audioClipTrackId() const = 0;
+    virtual bool hasAudioClip() const = 0;
 };
 }

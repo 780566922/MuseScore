@@ -46,6 +46,7 @@ struct CmdOptions {
         PageNumber,
         ScoreRegion,
         NoAudio,
+        AudioClipPath,
     };
 
     muse::IApplication::RunMode runMode = muse::IApplication::RunMode::GuiApp;

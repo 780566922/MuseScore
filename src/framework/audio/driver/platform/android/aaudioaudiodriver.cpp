@@ -21,6 +21,8 @@
 
 #include "aaudioaudiodriver.h"
 
+#include <atomic>
+
 #include "log.h"
 
 using namespace muse;
@@ -64,7 +66,9 @@ bool AAudioDriver::open(const Spec& spec, Spec* activeSpec)
     AAudioStreamBuilder_setSampleRate(builder, static_cast<int32_t>(spec.output.sampleRate));
     AAudioStreamBuilder_setChannelCount(builder, static_cast<int32_t>(spec.output.audioChannelCount));
     AAudioStreamBuilder_setFramesPerDataCallback(builder, static_cast<int32_t>(spec.output.samplesPerChannel));
-    AAudioStreamBuilder_setDataCallback(builder, &AAudioDriver::dataCallback, const_cast<Spec*>(&spec));
+    // The AAudio callback runs asynchronously; keep a copy that outlives this open() call.
+    m_callbackSpec = spec;
+    AAudioStreamBuilder_setDataCallback(builder, &AAudioDriver::dataCallback, &m_callbackSpec);
     AAudioStreamBuilder_setErrorCallback(builder, &AAudioDriver::errorCallback, nullptr);
 
     result = AAudioStreamBuilder_openStream(builder, &m_stream);
@@ -154,6 +158,12 @@ aaudio_data_callback_result_t AAudioDriver::dataCallback(AAudioStream* /*stream*
     const Spec* spec = static_cast<const Spec*>(userData);
     if (!spec || !spec->callback || !audioData || numFrames <= 0) {
         return AAUDIO_CALLBACK_RESULT_STOP;
+    }
+
+    // TEMP AUDIO DIAGNOSTIC
+    static std::atomic<int> s_callbackCount { 0 };
+    if (s_callbackCount.fetch_add(1) == 0) {
+        LOGI() << "AAudio dataCallback first call: numFrames=" << numFrames;
     }
 
     const int len = static_cast<int>(numFrames * spec->output.audioChannelCount * sizeof(float));

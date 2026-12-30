@@ -2082,6 +2082,14 @@ const UiActionList NotationUiActions::s_actions = {
              TranslatableString("action", "Set invisible"),
              TranslatableString("action", "Make selected element(s) invisible")
              ),
+    UiAction("toggle-audio-clip-visible",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Show audio file"),
+             TranslatableString("action", "Show audio file track"),
+             IconCode::Code::AUDIO,
+             Checkable::Yes
+             ),
     UiAction("toggle-autoplace",
              mu::context::UiCtxProjectOpened,
              mu::context::CTX_NOTATION_OPENED,

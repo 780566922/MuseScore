@@ -32,7 +32,9 @@ StyledDialogView {
 
     title: qsTrc("appshell/about", "About MusicXML")
 
-    contentHeight: 312
+    // Wrapped Chinese text needs more vertical space; avoid pushing the OK
+    // button out of the dialog on Android.
+    contentHeight: Qt.platform.os === "android" ? 560 : 312
     contentWidth: 456
 
     AboutModel {

@@ -31,10 +31,18 @@ using namespace mu::appshell;
 FirstLaunchSetupModel::FirstLaunchSetupModel(QObject* parent)
     : QObject(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
 {
+#ifdef Q_OS_ANDROID
+    // Learn is stubbed on Android; land on the Scores home instead of the
+    // English "Learn Page Stub" placeholder opened as the tutorial background.
+    const std::string tutorialsBackground = "musescore://home";
+#else
+    const std::string tutorialsBackground = "musescore://home?section=learn";
+#endif
+
     m_pages = {
         Page { "ThemesPage.qml", "musescore://notation" },
         Page { "PlaybackPage.qml", "musescore://notation" },
-        Page { "TutorialsPage.qml", "musescore://home?section=learn" }
+        Page { "TutorialsPage.qml", tutorialsBackground }
     };
 }
 
@@ -100,6 +108,19 @@ void FirstLaunchSetupModel::setCurrentPageIndex(int index)
 
 bool FirstLaunchSetupModel::askAboutClosingEarly()
 {
+#ifdef Q_OS_ANDROID
+    const std::string androidTitle = "确定要退出首次设置吗？";
+    const std::string androidBody = "退出后将跳过首次设置，之后可在「帮助 → 使用帮助」查看操作说明。";
+    const IInteractive::Text androidText(androidBody, IInteractive::TextFormat::PlainText);
+    const IInteractive::ButtonDatas androidButtons {
+        interactive()->buttonData(IInteractive::Button::Cancel),
+        interactive()->buttonData(IInteractive::Button::Continue)
+    };
+    IInteractive::Result androidResult = interactive()->warningSync(androidTitle, androidText, androidButtons,
+                                                                    int(IInteractive::Button::Cancel));
+    return androidResult.standardButton() == IInteractive::Button::Cancel;
+#endif
+
     const std::string title = muse::trc("appshell/gettingstarted", "Are you sure you want to cancel?");
     const std::string body = muse::trc("appshell/gettingstarted",
                                        "If you choose to cancel, then be sure to check out our free "

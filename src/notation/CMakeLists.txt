@@ -45,6 +45,7 @@ target_sources(notation PRIVATE
     inotationelements.h
     inotationparts.h
     iinstrumentsrepository.h
+    iaudioclipwaveprovider.h
 
     internal/excerptnotation.cpp
     internal/excerptnotation.h

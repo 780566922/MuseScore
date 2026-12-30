@@ -223,6 +223,23 @@ public:
     virtual io::path_t selectSavingFileSync(const std::string& title, const io::path_t& path, const std::vector<std::string>& filter,
                                             bool confirmOverwrite = true) = 0;
 
+    //! Android SAF: copy a staged local file back to the content URI chosen by the user.
+    virtual Ret commitAndroidSafSave(const io::path_t& stagedFile) const
+    {
+        (void)stagedFile;
+        return make_ok();
+    }
+
+    //! Android SAF: an export that produces several files (one per page/part) selected
+    //! a single base file in the destination folder. Write each staged file into that
+    //! folder under its own name, replacing the empty base document.
+    virtual Ret commitAndroidSafSaveMulti(const io::paths_t& stagedFiles, const io::path_t& baseStagedFile) const
+    {
+        (void)stagedFiles;
+        (void)baseStagedFile;
+        return make_ok();
+    }
+
     // dirs
     virtual io::path_t selectDirectory(const std::string& title, const io::path_t& dir) = 0;
     virtual io::paths_t selectMultipleDirectories(const std::string& title, const io::path_t& dir,

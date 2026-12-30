@@ -23,6 +23,7 @@
 #include "paletteprovider.h"
 
 #include <QFileDialog>
+#include <QFile>
 #include <QStandardItemModel>
 #include <QJsonDocument>
 #include <QQmlEngine>
@@ -943,7 +944,17 @@ bool PaletteProvider::savePalette(const QModelIndex& index)
     if (path.isEmpty()) {
         return false;
     }
-    return pp->writeToFile(path);
+    if (!pp->writeToFile(path)) {
+        return false;
+    }
+#ifdef Q_OS_ANDROID
+    // SAF save: write the staged file back to the user-picked document.
+    if (!interactive()->commitAndroidSafSave(path)) {
+        return false;
+    }
+    QFile::remove(path);
+#endif
+    return true;
 }
 
 bool PaletteProvider::loadPalette(const QModelIndex& index)

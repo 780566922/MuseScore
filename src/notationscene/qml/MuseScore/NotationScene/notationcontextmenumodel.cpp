@@ -43,6 +43,15 @@ void NotationContextMenuModel::loadItems(int elementType)
     setItems(items);
 }
 
+void NotationContextMenuModel::loadAudioClipItems()
+{
+    AbstractMenuModel::load();
+    MenuItemList items {
+        makeMenuItem("detach-audio-clip"),
+    };
+    setItems(items);
+}
+
 MenuItemList NotationContextMenuModel::makeItemsByElementType(ElementType elementType)
 {
     switch (elementType) {
